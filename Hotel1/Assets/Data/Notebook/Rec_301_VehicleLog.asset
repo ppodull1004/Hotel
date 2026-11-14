@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_301_VehicleLog
+  m_EditorClassIdentifier: 
+  recordId: clue_301_vehicle_log
+  title: "301\uD638 \uCC28\uB7C9 \uC6B4\uD589 \uAE30\uB85D"
+  body: "2016\uB144 11\uC6D4 7\uC77C 21:40, \uD638\uD154 \uBC95\uC778 \uCC28\uB7C9(\uC6B4\uC804\uC790:
+    \uCD5C\uBBFC\uC11D)\uC774 \uD574\uC6D0\uD638\uD154\uC744 \uCD9C\uBC1C\uD574 22:15
+    \uBCF5\uADC0\uD55C \uC6B4\uD589 \uAE30\uB85D\uC774 \uAE30\uC7AC\uB418\uC5B4 \uC788\uB2E4."
+  sourceOrLocation: "301\uD638 \uCC45\uC0C1 \uC704 \uCC28\uB7C9 \uC6B4\uD589 \uAE30\uB85D
+    \uBB38\uC11C"
+  relatedPersonIds:
+  - choi_minseok
+  hasEventTime: 1
+  eventTimeMinutes: 1300
+  eventTimeLabel: 2016-11-07 21:40
+  basisType: 0
+  showInEvidenceTab: 1
+  showInTimelineTab: 1
+  unlockedByDefault: 0

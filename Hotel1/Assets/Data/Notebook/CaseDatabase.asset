@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3877db7d015794c49bacd747da3ed9cd, type: 3}
+  m_Name: CaseDatabase
+  m_EditorClassIdentifier: 
+  records:
+  - {fileID: 11400000, guid: 4f22ad2798d31a444939f865780fd77d, type: 2}
+  - {fileID: 11400000, guid: a9088ee89ef295c49a3fe3abea8ca4fe, type: 2}
+  - {fileID: 11400000, guid: 46d6d4e0450a64d43a479c6b99de3a7d, type: 2}
+  people:
+  - {fileID: 11400000, guid: 5ffef2b6d634ce640a7728d9cdd16938, type: 2}
+  - {fileID: 11400000, guid: d7c4c5dae76c6cb4db34c24e961e3ff5, type: 2}
+  - {fileID: 11400000, guid: 5b64fefbb6cbbbf4898f98ed0881ffec, type: 2}
+  - {fileID: 11400000, guid: 628aa1db716fda1469e5efec3d1879ce, type: 2}
+  - {fileID: 11400000, guid: e5e3a01385a1fac449bcdc417da32206, type: 2}
+  - {fileID: 11400000, guid: f774aafea9039774fa78303de6bc83c1, type: 2}
+  - {fileID: 11400000, guid: 1353c25c8bee1344eb5b8a3416c091c5, type: 2}
