@@ -16,6 +16,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4f22ad2798d31a444939f865780fd77d, type: 2}
   - {fileID: 11400000, guid: a9088ee89ef295c49a3fe3abea8ca4fe, type: 2}
   - {fileID: 11400000, guid: 46d6d4e0450a64d43a479c6b99de3a7d, type: 2}
+  - {fileID: 11400000, guid: bd52a987be1e3cc4cb5c3f59c61294f7, type: 2}
+  - {fileID: 11400000, guid: e7290a5fa1202714ca1cea4fdf637f1f, type: 2}
+  - {fileID: 11400000, guid: 15e9b91593abe9a45a53c1ba95600eea, type: 2}
+  - {fileID: 11400000, guid: 9e1951b4782869943a0d206ea70fd8d0, type: 2}
+  - {fileID: 11400000, guid: e08739be8663aea408d99afe0c090212, type: 2}
+  - {fileID: 11400000, guid: 8b21ac6dbf0f9444ea67aa2b0488aeed, type: 2}
+  - {fileID: 11400000, guid: 5b86d338fd2d0a245b4261b0415a9215, type: 2}
+  - {fileID: 11400000, guid: 704c1c160b637b24cb355af90fe3ea98, type: 2}
   people:
   - {fileID: 11400000, guid: 5ffef2b6d634ce640a7728d9cdd16938, type: 2}
   - {fileID: 11400000, guid: d7c4c5dae76c6cb4db34c24e961e3ff5, type: 2}
@@ -24,3 +32,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e5e3a01385a1fac449bcdc417da32206, type: 2}
   - {fileID: 11400000, guid: f774aafea9039774fa78303de6bc83c1, type: 2}
   - {fileID: 11400000, guid: 1353c25c8bee1344eb5b8a3416c091c5, type: 2}
+  goals:
+  - goalId: goal_check_304
+    title: "304\uD638 \uD604\uC7A5 \uD655\uC778"
+  - goalId: goal_verify_driver
+    title: "\uCC28\uB7C9 \uC6B4\uC804\uC790 \uD655\uC778"
+  comparisons:
+  - comparisonId: cmp_laundry_cart
+    label: "\uC138\uD0C1\uBB3C \uC778\uACC4\uD45C \xD7 \uAE40\uBBF8\uC219 \uBA74\uB2F4"
+    recordIdA: clue_1f_laundry_sheet
+    recordIdB: clue_1f_kim_interview
+    resultRecordId: conclusion_1f_laundry_cart
+  enrichments:
+  - triggerRecordId: clue_1f_first_report_copy
+    targetRecordId: init_first_report
+    setEventTime: 1
+    newEventTimeMinutes: 1428
+    newEventTimeLabel: 23:48
+    appendSourceText: "1\uCE35 \uD504\uB7F0\uD2B8 \uC2E0\uACE0 \uC811\uC218 \uC0AC\uBCF8"

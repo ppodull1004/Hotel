@@ -8,5 +8,8 @@ namespace Hotel1.Notebook
     {
         public List<CaseRecordData> records = new List<CaseRecordData>();
         public List<PersonProfileData> people = new List<PersonProfileData>();
+        public List<CaseGoalData> goals = new List<CaseGoalData>();
+        public List<CaseComparisonRule> comparisons = new List<CaseComparisonRule>();
+        public List<RecordEnrichmentRule> enrichments = new List<RecordEnrichmentRule>();
     }
 }

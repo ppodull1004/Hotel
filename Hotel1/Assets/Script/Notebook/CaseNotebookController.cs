@@ -27,6 +27,7 @@ namespace Hotel1.Notebook
         [SerializeField] private CaseDatabase database;
         [SerializeField] private FirstPersonController playerController;
         [SerializeField] private ElevatorManager elevatorManager;
+        [SerializeField] private DocumentViewerController documentViewer;
         [SerializeField] private TMP_FontAsset fontAsset;
 
         [Header("UI Elements")]
@@ -39,9 +40,23 @@ namespace Hotel1.Notebook
         [SerializeField] private TextMeshProUGUI detailTitleText;
         [SerializeField] private TextMeshProUGUI detailMetaText;
         [SerializeField] private TextMeshProUGUI detailBodyText;
+        [SerializeField] private TextMeshProUGUI goalsSummaryText;
+        [SerializeField] private Button compareButton;
+        [SerializeField] private TextMeshProUGUI compareButtonText;
+
+        private sealed class RuntimeRecordOverride
+        {
+            public bool hasEventTime;
+            public int eventTimeMinutes;
+            public string eventTimeLabel;
+            public string sourceOrLocation;
+        }
 
         private readonly HashSet<string> _unlockedRecordIds = new HashSet<string>();
+        private readonly HashSet<string> _unlockedGoalIds = new HashSet<string>();
         private readonly Dictionary<string, CaseRecordData> _recordsById = new Dictionary<string, CaseRecordData>();
+        private readonly Dictionary<string, CaseGoalData> _goalsById = new Dictionary<string, CaseGoalData>();
+        private readonly Dictionary<string, RuntimeRecordOverride> _runtimeOverrides = new Dictionary<string, RuntimeRecordOverride>();
         private readonly Dictionary<NotebookPart, int> _selectedIndexByPart = new Dictionary<NotebookPart, int>
         {
             { NotebookPart.Evidence, 0 },
@@ -58,6 +73,7 @@ namespace Hotel1.Notebook
         public bool IsOpen => _isOpen;
         public NotebookPart CurrentPart => _currentPart;
         public IReadOnlyCollection<string> UnlockedRecordIds => _unlockedRecordIds;
+        public IReadOnlyCollection<string> UnlockedGoalIds => _unlockedGoalIds;
 
         public void ConfigureUI(
             CaseDatabase db,
@@ -89,6 +105,18 @@ namespace Hotel1.Notebook
             detailBodyText = detBody;
         }
 
+        public void ConfigurePhase3UI(
+            DocumentViewerController viewer,
+            TextMeshProUGUI goalsText,
+            Button cmpButton,
+            TextMeshProUGUI cmpButtonText)
+        {
+            documentViewer = viewer;
+            goalsSummaryText = goalsText;
+            compareButton = cmpButton;
+            compareButtonText = cmpButtonText;
+        }
+
         private void Awake()
         {
             if (playerController == null)
@@ -98,6 +126,10 @@ namespace Hotel1.Notebook
             if (elevatorManager == null)
             {
                 elevatorManager = FindFirstObjectByType<ElevatorManager>();
+            }
+            if (documentViewer == null)
+            {
+                documentViewer = FindFirstObjectByType<DocumentViewerController>();
             }
 
             InitializeDatabase();
@@ -112,6 +144,12 @@ namespace Hotel1.Notebook
                 }
             }
 
+            if (compareButton != null)
+            {
+                compareButton.onClick.AddListener(OnCompareButtonClicked);
+                compareButton.gameObject.SetActive(false);
+            }
+
             if (panelRoot != null)
             {
                 panelRoot.SetActive(false);
@@ -121,7 +159,10 @@ namespace Hotel1.Notebook
         private void InitializeDatabase()
         {
             _unlockedRecordIds.Clear();
+            _unlockedGoalIds.Clear();
             _recordsById.Clear();
+            _goalsById.Clear();
+            _runtimeOverrides.Clear();
 
             if (database == null)
             {
@@ -140,6 +181,15 @@ namespace Hotel1.Notebook
                     _unlockedRecordIds.Add(rec.recordId);
                 }
             }
+
+            foreach (CaseGoalData goal in database.goals)
+            {
+                if (goal == null || string.IsNullOrEmpty(goal.goalId))
+                {
+                    continue;
+                }
+                _goalsById[goal.goalId] = goal;
+            }
         }
 
         private void Update()
@@ -154,7 +204,8 @@ namespace Hotel1.Notebook
             {
                 if (kb.nKey.wasPressedThisFrame)
                 {
-                    if (elevatorManager != null && elevatorManager.IsTransitioning)
+                    if ((elevatorManager != null && elevatorManager.IsTransitioning) ||
+                        (documentViewer != null && documentViewer.IsOpen))
                     {
                         return;
                     }
@@ -185,7 +236,8 @@ namespace Hotel1.Notebook
             {
                 return false;
             }
-            if (elevatorManager != null && elevatorManager.IsTransitioning)
+            if ((elevatorManager != null && elevatorManager.IsTransitioning) ||
+                (documentViewer != null && documentViewer.IsOpen))
             {
                 return false;
             }
@@ -251,6 +303,15 @@ namespace Hotel1.Notebook
             return !string.IsNullOrEmpty(recordId) && _unlockedRecordIds.Contains(recordId);
         }
 
+        public CaseRecordData GetRecordById(string recordId)
+        {
+            if (string.IsNullOrEmpty(recordId))
+            {
+                return null;
+            }
+            return _recordsById.TryGetValue(recordId, out CaseRecordData rec) ? rec : null;
+        }
+
         public bool TryUnlockRecord(string recordId)
         {
             if (string.IsNullOrEmpty(recordId) || !_recordsById.ContainsKey(recordId))
@@ -263,11 +324,193 @@ namespace Hotel1.Notebook
                 return false;
             }
 
+            ApplyEnrichmentsForTrigger(recordId);
+
             if (_isOpen)
             {
                 RefreshUI();
             }
             return true;
+        }
+
+        public bool IsGoalUnlocked(string goalId)
+        {
+            return !string.IsNullOrEmpty(goalId) && _unlockedGoalIds.Contains(goalId);
+        }
+
+        public bool TryUnlockGoal(string goalId)
+        {
+            if (string.IsNullOrEmpty(goalId) || !_goalsById.ContainsKey(goalId))
+            {
+                return false;
+            }
+
+            if (!_unlockedGoalIds.Add(goalId))
+            {
+                return false;
+            }
+
+            if (_isOpen)
+            {
+                RefreshUI();
+            }
+            return true;
+        }
+
+        public List<CaseComparisonRule> GetAvailableComparisons()
+        {
+            var available = new List<CaseComparisonRule>();
+            if (database == null || database.comparisons == null)
+            {
+                return available;
+            }
+
+            foreach (CaseComparisonRule rule in database.comparisons)
+            {
+                if (rule == null || string.IsNullOrEmpty(rule.comparisonId))
+                {
+                    continue;
+                }
+                if (IsRecordUnlocked(rule.recordIdA) &&
+                    IsRecordUnlocked(rule.recordIdB) &&
+                    !IsRecordUnlocked(rule.resultRecordId))
+                {
+                    available.Add(rule);
+                }
+            }
+            return available;
+        }
+
+        public bool TryRunComparison(string comparisonId)
+        {
+            if (database == null || database.comparisons == null || string.IsNullOrEmpty(comparisonId))
+            {
+                return false;
+            }
+
+            foreach (CaseComparisonRule rule in database.comparisons)
+            {
+                if (rule == null || rule.comparisonId != comparisonId)
+                {
+                    continue;
+                }
+                if (IsRecordUnlocked(rule.recordIdA) && IsRecordUnlocked(rule.recordIdB))
+                {
+                    return TryUnlockRecord(rule.resultRecordId);
+                }
+                return false;
+            }
+            return false;
+        }
+
+        public int TryRunAvailableComparisons()
+        {
+            int unlocked = 0;
+            List<CaseComparisonRule> available = GetAvailableComparisons();
+            foreach (CaseComparisonRule rule in available)
+            {
+                if (TryUnlockRecord(rule.resultRecordId))
+                {
+                    unlocked++;
+                }
+            }
+            return unlocked;
+        }
+
+        private void OnCompareButtonClicked()
+        {
+            List<CaseComparisonRule> available = GetAvailableComparisons();
+            if (available.Count == 0)
+            {
+                return;
+            }
+            if (TryRunComparison(available[0].comparisonId))
+            {
+                RefreshUI();
+            }
+        }
+
+        private void ApplyEnrichmentsForTrigger(string triggerRecordId)
+        {
+            if (database == null || database.enrichments == null)
+            {
+                return;
+            }
+
+            foreach (RecordEnrichmentRule rule in database.enrichments)
+            {
+                if (rule == null || rule.triggerRecordId != triggerRecordId || string.IsNullOrEmpty(rule.targetRecordId))
+                {
+                    continue;
+                }
+                if (!_recordsById.TryGetValue(rule.targetRecordId, out CaseRecordData target))
+                {
+                    continue;
+                }
+
+                if (!_runtimeOverrides.TryGetValue(rule.targetRecordId, out RuntimeRecordOverride ov))
+                {
+                    ov = new RuntimeRecordOverride
+                    {
+                        hasEventTime = target.hasEventTime,
+                        eventTimeMinutes = target.eventTimeMinutes,
+                        eventTimeLabel = target.eventTimeLabel,
+                        sourceOrLocation = target.sourceOrLocation
+                    };
+                    _runtimeOverrides[rule.targetRecordId] = ov;
+                }
+
+                if (rule.setEventTime)
+                {
+                    ov.hasEventTime = true;
+                    ov.eventTimeMinutes = rule.newEventTimeMinutes;
+                    ov.eventTimeLabel = rule.newEventTimeLabel;
+                }
+
+                if (!string.IsNullOrEmpty(rule.appendSourceText))
+                {
+                    if (string.IsNullOrEmpty(ov.sourceOrLocation))
+                    {
+                        ov.sourceOrLocation = rule.appendSourceText;
+                    }
+                    else if (!ov.sourceOrLocation.Contains(rule.appendSourceText))
+                    {
+                        ov.sourceOrLocation = $"{ov.sourceOrLocation} / {rule.appendSourceText}";
+                    }
+                }
+            }
+        }
+
+        public bool GetEffectiveHasEventTime(CaseRecordData rec)
+        {
+            if (rec == null) return false;
+            return _runtimeOverrides.TryGetValue(rec.recordId, out RuntimeRecordOverride ov) ? ov.hasEventTime : rec.hasEventTime;
+        }
+
+        public int GetEffectiveEventTimeMinutes(CaseRecordData rec)
+        {
+            if (rec == null) return 0;
+            return _runtimeOverrides.TryGetValue(rec.recordId, out RuntimeRecordOverride ov) ? ov.eventTimeMinutes : rec.eventTimeMinutes;
+        }
+
+        public string GetEffectiveTimeDisplay(CaseRecordData rec)
+        {
+            if (rec == null) return "시각 미상";
+            if (_runtimeOverrides.TryGetValue(rec.recordId, out RuntimeRecordOverride ov))
+            {
+                if (ov.hasEventTime && !string.IsNullOrEmpty(ov.eventTimeLabel))
+                {
+                    return ov.eventTimeLabel;
+                }
+                return string.IsNullOrEmpty(ov.eventTimeLabel) ? "시각 미상" : ov.eventTimeLabel;
+            }
+            return rec.GetTimeDisplay();
+        }
+
+        public string GetEffectiveSource(CaseRecordData rec)
+        {
+            if (rec == null) return string.Empty;
+            return _runtimeOverrides.TryGetValue(rec.recordId, out RuntimeRecordOverride ov) ? ov.sourceOrLocation : rec.sourceOrLocation;
         }
 
         public List<CaseRecordData> GetUnlockedRecordsForPart(NotebookPart part)
@@ -299,13 +542,15 @@ namespace Hotel1.Notebook
             {
                 result.Sort((a, b) =>
                 {
-                    if (a.hasEventTime != b.hasEventTime)
+                    bool aHas = GetEffectiveHasEventTime(a);
+                    bool bHas = GetEffectiveHasEventTime(b);
+                    if (aHas != bHas)
                     {
-                        return a.hasEventTime ? -1 : 1;
+                        return aHas ? -1 : 1;
                     }
-                    if (a.hasEventTime && b.hasEventTime)
+                    if (aHas && bHas)
                     {
-                        return a.eventTimeMinutes.CompareTo(b.eventTimeMinutes);
+                        return GetEffectiveEventTimeMinutes(a).CompareTo(GetEffectiveEventTimeMinutes(b));
                     }
                     return string.CompareOrdinal(a.recordId, b.recordId);
                 });
@@ -353,11 +598,13 @@ namespace Hotel1.Notebook
 
             result.Sort((a, b) =>
             {
-                if (a.hasEventTime != b.hasEventTime)
+                bool aHas = GetEffectiveHasEventTime(a);
+                bool bHas = GetEffectiveHasEventTime(b);
+                if (aHas != bHas)
                 {
-                    return a.hasEventTime ? -1 : 1;
+                    return aHas ? -1 : 1;
                 }
-                return a.eventTimeMinutes.CompareTo(b.eventTimeMinutes);
+                return GetEffectiveEventTimeMinutes(a).CompareTo(GetEffectiveEventTimeMinutes(b));
             });
 
             return result;
@@ -369,6 +616,8 @@ namespace Hotel1.Notebook
             {
                 partTitleText.text = GetPartDisplayName(_currentPart);
             }
+
+            RefreshGoalsAndCompareUI();
 
             if (tabButtons != null)
             {
@@ -398,7 +647,7 @@ namespace Hotel1.Notebook
                 {
                     CaseRecordData rec = records[i];
                     string label = _currentPart == NotebookPart.Timeline
-                        ? $"[{rec.GetTimeDisplay()}] {rec.title}"
+                        ? $"[{GetEffectiveTimeDisplay(rec)}] {rec.title}"
                         : rec.title;
                     int idx = i;
                     CreateListItem(label, i == sel, () =>
@@ -449,14 +698,53 @@ namespace Hotel1.Notebook
             }
         }
 
+        private void RefreshGoalsAndCompareUI()
+        {
+            if (goalsSummaryText != null)
+            {
+                if (_unlockedGoalIds.Count == 0)
+                {
+                    goalsSummaryText.text = "현재 목표: 1층 로비·빨래방 현장 조사";
+                }
+                else
+                {
+                    var titles = new List<string>();
+                    if (database != null && database.goals != null)
+                    {
+                        foreach (CaseGoalData goal in database.goals)
+                        {
+                            if (goal != null && _unlockedGoalIds.Contains(goal.goalId))
+                            {
+                                titles.Add(goal.title);
+                            }
+                        }
+                    }
+                    goalsSummaryText.text = $"현재 목표: {string.Join("  /  ", titles)}";
+                }
+            }
+
+            if (compareButton != null)
+            {
+                List<CaseComparisonRule> available = GetAvailableComparisons();
+                bool show = available.Count > 0;
+                compareButton.gameObject.SetActive(show);
+                if (show && compareButtonText != null)
+                {
+                    compareButtonText.text = $"증거 대조: {available[0].label}";
+                }
+            }
+        }
+
         private void ShowRecordDetail(CaseRecordData rec)
         {
             if (detailTitleText != null) detailTitleText.text = rec.title;
+            string timeDisplay = GetEffectiveTimeDisplay(rec);
+            string sourceDisplay = GetEffectiveSource(rec);
             if (detailMetaText != null)
             {
                 detailMetaText.text = _currentPart == NotebookPart.Timeline
-                    ? $"시각: {rec.GetTimeDisplay()}  |  근거: {rec.GetBasisLabel()}  |  출처: {rec.sourceOrLocation}"
-                    : $"근거: {rec.GetBasisLabel()}  |  출처: {rec.sourceOrLocation}";
+                    ? $"시각: {timeDisplay}  |  근거: {rec.GetBasisLabel()}  |  출처: {sourceDisplay}"
+                    : $"근거: {rec.GetBasisLabel()}  |  출처: {sourceDisplay}";
             }
             if (detailBodyText != null) detailBodyText.text = rec.body;
         }
@@ -486,9 +774,9 @@ namespace Hotel1.Notebook
                 sb.AppendLine("── 관련 확보 기록 ──");
                 foreach (CaseRecordData rec in linked)
                 {
-                    sb.AppendLine($"• [{rec.GetBasisLabel()}] {rec.title} ({rec.GetTimeDisplay()})");
+                    sb.AppendLine($"• [{rec.GetBasisLabel()}] {rec.title} ({GetEffectiveTimeDisplay(rec)})");
                     sb.AppendLine($"  {rec.body}");
-                    sb.AppendLine($"  출처: {rec.sourceOrLocation}");
+                    sb.AppendLine($"  출처: {GetEffectiveSource(rec)}");
                     sb.AppendLine();
                 }
             }

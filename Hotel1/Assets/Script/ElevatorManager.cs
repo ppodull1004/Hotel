@@ -14,6 +14,7 @@ namespace Hotel1.Elevator
     {
         [SerializeField] private FirstPersonController player;
         [SerializeField] private CaseNotebookController notebook;
+        [SerializeField] private DocumentViewerController documentViewer;
         [SerializeField] private List<ElevatorCab> cabs = new List<ElevatorCab>();
         [SerializeField] private int startingFloor = 1;
         [SerializeField] private float arrivalOpenDelay = 0.2f;
@@ -36,6 +37,10 @@ namespace Hotel1.Elevator
             if (notebook == null)
             {
                 notebook = FindFirstObjectByType<CaseNotebookController>();
+            }
+            if (documentViewer == null)
+            {
+                documentViewer = FindFirstObjectByType<DocumentViewerController>();
             }
 
             if (cabs.Count == 0)
@@ -87,7 +92,8 @@ namespace Hotel1.Elevator
                 return;
             }
 
-            if (notebook != null && notebook.IsOpen)
+            if ((notebook != null && notebook.IsOpen) ||
+                (documentViewer != null && documentViewer.IsOpen))
             {
                 return;
             }

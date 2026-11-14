@@ -55,4 +55,32 @@ namespace Hotel1.Notebook
             return string.IsNullOrEmpty(eventTimeLabel) ? "시각 미상" : eventTimeLabel;
         }
     }
+
+    [System.Serializable]
+    public class CaseGoalData
+    {
+        public string goalId;
+        public string title;
+    }
+
+    [System.Serializable]
+    public class CaseComparisonRule
+    {
+        public string comparisonId;
+        public string label;
+        public string recordIdA;
+        public string recordIdB;
+        public string resultRecordId;
+    }
+
+    [System.Serializable]
+    public class RecordEnrichmentRule
+    {
+        public string triggerRecordId;
+        public string targetRecordId;
+        public bool setEventTime;
+        public int newEventTimeMinutes;
+        public string newEventTimeLabel;
+        public string appendSourceText;
+    }
 }
