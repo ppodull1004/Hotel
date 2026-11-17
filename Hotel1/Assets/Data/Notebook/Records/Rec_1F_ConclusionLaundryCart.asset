@@ -21,12 +21,13 @@ MonoBehaviour:
   sourceOrLocation: "\uC218\uCCA9 \uC99D\uAC70 \uB300\uC870 \xB7 \uC138\uD0C1\uBB3C
     \uC778\uACC4\uD45C \xD7 \uAE40\uBBF8\uC219 \uBA74\uB2F4 \uAE30\uB85D"
   relatedPersonIds:
-  - witness_park
-  - witness_kim
+  - park_jungho
+  - kim_misook
   hasEventTime: 1
   eventTimeMinutes: 1414
   eventTimeLabel: "23:34 (\uB300\uC870)"
   basisType: 0
+  customBasisLabel: 
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0

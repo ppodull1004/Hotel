@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_2F_LeeMessages
+  m_EditorClassIdentifier: 
+  recordId: clue_2f_lee_messages
+  title: "\uC774\uC7AC\uD604 \uBA54\uC2DC\uC9C0 \uAE30\uB85D"
+  body: "\uC774\uC7AC\uD604\uC774 \uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uACFC \uC0AC\uC804\uC5D0
+    \uC5F0\uB77D\uC744 \uC8FC\uACE0\uBC1B\uC740 \uBA54\uC2DC\uC9C0 \uAE30\uB85D\uC774
+    \uB0A8\uC544 \uC788\uB2E4.\n\uC774\uC7AC\uD604\uC740 \uC724\uC11C\uC9C4\uC5D0\uAC8C
+    \uC555\uBC15\uC131\xB7\uD611\uBC15\uC131 \uBA54\uC2DC\uC9C0\uB97C \uBCF4\uB0C8\uC73C\uB098,
+    \uCD08\uAE30 \uC9C4\uC220\uC5D0\uC11C\uB294 \uC774 \uC5F0\uB77D \uC0AC\uC2E4\uC744
+    \uC228\uAE34 \uC815\uD669\uC774 \uD655\uC778\uB41C\uB2E4.\n(\uAD6C\uCCB4\uC801
+    \uBC1C\uC2E0 \uC2DC\uAC01 \uBC0F \uC6D0\uBB38\uC740 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC
+    \uC790\uB8CC \uBBF8\uD655\uC778\uC73C\uB85C \uBCF4\uB958)"
+  sourceOrLocation: "2\uCE35 202\uD638(\uC774\uC7AC\uD604) \uCC45\uC0C1 \xB7 \uBA54\uC2DC\uC9C0
+    \uAE30\uB85D"
+  relatedPersonIds:
+  - lee_jaehyun
+  hasEventTime: 0
+  eventTimeMinutes: 99999
+  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  basisType: 0
+  customBasisLabel: 
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0

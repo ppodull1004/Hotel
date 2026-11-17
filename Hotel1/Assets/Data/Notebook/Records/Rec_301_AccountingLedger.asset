@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_301_AccountingLedger
+  m_EditorClassIdentifier: 
+  recordId: clue_301_accounting_ledger
+  title: "\uC6B4\uC601\uC2E4 \uD68C\uACC4 \uC7A5\uBD80"
+  body: "\uC6B4\uC601\uC2E4\uC7A5 \uCD5C\uBBFC\uC11D\uC774 \uAD00\uB9AC\uD558\uB358
+    \uD638\uD154 \uD68C\uACC4 \uC7A5\uBD80\uC5D0 \uC0AC\uAC74 \uB2F9\uC77C \uBC95\uC778
+    \uCC28\uB7C9 \uC6B4\uD589 \uBC0F \uC720\uB958 \uC815\uC0B0 \uAD00\uB828 \uB0B4\uC5ED\uC774
+    \uAE30\uC7AC\uB418\uC5B4 \uC788\uB2E4.\n(\uC138\uBD80 \uAC70\uB798\uCC98\xB7\uAE08\uC561
+    \uB4F1 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC \uC6D0\uBB38 \uBBF8\uD655\uC778 \uD56D\uBAA9\uC740
+    \uBCF4\uB958)"
+  sourceOrLocation: "3\uCE35 301\uD638(\uCD5C\uBBFC\uC11D \uC6B4\uC601\uC2E4) \uC11C\uB78D\uC7A5
+    \xB7 \uD68C\uACC4 \uC7A5\uBD80"
+  relatedPersonIds:
+  - choi_minseok
+  hasEventTime: 0
+  eventTimeMinutes: 99999
+  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  basisType: 0
+  customBasisLabel: 
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0

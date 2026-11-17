@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_304_AutopsySummary
+  m_EditorClassIdentifier: 
+  recordId: clue_304_autopsy_summary
+  title: "\uBD80\uAC80\xB7\uAC10\uC2DD \uC694\uC57D"
+  body: "304\uD638 \uCE68\uB300 \uC8FC\uBCC0 \uAC10\uC2DD \uBC0F \uBD80\uAC80 \uC18C\uACAC\uC0C1,
+    \uD53C\uD574\uC790\uAC00 304\uD638\uC5D0\uC11C \uBC1C\uACAC\uB418\uC5C8\uC73C\uB098
+    \uC2E4\uC81C \uCE58\uBA85\uC0C1\uC774 \uBC1C\uC0DD\uD55C \uC7A5\uC18C\uC640 \uBC1C\uACAC
+    \uC7A5\uC18C\uAC00 \uC77C\uCE58\uD558\uC9C0 \uC54A\uC744 \uAC00\uB2A5\uC131\uC774
+    \uC81C\uAE30\uB418\uC5C8\uB2E4.\n(\uC815\uD655\uD55C \uC0AC\uB9DD \uC2DC\uAC01
+    \uBC0F \uC2DC\uAC04 \uBC94\uC704\uB294 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC \uC790\uB8CC
+    \uBBF8\uD655\uC778\uC73C\uB85C \uC2DC\uAC01 \uBBF8\uC0C1)"
+  sourceOrLocation: "3\uCE35 304\uD638(\uC724\uC11C\uC9C4 \uBC1C\uACAC \uD604\uC7A5)
+    \uC11C\uB78D\uC7A5 \xB7 \uBD80\uAC80\xB7\uAC10\uC2DD \uC694\uC57D"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 99999
+  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  basisType: 0
+  customBasisLabel: 
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0

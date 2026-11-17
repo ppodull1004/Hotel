@@ -132,6 +132,10 @@ namespace Hotel1.Notebook
                         notebook.TryUnlockGoal(target.GoalId);
                     }
                     string obs = string.IsNullOrEmpty(target.DocBody) ? "특이사항을 확인했다." : target.DocBody;
+                    if (target.RecordId == "clue_304_extension_phone" && notebook.IsRecordUnlocked("clue_2f_park_memo"))
+                    {
+                        obs += "\n참고: 204호 메모의 '마지막 전화의 내선 기록 확인'은 402호에서 확인 필요.";
+                    }
                     _feedbackMessage = newlyUnlocked ? $"{obs}\n수첩에 기록됨" : obs;
                     _feedbackTimer = 2.6f;
                     UpdatePromptUI();

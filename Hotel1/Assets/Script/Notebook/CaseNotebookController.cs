@@ -338,6 +338,26 @@ namespace Hotel1.Notebook
             return !string.IsNullOrEmpty(goalId) && _unlockedGoalIds.Contains(goalId);
         }
 
+        public bool IsGoalCompleted(string goalId)
+        {
+            if (!IsGoalUnlocked(goalId) || !_goalsById.TryGetValue(goalId, out CaseGoalData goal) || goal == null)
+            {
+                return false;
+            }
+            if (goal.completionRecordIds == null || goal.completionRecordIds.Count == 0)
+            {
+                return false;
+            }
+            foreach (string reqId in goal.completionRecordIds)
+            {
+                if (!IsRecordUnlocked(reqId))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         public bool TryUnlockGoal(string goalId)
         {
             if (string.IsNullOrEmpty(goalId) || !_goalsById.ContainsKey(goalId))
@@ -357,6 +377,20 @@ namespace Hotel1.Notebook
             return true;
         }
 
+        private bool AreComparisonRequirementsMet(CaseComparisonRule rule)
+        {
+            if (rule == null) return false;
+            if (rule.requiredRecordIds != null && rule.requiredRecordIds.Count > 0)
+            {
+                foreach (string reqId in rule.requiredRecordIds)
+                {
+                    if (!IsRecordUnlocked(reqId)) return false;
+                }
+                return true;
+            }
+            return IsRecordUnlocked(rule.recordIdA) && IsRecordUnlocked(rule.recordIdB);
+        }
+
         public List<CaseComparisonRule> GetAvailableComparisons()
         {
             var available = new List<CaseComparisonRule>();
@@ -371,8 +405,7 @@ namespace Hotel1.Notebook
                 {
                     continue;
                 }
-                if (IsRecordUnlocked(rule.recordIdA) &&
-                    IsRecordUnlocked(rule.recordIdB) &&
+                if (AreComparisonRequirementsMet(rule) &&
                     !IsRecordUnlocked(rule.resultRecordId))
                 {
                     available.Add(rule);
@@ -394,9 +427,14 @@ namespace Hotel1.Notebook
                 {
                     continue;
                 }
-                if (IsRecordUnlocked(rule.recordIdA) && IsRecordUnlocked(rule.recordIdB))
+                if (AreComparisonRequirementsMet(rule))
                 {
-                    return TryUnlockRecord(rule.resultRecordId);
+                    bool unlocked = TryUnlockRecord(rule.resultRecordId);
+                    if (unlocked && !string.IsNullOrEmpty(rule.unlockGoalId))
+                    {
+                        TryUnlockGoal(rule.unlockGoalId);
+                    }
+                    return unlocked;
                 }
                 return false;
             }
@@ -409,7 +447,7 @@ namespace Hotel1.Notebook
             List<CaseComparisonRule> available = GetAvailableComparisons();
             foreach (CaseComparisonRule rule in available)
             {
-                if (TryUnlockRecord(rule.resultRecordId))
+                if (TryRunComparison(rule.comparisonId))
                 {
                     unlocked++;
                 }
@@ -715,7 +753,8 @@ namespace Hotel1.Notebook
                         {
                             if (goal != null && _unlockedGoalIds.Contains(goal.goalId))
                             {
-                                titles.Add(goal.title);
+                                string prefix = IsGoalCompleted(goal.goalId) ? "[완료] " : string.Empty;
+                                titles.Add($"{prefix}{goal.title}");
                             }
                         }
                     }
@@ -730,7 +769,9 @@ namespace Hotel1.Notebook
                 compareButton.gameObject.SetActive(show);
                 if (show && compareButtonText != null)
                 {
-                    compareButtonText.text = $"증거 대조: {available[0].label}";
+                    compareButtonText.text = available.Count > 1
+                        ? $"증거 대조 ({available.Count}건): {available[0].label}"
+                        : $"증거 대조: {available[0].label}";
                 }
             }
         }

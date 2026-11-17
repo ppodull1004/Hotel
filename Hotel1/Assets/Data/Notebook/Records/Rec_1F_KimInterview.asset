@@ -21,11 +21,12 @@ MonoBehaviour:
   sourceOrLocation: "1\uCE35 \uBE68\uB798\uBC29 \xB7 \uAE40\uBBF8\uC219 \uBA74\uB2F4
     \uAE30\uB85D"
   relatedPersonIds:
-  - witness_kim
+  - kim_misook
   hasEventTime: 0
   eventTimeMinutes: 0
   eventTimeLabel: "\uBA74\uB2F4 \uAE30\uB85D"
   basisType: 1
+  customBasisLabel: 
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0

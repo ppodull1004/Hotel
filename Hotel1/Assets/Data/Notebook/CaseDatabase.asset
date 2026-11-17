@@ -15,7 +15,7 @@ MonoBehaviour:
   records:
   - {fileID: 11400000, guid: 4f22ad2798d31a444939f865780fd77d, type: 2}
   - {fileID: 11400000, guid: a9088ee89ef295c49a3fe3abea8ca4fe, type: 2}
-  - {fileID: 11400000, guid: 46d6d4e0450a64d43a479c6b99de3a7d, type: 2}
+  - {fileID: 11400000, guid: 462fe82325aa6124e8d18258ffc9eedc, type: 2}
   - {fileID: 11400000, guid: bd52a987be1e3cc4cb5c3f59c61294f7, type: 2}
   - {fileID: 11400000, guid: e7290a5fa1202714ca1cea4fdf637f1f, type: 2}
   - {fileID: 11400000, guid: 15e9b91593abe9a45a53c1ba95600eea, type: 2}
@@ -24,6 +24,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8b21ac6dbf0f9444ea67aa2b0488aeed, type: 2}
   - {fileID: 11400000, guid: 5b86d338fd2d0a245b4261b0415a9215, type: 2}
   - {fileID: 11400000, guid: 704c1c160b637b24cb355af90fe3ea98, type: 2}
+  - {fileID: 11400000, guid: 3ed85fc55187eba4b96ddf16fe6d573b, type: 2}
+  - {fileID: 11400000, guid: e87bf6210efab764daaf28b386d21546, type: 2}
+  - {fileID: 11400000, guid: b02378dcb19124d40b9ea2a9900e78c5, type: 2}
+  - {fileID: 11400000, guid: 7a06319608d90b94baba399ef45b31ee, type: 2}
+  - {fileID: 11400000, guid: 641b85c6cb9369048802e5625f0337a5, type: 2}
+  - {fileID: 11400000, guid: c0563b53901183246b04f0c30535db27, type: 2}
+  - {fileID: 11400000, guid: 86139a715d970ec47a857cf82779d284, type: 2}
+  - {fileID: 11400000, guid: 6786f2e35e0ba4e43a9dac870d4443f7, type: 2}
+  - {fileID: 11400000, guid: 47fa1c68d5656a64f8d6ddd29273eef3, type: 2}
+  - {fileID: 11400000, guid: 2b9a7b54d7f380d428cc242c7eeab3ce, type: 2}
+  - {fileID: 11400000, guid: 05a19955ce8b8ef458d457fa6ae1cade, type: 2}
+  - {fileID: 11400000, guid: 78b52911e55ad9b44b3439ff9341c66c, type: 2}
+  - {fileID: 11400000, guid: 0ff4edd877ab9654d9d9a1a2cc86ea99, type: 2}
+  - {fileID: 11400000, guid: ed134e0f2b911c74c99a69d34db05738, type: 2}
+  - {fileID: 11400000, guid: ec947530520c1f64f8f9b9a580ba3ed0, type: 2}
+  - {fileID: 11400000, guid: 8c0fefb4144f50f4a9302b5bd7fbbd15, type: 2}
+  - {fileID: 11400000, guid: 48310717402968b4e8cef9c9f6217019, type: 2}
+  - {fileID: 11400000, guid: 76c01d4535501994ebe1e97bbeb78b75, type: 2}
+  - {fileID: 11400000, guid: 97b887ecb1813514f9fca58e5a5a4b97, type: 2}
+  - {fileID: 11400000, guid: c064e82244a00ba4e946eaec7399a58d, type: 2}
   people:
   - {fileID: 11400000, guid: 5ffef2b6d634ce640a7728d9cdd16938, type: 2}
   - {fileID: 11400000, guid: d7c4c5dae76c6cb4db34c24e961e3ff5, type: 2}
@@ -35,14 +55,65 @@ MonoBehaviour:
   goals:
   - goalId: goal_check_304
     title: "304\uD638 \uD604\uC7A5 \uD655\uC778"
+    completionRecordIds:
+    - clue_304_scene_report
+    - clue_304_bed_observation
   - goalId: goal_verify_driver
     title: "\uCC28\uB7C9 \uC6B4\uC804\uC790 \uD655\uC778"
+    completionRecordIds:
+    - clue_301_vehicle_log
+  - goalId: goal_check_last_call
+    title: "\uB9C8\uC9C0\uB9C9 \uC804\uD654\uC758 \uB0B4\uC120 \uAE30\uB85D \uD655\uC778"
+    completionRecordIds: []
   comparisons:
   - comparisonId: cmp_laundry_cart
     label: "\uC138\uD0C1\uBB3C \uC778\uACC4\uD45C \xD7 \uAE40\uBBF8\uC219 \uBA74\uB2F4"
     recordIdA: clue_1f_laundry_sheet
     recordIdB: clue_1f_kim_interview
+    requiredRecordIds: []
     resultRecordId: conclusion_1f_laundry_cart
+    unlockGoalId: 
+  - comparisonId: cmp_2f_lee_behavior
+    label: "\uC774\uC7AC\uD604 \uD589\uC801 \xD7 \uC624\uC218\uACBD \uBA74\uB2F4\xB7\uB179\uCDE8"
+    recordIdA: 
+    recordIdB: 
+    requiredRecordIds:
+    - clue_2f_lee_messages
+    - clue_2f_lee_research_list
+    - clue_2f_oh_interview
+    - clue_2f_interview_transcript
+    resultRecordId: conclusion_2f_lee_alibi_check
+    unlockGoalId: 
+  - comparisonId: cmp_2f_park_last_call
+    label: "1\uCE35 \uCD5C\uCD08 \uC2E0\uACE0 \uC0AC\uBCF8 \xD7 204\uD638 \uBC15\uC815\uD638
+      \uBA54\uBAA8"
+    recordIdA: 
+    recordIdB: 
+    requiredRecordIds:
+    - clue_1f_first_report_copy
+    - clue_2f_park_memo
+    resultRecordId: conclusion_2f_park_last_call
+    unlockGoalId: goal_check_last_call
+  - comparisonId: cmp_3f_vehicle_owner
+    label: "1\uCE35 \uCD9C\uCC28 \uAE30\uB85D \xD7 301\uD638 \uCC28\uB7C9 \uC6B4\uD589
+      \uAE30\uB85D"
+    recordIdA: 
+    recordIdB: 
+    requiredRecordIds:
+    - clue_1f_parking_exit
+    - clue_301_vehicle_log
+    resultRecordId: conclusion_3f_vehicle_driver
+    unlockGoalId: 
+  - comparisonId: cmp_3f_304_location
+    label: "304\uD638 \uD604\uC7A5 \uAE30\uB85D \xD7 \uBD80\uAC80\xB7\uAC10\uC2DD
+      \uC694\uC57D"
+    recordIdA: 
+    recordIdB: 
+    requiredRecordIds:
+    - clue_304_scene_report
+    - clue_304_autopsy_summary
+    resultRecordId: conclusion_3f_304_discovery_only
+    unlockGoalId: 
   enrichments:
   - triggerRecordId: clue_1f_first_report_copy
     targetRecordId: init_first_report
@@ -50,3 +121,16 @@ MonoBehaviour:
     newEventTimeMinutes: 1428
     newEventTimeLabel: 23:48
     appendSourceText: "1\uCE35 \uD504\uB7F0\uD2B8 \uC2E0\uACE0 \uC811\uC218 \uC0AC\uBCF8"
+  - triggerRecordId: clue_2f_park_memo
+    targetRecordId: clue_1f_first_report_copy
+    setEventTime: 0
+    newEventTimeMinutes: 0
+    newEventTimeLabel: 
+    appendSourceText: "204\uD638 \uBC15\uC815\uD638 \uAC1C\uC778 \uBA54\uBAA8 (\uB9C8\uC9C0\uB9C9
+      \uC804\uD654 \uC7AC\uD655\uC778 \uD544\uC694)"
+  - triggerRecordId: clue_304_scene_report
+    targetRecordId: init_first_report
+    setEventTime: 1
+    newEventTimeMinutes: 1428
+    newEventTimeLabel: 23:48
+    appendSourceText: "3\uCE35 304\uD638 \uD604\uC7A5 \uAE30\uB85D\uC9C0"

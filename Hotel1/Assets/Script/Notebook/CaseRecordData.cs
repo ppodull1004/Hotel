@@ -29,6 +29,7 @@ namespace Hotel1.Notebook
         public int eventTimeMinutes;
         public string eventTimeLabel = "시각 미상";
         public EvidenceBasisType basisType = EvidenceBasisType.ConfirmedByRecord;
+        public string customBasisLabel;
 
         [Header("Visibility")]
         public bool showInEvidenceTab = true;
@@ -37,6 +38,10 @@ namespace Hotel1.Notebook
 
         public string GetBasisLabel()
         {
+            if (!string.IsNullOrEmpty(customBasisLabel))
+            {
+                return customBasisLabel;
+            }
             return basisType switch
             {
                 EvidenceBasisType.ConfirmedByRecord => "기록으로 확인",
@@ -61,6 +66,7 @@ namespace Hotel1.Notebook
     {
         public string goalId;
         public string title;
+        public List<string> completionRecordIds = new List<string>();
     }
 
     [System.Serializable]
@@ -70,7 +76,9 @@ namespace Hotel1.Notebook
         public string label;
         public string recordIdA;
         public string recordIdB;
+        public List<string> requiredRecordIds = new List<string>();
         public string resultRecordId;
+        public string unlockGoalId;
     }
 
     [System.Serializable]

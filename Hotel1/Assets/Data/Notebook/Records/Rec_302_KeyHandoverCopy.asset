@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_302_KeyHandoverCopy
+  m_EditorClassIdentifier: 
+  recordId: clue_302_key_handover_copy
+  title: "302\uD638 \uC5F4\uC1E0 \uC778\uACC4 \uC0AC\uBCF8"
+  body: "\uACF5\uC2E4 \uAD00\uB9AC\uC6A9 \uC5F4\uC1E0 \uC778\uACC4 \uC0AC\uBCF8\uC774\uB2E4.
+    1\uCE35 \uAC1D\uC2E4 \uBC30\uC815\uD45C\uC758 \uACF5\uC2E4 \uBC0F 404\uD638 \uC0AC\uC6A9
+    \uC911\uC9C0 \uD45C\uAE30\uB97C \uB2E4\uC2DC \uC0B4\uD3B4\uBCFC \uADFC\uAC70\uAC00
+    \uB41C\uB2E4.\n\uB2E4\uB9CC \uD2B9\uC815 \uC9C1\uC6D0\uC774 404\uD638\uC5D0 \uCD9C\uC785\uD588\uB2E4\uB294
+    \uD655\uC815 \uC790\uB8CC\uB294 \uD655\uC778\uB418\uC9C0 \uC54A\uC558\uB2E4(\uC9C0\uAE09
+    \uB300\uC0C1 \uBBF8\uD655\uC778)."
+  sourceOrLocation: "3\uCE35 302\uD638(\uACF5\uC2E4) \uD611\uD0C1 \xB7 \uC5F4\uC1E0
+    \uC778\uACC4 \uC0AC\uBCF8"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 99999
+  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  basisType: 0
+  customBasisLabel: 
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0

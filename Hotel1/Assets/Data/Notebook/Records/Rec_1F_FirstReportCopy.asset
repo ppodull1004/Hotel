@@ -21,11 +21,12 @@ MonoBehaviour:
   sourceOrLocation: "1\uCE35 \uD504\uB7F0\uD2B8 \uB370\uC2A4\uD06C \uC548\uCABD \xB7
     \uC2E0\uACE0 \uC811\uC218 \uC0AC\uBCF8"
   relatedPersonIds:
-  - witness_park
+  - park_jungho
   hasEventTime: 1
   eventTimeMinutes: 1428
   eventTimeLabel: 23:48
   basisType: 0
+  customBasisLabel: 
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0

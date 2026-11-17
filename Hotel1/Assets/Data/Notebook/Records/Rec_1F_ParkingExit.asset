@@ -21,11 +21,12 @@ MonoBehaviour:
   sourceOrLocation: "1\uCE35 \uD504\uB7F0\uD2B8 \uB4A4\uCABD \uC11C\uB958\uD568 \xB7
     \uC8FC\uCC28\uC7A5 \uCD9C\uCC28 \uAE30\uB85D"
   relatedPersonIds:
-  - suspect_han
+  - han_doyoon
   hasEventTime: 0
   eventTimeMinutes: 0
   eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
   basisType: 0
+  customBasisLabel: 
   showInEvidenceTab: 1
   showInTimelineTab: 1
   unlockedByDefault: 0
