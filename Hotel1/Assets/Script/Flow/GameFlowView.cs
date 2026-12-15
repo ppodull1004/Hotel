@@ -494,7 +494,7 @@ namespace Hotel1.Flow
             tmp.text =
                 "<color=#CEAE6C><b>■ 게임 정보</b></color>\n" +
                 "  타이틀: THE LAST ROOM (해원호텔 304호 미제살인사건)\n" +
-                "  제작자: [제출 전 기입: 제작자 이름 / 소속]\n" +
+                "  제작자: 전진재 / 강남대학교\n" +
                 "  게임 엔진: Unity 6000.0.83f1  ·  Universal Render Pipeline (URP 17.0.4)  ·  New Input System (1.19.0)\n\n" +
                 "<color=#CEAE6C><b>■ 외부 그래픽 에셋 (CC0 1.0 Universal — Public Domain)</b></color>\n" +
                 "  출처: Poly Haven (https://polyhaven.com)\n" +

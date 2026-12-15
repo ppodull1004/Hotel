@@ -93,3 +93,7 @@ UIElementsSchema/
 # OS specific files
 .DS_Store
 Thumbs.db
+
+# Game builds and submission files
+/Submission/
+/Hotel1/.utmp/

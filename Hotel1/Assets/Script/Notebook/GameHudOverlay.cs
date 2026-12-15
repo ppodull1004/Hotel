@@ -42,6 +42,21 @@ namespace Hotel1.Notebook
         private readonly Image[] _floorChipBg = new Image[4];
         private readonly TextMeshProUGUI[] _floorChipTxt = new TextMeshProUGUI[4];
 
+        // Suppressed during Ending cinematic & Results screen
+        private bool _endingHudSuppressed;
+        public bool IsEndingHudSuppressed => _endingHudSuppressed;
+
+        public void SetEndingHudSuppressed(bool suppressed)
+        {
+            _endingHudSuppressed = suppressed;
+            if (suppressed)
+            {
+                ClearToastsImmediate();
+                if (_crosshairRoot != null) _crosshairRoot.SetActive(false);
+                if (_elevatorBarRoot != null) _elevatorBarRoot.SetActive(false);
+            }
+        }
+
         public static GameHudOverlay Ensure(Canvas parentCanvas, TMP_FontAsset font)
         {
             if (Instance != null) return Instance;
@@ -85,6 +100,7 @@ namespace Hotel1.Notebook
         public void UpdateCrosshair(bool visible, bool targetingInspectable)
         {
             if (_crosshairRoot == null) return;
+            if (_endingHudSuppressed) visible = false;
             if (_crosshairRoot.activeSelf != visible) _crosshairRoot.SetActive(visible);
             if (!visible) return;
 
@@ -101,7 +117,7 @@ namespace Hotel1.Notebook
 
         public void ShowToast(string eyebrow, string body, bool isDeduction = false)
         {
-            if (_toastGroup == null) return;
+            if (_toastGroup == null || _endingHudSuppressed) return;
             Color accent = isDeduction ? new Color32(156, 218, 182, 255) : NotebookVisualSkin.Brass;
             // Limit queue depth so notifications never pile up endlessly
             if (_toastQueue.Count >= 2) _toastQueue.Dequeue();
@@ -126,6 +142,7 @@ namespace Hotel1.Notebook
         public void UpdateElevatorBar(bool visible, int currentFloor, bool transitioning)
         {
             if (_elevatorBarRoot == null) return;
+            if (_endingHudSuppressed) visible = false;
             if (_elevatorBarRoot.activeSelf != visible) _elevatorBarRoot.SetActive(visible);
             if (!visible) return;
 

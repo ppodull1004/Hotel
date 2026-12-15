@@ -235,3 +235,64 @@
   - Pass C 전 구간 실행 중 Console Error `0건`, Console Warning `0건` (이전 Pass A/B 세션에서 TMP 동적 아틀라스 재임포트 경고 `MalgunGothic_TMP.asset` 1건만 발생, 런타임 예외 `0건`).
   - 물리 사람 손 키보드·마우스 완주 및 실제 스피커/헤드폰 청감 확인, Windows Standalone `.exe` 외부 창에서의 엔딩 3종 연속 완주는 사용자 확인 항목으로 남김.
 - **산출물 경로**: `.utmp/ending-verification/` (키프레임 9장 `01~09_*.png`, 영상 4편 `videos/TRUE_Ending.mp4`, `videos/NORMAL_Ending.mp4`, `videos/BAD_Ending.mp4`, `videos/Gameplay_Walkthrough.mp4`, 리포트 `verification_report.txt`, `pass_c_report.txt`). 검증 종료 후 Unity Editor Play 모드는 **TRUE ENDING 최종 결과 화면**을 유지한 상태로 둠.
+
+
+## 17. PHASE G 최종 엔딩 결함 수정 및 재검증 (2026-12-15)
+
+- **복구 체크포인트**:
+  - 수정 전: `.utmp/phase-g-final-pre-checkpoint.zip` (`406,991 bytes`)
+  - 수정 후: `.utmp/phase-g-final-post-checkpoint.zip` (`424,544 bytes`)
+  - 미커밋 한글 폰트(`Assets/Fonts/MalgunGothic_TMP.asset`) 원본 SHA256 `AAE06A3008A7955D80DADA5E052A46E051726288824F99039E56C26FC8AA2DB9` 보존 확인.
+- **1. 전 객실(12개) 협탁·책상·서랍장 소품 높이 보정 (`Assets/Scenes/HotelPrototype.unity`)**:
+  - 전수 Renderer Bounds 검사 결과, PHASE D-2 PBR 가구 교체로 높아진 상판(`Nightstand TopPlate y=0.867`, `Desk DeskTop y=1.123`, `Dresser TopCounter y=1.389`) 내부에 파묻혀 있던 **12개 객실(`Room_201`~`Room_404`) 총 63개 소품 및 단서 오브젝트**(`Telephone` 12개, `MemoPad` 12개, `HotelGuide` 12개, `Envelope` 12개, 객실 단서 문서 15개 — `E05~E15` 및 보조 단서 포함)를 각 가구 실제 상판 `topY + 0.001m` 위로 정밀 보정·저장.
+  - 보정 후 전 객실 재감사 결과 `Nightstand`/`Desk`/`Dresser` 위 모든 소품 및 단서 오차 `+0.001m` (`[CLUE_OK]`). 404호 전화기(`phoneCenter=(293.08, 0.93, 8.05)`)는 `phoneView` 카메라 중앙 기준 `8.4°` 위치에 정면 안착. Lightmap 재베이킹·기존 모델 교체 없음.
+- **2. 엔딩 캡션 및 음향 자막 영역 분리 (`CaseFinaleView.cs`, `HorrorEventManager.cs`)**:
+  - `CaseFinaleView.SetEndingScene`: 엔딩 캡션 카드를 `size=(640, 194)`, `anchoredPosition=(68, 388)`(`y=194..388`)로 배치(차콜·황동·아이보리 디자인 유지).
+  - `HorrorEventManager.EnsureSubtitleUI`: 음향 자막 패널을 `size=(960, 68)`, `anchoredPosition=(0, 92)`(`y=92..160`) 및 상단 황동 2px 트림으로 정돈.
+  - 3개 해상도 실측 및 스크린샷 검증 결과 **겹침 0건**:
+    - `1280×720`: 수직 간격 `+22.7px`, `overlaps=False` (`10_Res_1280x720_NORMAL.png`)
+    - `1920×1080`: 수직 간격 `+34.0px`, `overlaps=False` (`01_TRUE`, `04_NORMAL`, `07_BAD`)
+    - `2560×1440`: 수직 간격 `+45.3px`, `overlaps=False` (`11_Res_2560x1440_BAD.png`)
+- **3. 엔딩 진입 시 일반 게임플레이 HUD 정리 (`GameHudOverlay.cs`, `ClueInteractor.cs`, `GameFlowController.cs`, `CaseFinaleController.cs`)**:
+  - `CaseFinaleController.SuppressGameplayHudForEnding()` 구현: 엔딩 제출/진입 즉시 `GameHudOverlay.SetEndingHudSuppressed(true)`(대기 토스트 큐·현재 토스트·중앙 조준점·엘리베이터 바 차단/숨김), `GameFlowController.HideStartHudImmediate()`(초기 조사 목표 배너 제거), `ClueInteractor.ClearPromptAndFeedbackImmediate()`(상호작용 안내·피드백 제거) 실행.
+  - `NORMAL_ClickRestart` 후 1층 로비에서 `hudRestored=True`, `crossVisible=True`, `WASD` 이동(`2.68m`)·마우스 회전(`21.6deg`) 정상 복구 확인.
+- **4. `E07` 실제 조사 검증 (`Room_204`)**:
+  - 1층→엘리베이터(`Key.Digit2`)→2층→`Room_204` 실제 보행 후 `Room204_ParkMemo`(`E07`) 조준(`dist=1.94m`, `target=E07`) → `E 박정호의 수기 메모` 프롬프트 확인(`E07_Room204_TargetPrompt.png`) → 실제 `Key.E` 입력으로 문서 창 열람 및 수첩 기록(`docOpened=True`, `unlocked=True`, `E07_Room204_DocumentOpened.png`) 통과.
+- **5. 엔딩 3종 최종 재검증 및 Windows Standalone 빌드 갱신**:
+  - Unity Editor Play 모드(`1920×1080`)에서 `TRUE`(`6.65s`), `NORMAL`(`6.50s`), `BAD`(`6.76s`) 실시간 재생, 404호 전화기·메모지 시각 노출, HUD 제거, 자막 비겹침, 오디오·카메라 팬·결과 화면·재시작·메인 메뉴 복귀 전 항목 통과 (`Console Error 0건`, `Warning 0건`).
+  - 산출물: `.utmp/ending-verification-v2/` (키프레임 13장, 영상 3편 `videos/TRUE_Ending.mp4`, `videos/NORMAL_Ending.mp4`, `videos/BAD_Ending.mp4`, `reverify_report.txt`, `res_2560_report.txt`).
+  - Windows Standalone Development Build 갱신: `.utmp/Builds/WinDevTest_PhaseGFinal/THE_LAST_ROOM.exe` (`1920×1080` 창 모드 부팅 8초 정상 유지, `Standalone_Player.log` 오류 `0건`). Standalone 창 내부에서의 물리 키보드·마우스 엔딩 완주 및 청감 확인은 최종 사용자 확인 항목으로 남김.
+- **PHASE H 진행 가능 여부**: PHASE G 모든 결함 수정 및 재검증 완료, 컴파일·런타임 오류 0건 — **PHASE H(Windows 최종 Release 빌드 및 제출 준비) 진행 가능**.
+
+- **크레딧 제작자 기입 (2026-12-15)**: 사용자 요청에 따라 `Assets/Script/Flow/GameFlowView.cs`(`ShowCredits`)의 제작자 항목을 `전진재 / 강남대학교`로 반영하고 컴파일 오류 0건 확인.
+
+- **기말 프로젝트 최종 보고서 작성 (2026-12-15)**: `01_기말프로젝트_평가안내.docx`와 `02_기말프로젝트_최종보고서_양식.docx` 기준으로 원본 Word 스타일을 유지한 최종 보고서(`Docs/기말프로젝트_최종보고서_전진재_THE_LAST_ROOM.docx`) 생성 및 OOXML 구조 검증 완료.
+
+## CHARACTER PHASE 3~5 (2026-12-15)
+
+- Tripo 탐정 모델을 Blender에서 178cm로 보정하고 동일한 67본 리그의 1인칭 팔을 분리했다. 원본 전신 Walk와 웨이트·UV를 보존했고 30 FPS의 FP_Idle, FP_Walk, FP_Interact를 제작했다.
+- `.utmp/Character/Output/`에 Blender 마스터, FBX 5개, URP MetallicSmoothness를 포함한 텍스처, 미리보기 10장, `CHARACTER_REPORT.md`를 저장했다.
+- Blender MCP로 전신·팔 T-pose, Idle, Walk, Interact 및 관절 확대 렌더를 검토했다. 별도 Blender 씬에서 FBX 5개의 골격·웨이트 연결·UV·텍스처·포즈를 재검증했다. 원본 전신의 미가중 버텍스 1개와 왼쪽 소매 끝의 작은 경계가 남는다. Unity 씬·에셋·컨트롤러 변경과 Unity 런타임 검증은 이번 범위에 포함하지 않았다.
+
+## CHARACTER PHASE 6~8 (2026-12-15)
+
+- `Assets/Characters/Detective/`에 FBX 5개, 텍스처 5개, URP Lit 머티리얼, Generic Avatar, Animator Controller와 전신·FP 프리팹을 적용했다. 씬 변경은 `Player/Main Camera/FP_Viewmodel` 인스턴스 추가로 한정했다. 전신은 프리팹으로 보존했다.
+- Scale Factor 1, 전신 1.78m, 양쪽 모델 본 67개를 확인했다. Unity 임포트 버텍스·삼각형 수는 전신 59,038·77,812, FP 팔 11,031·13,306이다. 스킨, Bounds, 머티리얼 연결을 실제 임포트 결과에서 점검했다. 카메라 로컬 위치는 (0, −1.55903, 0.51186)m, Inspector Euler는 (16°, 180°, 0°), 스케일은 (1, 1, 1)이다. 기존 60° FOV를 유지했다.
+- 이동 결과 속도로 Idle·Walk를 전환하고 기존 조사에서 처리된 성공 알림으로 Interact를 실행한다. 팔은 Root Motion, Collider, 실시간 그림자 없이 렌더한다. 문서·수첩·금고·보고서·일시정지·엘리베이터 이동·메인 메뉴·인트로·엔딩·결과 화면에서 숨긴다. 카메라와 손 사이의 근접 검사로 팔에만 위치 보정을 적용한다.
+- 1920×1080 Play Mode에서 로비 대기·걷기, 프런트 조사, 2층 복도, 201·304·404호, 엘리베이터, 벽·가구·문틀·금고 근접, 수첩, 금고 UI와 엔딩을 캡처했다. 최초 Unity FBX 축 불일치로 팔이 카메라 뒤에 놓였고, 회전·배치 및 스킨 Bounds를 보정한 뒤 Game View에서 다시 확인했다. 자료는 `.utmp/Character/UnityPreview/`에 저장했다.
+- Input System 주입으로 WASD, 마우스 피치·요, 벽에 막혔을 때 Idle, E 조사와 문서, N·Esc, 엘리베이터 1→2→3→4층, 금고 오입력 거부·개방, 수첩 내 R, 엔딩 숨김과 재시작 뒤 W를 확인했다. 발소리 카운터 증가 및 공포 이벤트 실제 트리거를 확인했다. 층별 검증 위치 이동과 일부 증거 확보에는 테스트용 API를 사용했다. 증거 20개와 공식 대조 12종·보조 대조 1종은 API로 검증했고, TRUE는 실제 보고서 UI 제출과 연출을 검증했다. NORMAL/BAD는 기존 결과 미리보기에서 팔 숨김을 검증했다.
+- 로비에서 동일 뷰로 팔 표시 전후를 각각 3회 측정했다. VSync 1인 에디터에서 중앙값 33.53ms → 33.47ms 수준이었고 그림자 캐스터 수 726개로 동일했다. 활성 SkinnedMeshRenderer는 팔 1개, 팔 Animator는 1개, Missing Script는 0개였다. 확인 범위는 에디터 시험이며 독립 실행 파일의 비제한 FPS 측정은 포함하지 않았다.
+- 작업 전 ZIP 체크포인트는 `.utmp/Character/phase6-pre-checkpoint.zip`이다. 원본 폰트의 작업 전 SHA-256을 복원 및 대조했다. 제작 출처와 후가공 내역은 `Docs/ASSET_CREDITS.md`에 기록했다.
+
+- 최종 Windows Standalone x64 Development Build는 `.utmp/Builds/WinDevTest_Character/THE_LAST_ROOM.exe`에 저장했다. 최종 빌드 리포트 오류 0건·경고 0건이며, 패킹된 에셋에서 FP 팔과 세 클립을 확인하고 전신 모델이 포함되지 않았음을 확인했다. 독립 실행 플레이어는 `Playing / blocked=False / fpcEnabled=True / Cursor Locked`에 진입하고 종료 코드 0으로 종료했다. Player.log의 예외·오류는 0건이며 기존 URP 추가 광원 그림자 아틀라스 해상도 축소 메시지는 남는다.
+- Windows 창의 전경 권한을 확인하지 못해 해당 실행에서 네이티브 키·마우스 이벤트를 송신하지 않았다. Editor Input System 주입과 별개로, 실제 물리 입력과 NORMAL/BAD 전체 컷신 및 모든 공포 이벤트의 오디오 청감은 최종 수동 확인 범위다. `.utmp/Character/phase8-post-checkpoint.zip`에 적용 직후 씬·에셋·스크립트·문서와 파일 해시를 저장했다.
+
+## PHASE H 최종 제출용 Release 빌드 (2026-12-15)
+
+- 범위를 제출 준비로 축소했다. 저장된 True First Person 씬을 확인하고 Play Mode를 종료했다. 전신은 Player 하위에 있으며 기존 FP_Viewmodel은 비활성 상태로 보존했다. 카메라 Pitch와 몸체 회전을 분리했다.
+- 이번 캐릭터 작업에서 정면 팔 숨김, 하향 몸통·다리·신발 노출, WASD 전신 보행과 마우스, E 조사 때 오른팔 뻗기를 Game View에서 확인했다. 원본 67본과 전신 Walk를 재사용했고 머리를 제외한 메시를 추가했다. 새로운 문서는 증거를 먼저 확보한 뒤 짧은 조사 동작 구간을 거쳐 열린다. 기존 씬·물리·이동 컨트롤러와 조사 거리는 유지했다. 짧은 지연은 현재 저속 에디터의 측정에서 약 0.47초가 관찰됐다.
+- 제출 빌드는 C:/Hotel/Submission/THE_LAST_ROOM/THE_LAST_ROOM.exe 이다. Windows x64, Development·Script Debugging·Autoconnect Profiler OFF, 최종 빌드 오류 0건·경고 0건이다. 실행 파일, Data 폴더와 필요한 런타임 파일 및 README.txt, CREDITS.txt를 포함했다.
+- ZIP은 C:/Hotel/Submission/THE_LAST_ROOM_v1.0.0_Windows.zip 에 생성했다. 독립 검증 사본은 C:/Hotel/Submission/IndependentTest/THE_LAST_ROOM 이다. 복구 체크포인트는 .utmp/Character/TrueFirstPerson/pre-tfp-checkpoint.zip 및 post-tfp-checkpoint.zip 이다.
+- 최종 ZIP은 압축 검사와 별도 폴더 압축 해제 후 모든 파일의 SHA-256 대조를 통과했다. ZIP 크기는 142,546,547바이트이며 SHA-256은 976f07809145f1d84cac095d315962bdc1ef4541a9af7d18537aa137d8d5e078 이다.
+- 압축 해제된 Release 실행 파일을 Unity Editor의 Play Mode가 종료된 상태에서 별도 프로세스로 실행했다. Windows 네이티브 마우스 입력으로 새 게임과 인트로 진입을 확인했다. 이전 캐릭터 적용 버전의 빌드 경로는 보존했다.
+- 최종 독립 실행 검증에서 압축 해제 사본의 새 게임 → 인트로 → 1층 로비 및 첫 조사 목표 HUD 진입을 확인하고 정상 종료 코드 0을 확인했다. Release Player.log에서 오류·예외는 발견되지 않았다. URP 추가 광원 그림자 아틀라스 해상도 축소 안내는 남아 있다. Release에서 모든 단서와 엔딩을 다시 완주하지 않았으며, 물리 입력에 의한 전체 진행 검증은 포함하지 않았다.

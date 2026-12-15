@@ -546,12 +546,23 @@ namespace Hotel1.Audio
             rt.anchorMin = new Vector2(0.5f, 0f);
             rt.anchorMax = new Vector2(0.5f, 0f);
             rt.pivot = new Vector2(0.5f, 0f);
-            rt.anchoredPosition = new Vector2(0f, 96f);
-            rt.sizeDelta = new Vector2(980f, 68f);
+            rt.anchoredPosition = new Vector2(0f, 92f);
+            rt.sizeDelta = new Vector2(960f, 68f);
 
             var img = panel.GetComponent<Image>();
-            img.color = new Color(0.05f, 0.045f, 0.045f, 0.78f);
+            img.color = new Color32(16, 15, 14, 218);
             img.raycastTarget = false;
+
+            var topTrim = new GameObject("SubtitleTopTrim", typeof(RectTransform), typeof(Image));
+            topTrim.transform.SetParent(panel.transform, false);
+            var trimRt = topTrim.GetComponent<RectTransform>();
+            trimRt.anchorMin = new Vector2(0f, 1f);
+            trimRt.anchorMax = new Vector2(1f, 1f);
+            trimRt.pivot = new Vector2(0.5f, 1f);
+            trimRt.sizeDelta = new Vector2(0f, 2f);
+            var trimImg = topTrim.GetComponent<Image>();
+            trimImg.color = new Color32(206, 174, 108, 175);
+            trimImg.raycastTarget = false;
 
             _subtitleGroup = panel.GetComponent<CanvasGroup>();
             _subtitleGroup.alpha = 0f;

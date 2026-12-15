@@ -41,3 +41,10 @@
 ## 4. PHASE F UI 절차적 그래픽 및 크레딧 정합성
 - `Assets/Script/Notebook/NotebookVisualSkin.cs`: 탐정 수첩 종이 결, 제본 중앙 그림자, 용의자·증인 익명 실루엣 초상화를 런타임 절차적 텍스처로 생성(외부 인물 사진 및 미인증 이미지 미사용).
 - 메인 메뉴 및 엔딩 결과 화면의 `제작 크레딧` UI(`GameFlowView.ShowCredits`)에 위 Poly Haven CC0 텍스처 12종 원제작자·URL, 자체 제작 3D 메시 16종·프리팹 25종, 자체 합성 오리지널 WAV 60종, AI 개발 도구 활용 내역을 반영함. 제작자 성명·소속 항목은 제출 전 직접 기입하도록 `[제출 전 기입: 제작자 이름 / 소속]`으로 표기함.
+
+## 5. CHARACTER PHASE 3~8 탐정 캐릭터 (Tripo AI 및 후가공)
+
+- Tripo AI에서 기본 탐정 전신 모델을 생성하고 자동 리깅, PBR 텍스처 및 제자리 Walk를 내보냈다. 원본 FBX와 텍스처는 `.utmp/Character/Source/`에 보존했다.
+- Blender와 Codex CLI 및 MCP로 원본 T-pose, 67개 본과 스킨 웨이트를 검사하고 신장을 178cm로 보정했다. 동일 리그를 사용하는 1인칭 팔을 분리하고 `FP_Idle`, `FP_Walk`, `FP_Interact`를 제작했다. `FP_Walk`에는 원본 Walk의 좌우 팔 스윙 타이밍을 활용했다. 원본 전신 Walk는 Blender 마스터에 별도로 보존했다.
+- 원본 BaseColor 4K, Normal 1K, Metallic·Roughness 2K를 사용했다. Blender 후가공 과정에서 URP Lit용 2K MetallicSmoothness 맵을 만들었다. R 채널은 원본 Metallic, A 채널은 1 − Roughness다.
+- Unity에는 `Assets/Characters/Detective/`의 FBX, 텍스처, URP Lit 머티리얼, Generic Avatar, Animator Controller 및 뷰모델 프리팹을 적용했다. 전신 프리팹은 보존용이며, 호텔 씬에는 1인칭 팔 프리팹만 인스턴스로 배치했다. `Detective_Master.blend` 원본은 `.utmp/Character/Output/`에 보존했다.

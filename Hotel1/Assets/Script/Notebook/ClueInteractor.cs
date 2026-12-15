@@ -26,8 +26,11 @@ namespace Hotel1.Notebook
         private string _feedbackMessage;
         private float _feedbackTimer;
         private AudioClip _bellClip;
+        private Coroutine _pendingDocument;
 
         public ClueInspectable CurrentTarget => _currentTarget;
+        public event System.Action Inspected;
+        public event System.Func<ClueInspectable, bool> InspectionReachRequested;
 
         public void Configure(
             Camera cam,
@@ -166,7 +169,7 @@ namespace Hotel1.Notebook
 
         public bool InspectTarget(ClueInspectable target)
         {
-            if (GameFlowController.IsGameplayBlocked) return false;
+            if (GameFlowController.IsGameplayBlocked || _pendingDocument != null) return false;
             if (target == null || notebook == null)
             {
                 return false;
@@ -180,13 +183,19 @@ namespace Hotel1.Notebook
             CaseRecordData record = notebook.GetRecordById(target.RecordId);
             if (target.InteractionType == ClueInteractionType.Safe)
             {
-                return finale != null && finale.OpenSafe(target);
+                bool opened = finale != null && finale.OpenSafe(target);
+                if (opened) Inspected?.Invoke();
+                return opened;
             }
             if (record != null && record.requiresSafeOpening) return false;
             if (target.InteractionType == ClueInteractionType.Report)
             {
                 if (finale == null) return false;
-                if (finale.OpenReport()) return true;
+                if (finale.OpenReport())
+                {
+                    Inspected?.Invoke();
+                    return true;
+                }
                 if (documentViewer != null)
                 {
                     var required = finale.EvidenceCount(EvidenceKind.Required);
@@ -206,6 +215,8 @@ namespace Hotel1.Notebook
                         : target.DocBody;
                     _feedbackTimer = 2.2f;
                     UpdatePromptUI();
+                    InspectionReachRequested?.Invoke(target);
+                    Inspected?.Invoke();
                     return false;
 
                 case ClueInteractionType.Observation:
@@ -231,6 +242,8 @@ namespace Hotel1.Notebook
                     _feedbackMessage = newlyUnlocked ? $"{obs}\n수첩에 기록됨" : obs;
                     _feedbackTimer = 2.6f;
                     UpdatePromptUI();
+                    InspectionReachRequested?.Invoke(target);
+                    Inspected?.Invoke();
                     return newlyUnlocked;
                 }
 
@@ -249,9 +262,13 @@ namespace Hotel1.Notebook
                         notebook.TryUnlockGoal(target.GoalId);
                     }
 
+                    bool reachShown = InspectionReachRequested?.Invoke(target) == true;
                     if (documentViewer != null)
                     {
-                        documentViewer.OpenDocument(title, body, source, newlyUnlocked);
+                        if (newlyUnlocked && reachShown && isActiveAndEnabled)
+                            _pendingDocument = StartCoroutine(RevealDocumentAfterReach(title, body, source));
+                        else
+                            documentViewer.OpenDocument(title, body, source, newlyUnlocked);
                         _feedbackMessage = null;
                         _feedbackTimer = 0f;
                     }
@@ -264,14 +281,54 @@ namespace Hotel1.Notebook
                     }
 
                     UpdatePromptUI();
+                    Inspected?.Invoke();
                     return newlyUnlocked;
                 }
             }
         }
 
+        private System.Collections.IEnumerator RevealDocumentAfterReach(string title, string body, string source)
+        {
+            float revealAt = Time.time + TrueFirstPersonBodyController.DocumentRevealDelay;
+            do
+            {
+                yield return null;
+                // The clue is already acquired. A newly opened modal takes priority.
+                if (GameFlowController.IsGameplayBlocked || documentViewer == null || documentViewer.IsOpen ||
+                    (notebook != null && notebook.IsOpen) || (finale != null && finale.BlocksInput) ||
+                    (elevatorManager != null && elevatorManager.IsTransitioning))
+                {
+                    _pendingDocument = null;
+                    yield break;
+                }
+            } while (Time.time < revealAt);
+
+            _pendingDocument = null;
+            documentViewer.OpenDocument(title, body, source, true);
+        }
+
+        private void OnDisable()
+        {
+            if (_pendingDocument == null) return;
+            StopCoroutine(_pendingDocument);
+            _pendingDocument = null;
+        }
+
         internal void RingCheckoutBell()
         {
             if (checkoutBell != null) PlayServiceBellChime(checkoutBell);
+        }
+
+        public void ClearPromptAndFeedbackImmediate()
+        {
+            _currentTarget = null;
+            _feedbackMessage = null;
+            _feedbackTimer = 0f;
+            if (promptText != null)
+            {
+                promptText.text = string.Empty;
+                promptText.gameObject.SetActive(false);
+            }
         }
 
         private void PlayServiceBellChime(GameObject targetGo)

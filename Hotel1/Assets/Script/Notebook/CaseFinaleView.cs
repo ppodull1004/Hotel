@@ -254,15 +254,19 @@ namespace Hotel1.Notebook
                     accent = Ember;
                     break;
             }
-            var caption = Rect("Ending caption", _root, 0, 0, 760, 205);
+            // Placed cleanly above the bottom-center HorrorSubtitleCanvas band (y=92..160)
+            // so Ending Caption (y=194..388, x=68..708) and Audio Subtitle (y=92..160, x=480..1440)
+            // never overlap at 1280x720, 1920x1080, or 2560x1440.
+            var caption = Rect("Ending caption", _root, 0, 0, 640, 194);
             caption.anchorMin = caption.anchorMax = new Vector2(0, 0);
-            caption.anchoredPosition = new Vector2(68, 251);
+            caption.anchoredPosition = new Vector2(68, 388);
             caption.SetAsFirstSibling();
-            Panel(caption, "Caption shade", 0, 0, 760, 205, new Color32(10, 13, 17, 225));
-            Panel(caption, "Accent", 0, 0, 5, 205, accent);
-            Text(caption, "Ending image title", subject, 33, 25, 700, 66,
-                ending == CaseEnding.Bad ? 62 : 33, accent);
-            Text(caption, "Ending image note", line, 34, 106, 680, 79, 26, Pale, TextAlignmentOptions.TopLeft);
+            Panel(caption, "Caption shade", 0, 0, 640, 194, new Color32(14, 15, 17, 232));
+            Panel(caption, "Caption top rim", 0, 0, 640, 1, Rim);
+            Panel(caption, "Accent", 0, 0, 5, 194, accent);
+            Text(caption, "Ending image title", subject, 30, 22, 580, 66,
+                ending == CaseEnding.Bad ? 58 : 32, accent);
+            Text(caption, "Ending image note", line, 32, 100, 580, 78, 24, Pale, TextAlignmentOptions.TopLeft);
         }
 
         internal void SetFade(float alpha) => _fade.color = new Color(0, 0, 0, alpha);

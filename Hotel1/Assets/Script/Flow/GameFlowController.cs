@@ -616,6 +616,16 @@ namespace Hotel1.Flow
             }
         }
 
+        public void HideStartHudImmediate()
+        {
+            if (_hudCoroutine != null)
+            {
+                StopCoroutine(_hudCoroutine);
+                _hudCoroutine = null;
+            }
+            _view?.HideStartHud();
+        }
+
         private void EnterPlayingImmediate(bool showStartHud)
         {
             _state = GameFlowState.Playing;

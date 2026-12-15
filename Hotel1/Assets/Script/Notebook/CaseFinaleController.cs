@@ -296,12 +296,25 @@ namespace Hotel1.Notebook
             var score = _report.Grade();
             _score = score;
             _finishedAt = Time.realtimeSinceStartupAsDouble;
+            SuppressGameplayHudForEnding();
             Enter(Panel.Ending);
             StartCoroutine(PlayEnding(score));
         }
 
+        private void SuppressGameplayHudForEnding()
+        {
+            GameHudOverlay.Instance?.SetEndingHudSuppressed(true);
+            GameFlowController.Instance?.HideStartHudImmediate();
+            if (player != null)
+            {
+                var interactor = player.GetComponent<ClueInteractor>();
+                if (interactor != null) interactor.ClearPromptAndFeedbackImmediate();
+            }
+        }
+
         private IEnumerator PlayEnding(CaseReport.Score score)
         {
+            SuppressGameplayHudForEnding();
             _ui.BeginEnding(() => _skipEnding = true);
             EndingStarted?.Invoke(score.Ending);
             yield return Fade(0, 1, .55f);
@@ -378,6 +391,7 @@ namespace Hotel1.Notebook
         public void DebugClosePreview()
         {
             _score = null;
+            GameHudOverlay.Instance?.SetEndingHudSuppressed(false);
             if (_panel != Panel.None)
             {
                 _panel = Panel.None;
