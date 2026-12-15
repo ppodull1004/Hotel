@@ -9,14 +9,14 @@ namespace Hotel1.Notebook
 {
     internal sealed class CaseFinaleView
     {
-        private static readonly Color Ink = new Color32(19, 23, 27, 255);
-        private static readonly Color Rim = new Color32(49, 57, 61, 255);
-        private static readonly Color Tile = new Color32(36, 44, 48, 255);
-        private static readonly Color Pale = new Color32(238, 235, 221, 255);
-        private static readonly Color Muted = new Color32(170, 181, 181, 255);
-        private static readonly Color Gold = new Color32(218, 188, 122, 255);
+        private static readonly Color Ink = new Color32(22, 20, 19, 255);
+        private static readonly Color Rim = new Color32(79, 70, 58, 220);
+        private static readonly Color Tile = new Color32(36, 33, 30, 255);
+        private static readonly Color Pale = new Color32(238, 233, 219, 255);
+        private static readonly Color Muted = new Color32(168, 162, 150, 255);
+        private static readonly Color Gold = new Color32(206, 174, 108, 255);
         private static readonly Color Mint = new Color32(156, 218, 182, 255);
-        private static readonly Color Ember = new Color32(245, 151, 128, 255);
+        private static readonly Color Ember = new Color32(216, 118, 96, 255);
 
         private readonly Canvas _canvas;
         private readonly TMP_FontAsset _font;
@@ -137,33 +137,40 @@ namespace Hotel1.Notebook
         internal void ShowReport(CaseReport report, int index, Func<string, bool> unlocked,
             Action<int> answer, Action<int> evidence, Action<int> move, Action confirm, Action close)
         {
-            Card("Final case report", 1260, 790, Gold);
+            Card("Final case report", 1280, 824, Gold);
             var question = CaseReport.Questions[index];
             int completed = report.CompletedCount(unlocked);
-            Text(_card, "Report identifier", "FINAL CASE REPORT    /    2016-1107", 54, 26, 775, 33, 18, Gold);
-            Text(_card, "Report title", "해원호텔 미제살인사건", 54, 61, 900, 60, 43, Pale);
-            Text(_card, "Completion", $"작성 완료   {completed} / {CaseReport.Questions.Length}", 912, 55, 292, 52,
-                24, Pale, TextAlignmentOptions.MidlineRight);
-            Panel(_card, "Rule", 54, 138, 1152, 1, Rim);
+            Text(_card, "Report identifier", "FINAL CASE REPORT    /    CASE FILE 2016-1107", 54, 24, 775, 30, 17, Gold);
+            Text(_card, "Report title", "해원호텔 304호 미제살인사건 · 최종 보고서", 54, 56, 900, 54, 38, Pale);
+            Text(_card, "Completion", $"작성 진행   {completed} / {CaseReport.Questions.Length}", 930, 52, 296, 52,
+                23, completed == CaseReport.Questions.Length ? Mint : Gold, TextAlignmentOptions.MidlineRight);
+            Panel(_card, "Rule", 54, 124, 1172, 1, Rim);
+
+            var missingList = new List<string>();
             for (int i = 0; i < CaseReport.Questions.Length; i++)
             {
                 int page = i;
                 bool ready = report.AnswerAt(i) >= 0 && report.EvidenceAt(i) >= 0;
-                ButtonAt(_card, "Question " + (i + 1), $"{i + 1:00}{(ready ? "  ·  작성" : "")}",
-                    54 + i * 126, 156, 115, 44, () => move(page - index), i == index ? Gold : Tile, 19,
-                    i == index ? Ink : Pale);
+                if (!ready) missingList.Add($"Q{i + 1:00}");
+                string pillText = $"Q{i + 1:00}  ·  {(ready ? "작성" : "미작성")}";
+                Color pillBg = i == index ? Gold : (ready ? new Color32(42, 54, 46, 255) : Tile);
+                Color pillFg = i == index ? Ink : (ready ? Mint : Muted);
+                ButtonAt(_card, "Question " + (i + 1), pillText,
+                    54 + i * 158, 142, 146, 44, () => move(page - index), pillBg, 18, pillFg);
             }
-            Text(_card, "Question", $"{question.Id}    {question.Title}", 54, 220, 1152, 62, 32, Pale);
-            Panel(_card, "Answer section", 54, 301, 556, 334, new Color32(25, 30, 35, 255));
-            Panel(_card, "Evidence section", 628, 301, 578, 334, new Color32(25, 30, 35, 255));
-            Text(_card, "Answer label", "판단", 75, 313, 512, 42, 24, Gold);
-            Text(_card, "Evidence label", "판단 근거", 648, 313, 538, 42, 24, Gold);
+            Text(_card, "Question", $"{question.Id}    {question.Title}", 54, 204, 1172, 54, 30, Pale);
+            Panel(_card, "Answer section", 54, 274, 566, 336, new Color32(28, 25, 23, 255));
+            Panel(_card, "Answer accent", 54, 274, 566, 3, Gold);
+            Panel(_card, "Evidence section", 640, 274, 586, 336, new Color32(28, 25, 23, 255));
+            Panel(_card, "Evidence accent", 640, 274, 586, 3, Gold);
+            Text(_card, "Answer label", "결론 선택", 76, 286, 512, 38, 22, Gold);
+            Text(_card, "Evidence label", "제출 근거 선택", 662, 286, 538, 38, 22, Gold);
             for (int i = 0; i < question.Answers.Length; i++)
             {
                 int option = i;
                 bool selected = report.AnswerAt(index) == i;
-                ButtonAt(_card, "Answer " + i, $"{(char)('A' + i)}    {question.Answers[i]}", 75, 366 + i * 64,
-                    514, 54, () => answer(option), selected ? Gold : Tile, 23,
+                ButtonAt(_card, "Answer " + i, $"{(char)('A' + i)}    {question.Answers[i]}", 76, 336 + i * 64,
+                    522, 54, () => answer(option), selected ? Gold : Tile, 22,
                     selected ? Ink : Pale, TextAlignmentOptions.MidlineLeft);
             }
             for (int i = 0; i < question.Evidence.Length; i++)
@@ -173,16 +180,33 @@ namespace Hotel1.Notebook
                 bool available = report.HasEvidence(index, i, unlocked);
                 string refs = available ? string.Join(" + ", question.Evidence[i].Records) : "미확보";
                 ButtonAt(_card, "Evidence " + i, $"{(char)('A' + i)}    {question.Evidence[i].Label}\n       {refs}",
-                    648, 366 + i * 78, 538, 68, () => evidence(option), selected ? Gold : Tile, 21,
+                    662, 336 + i * 78, 542, 68, () => evidence(option), selected ? Gold : Tile, 20,
                     selected ? Ink : available ? Pale : Muted, TextAlignmentOptions.MidlineLeft).interactable = available;
             }
-            Text(_card, "Report help", "결론과 확보한 근거를 하나씩 선택하세요.", 54, 646, 900, 41, 20, Muted);
-            ButtonAt(_card, "Close report", "수첩 닫기", 54, 710, 170, 53, close, Tile, 21);
-            ButtonAt(_card, "Previous question", "이전", 690, 710, 114, 53, () => move(-1), Tile, 22).interactable = index > 0;
-            ButtonAt(_card, "Next question", "다음", 816, 710, 114, 53, () => move(1), Tile, 22).interactable =
+
+            // Selected summary strip + missing question status (never hints correctness!)
+            Panel(_card, "SelectionSummaryBox", 54, 626, 1172, 76, new Color32(31, 28, 25, 255));
+            Panel(_card, "SelectionSummaryBar", 54, 626, 4, 76, Gold);
+            int curAns = report.AnswerAt(index);
+            int curEv = report.EvidenceAt(index);
+            string ansSummary = curAns >= 0 ? question.Answers[curAns] : "미선택";
+            string evSummary = curEv >= 0
+                ? $"{question.Evidence[curEv].Label} ({string.Join(" + ", question.Evidence[curEv].Records)})"
+                : "미선택";
+            Text(_card, "SelectionSummaryLine1", $"현재 선택 ({question.Id})   ·   결론: {ansSummary}   |   근거: {evSummary}",
+                74, 634, 1134, 30, 18, Pale, TextAlignmentOptions.MidlineLeft);
+            string missingNote = missingList.Count == 0
+                ? "모든 문항 작성이 완료되었습니다. '제출 확인'으로 보고서를 확정할 수 있습니다."
+                : $"미완성 문항: {string.Join(", ", missingList)}   ·   모든 문항의 결론과 근거를 선택하세요.";
+            Text(_card, "Report help", missingNote, 74, 666, 1134, 28, 16.5f, missingList.Count == 0 ? Mint : Muted, TextAlignmentOptions.MidlineLeft);
+
+            Panel(_card, "FooterRule", 54, 720, 1172, 1, Rim);
+            ButtonAt(_card, "Close report", "닫기  ·  Esc", 54, 740, 180, 54, close, Tile, 20);
+            ButtonAt(_card, "Previous question", "◀  이전", 700, 740, 124, 54, () => move(-1), Tile, 20).interactable = index > 0;
+            ButtonAt(_card, "Next question", "다음  ▶", 836, 740, 124, 54, () => move(1), Tile, 20).interactable =
                 index < CaseReport.Questions.Length - 1;
             bool readyToSubmit = completed == CaseReport.Questions.Length;
-            ButtonAt(_card, "Review submission", "제출 확인", 955, 710, 251, 53, confirm, Gold, 23,
+            ButtonAt(_card, "Review submission", "최종 제출 확인", 974, 740, 252, 54, confirm, Gold, 22,
                 readyToSubmit ? Ink : Muted).interactable = readyToSubmit;
         }
 
@@ -244,7 +268,7 @@ namespace Hotel1.Notebook
         internal void SetFade(float alpha) => _fade.color = new Color(0, 0, 0, alpha);
 
         internal void ShowResults(CaseReport.Score score, TimeSpan duration, (int Found, int Total) required,
-            (int Found, int Total) optional, Action restart, Action mainMenu, Action quit)
+            (int Found, int Total) optional, Action restart, Action mainMenu, Action credits, Action quit)
         {
             string id;
             string title;
@@ -254,42 +278,45 @@ namespace Hotel1.Notebook
             switch (score.Ending)
             {
                 case CaseEnding.True:
-                    id = "END_TRUE";
+                    id = "END_TRUE   ·   TRUE ENDING";
                     title = "마지막 투숙객";
                     outcome = "CASE CLOSED   ·   사건 해결";
                     epilogue = "새로운 증거 확보로 해원호텔 살인사건의 수사가 재개되었다.\n\n한도윤은 살인 혐의로 체포되었다. 최민석의 횡령과 호텔의 불법 사업 역시 재수사 대상에 올랐다.\n\n박정호에게 씌워졌던 살인범이라는 오명은 마침내 벗겨졌다.\n\n해원호텔의 마지막 투숙객은 10년 만에 체크아웃했다.";
                     accent = Gold;
                     break;
                 case CaseEnding.Normal:
-                    id = "END_NORMAL";
+                    id = "END_NORMAL   ·   NORMAL ENDING";
                     title = "불완전한 진실";
                     outcome = "CASE UNSOLVED   ·   수사 재개";
                     epilogue = "수사는 재개되었지만, 제출한 기록만으로는 범행을 충분히 입증할 수 없었다.\n\n탐정이 호텔을 떠난 뒤 404호 전화기가 다시 울렸다.\n\n진실을 아는 것과 진실을 증명하는 것은 다르다.";
                     accent = Muted;
                     break;
                 default:
-                    id = "END_BAD";
+                    id = "END_BAD   ·   BAD ENDING";
                     title = "반복되는 밤";
                     outcome = "CASE UNSOLVED   ·   사건 미해결";
                     epilogue = "호텔의 문이 닫힌 뒤, 아무도 없는 엘리베이터가 4층에서 멈췄다. 안쪽에서 세탁 카트의 바퀴 소리가 들렸다.\n\n23:28.\n\n그날 밤은 아직 끝나지 않았다.";
                     accent = Ember;
                     break;
             }
-            Card("Case results", 1170, 720, accent);
-            Text(_card, "Ending ID", id, 54, 36, 720, 36, 21, accent);
-            Text(_card, "Ending title", title, 54, 80, 1020, 83, 61, Pale);
-            Text(_card, "Case outcome", outcome, 56, 173, 1030, 43, 26, accent);
-            Panel(_card, "Result rule", 54, 237, 1062, 1, Rim);
-            Panel(_card, "Scores", 753, 268, 363, 344, Tile);
-            Text(_card, "Epilogue", epilogue, 55, 270, 652, 346, 26, Pale, TextAlignmentOptions.TopLeft);
-            Text(_card, "Points", $"{score.Points} / 100", 779, 284, 312, 59, 42, accent);
+            Card("Case results", 1200, 740, accent);
+            Text(_card, "Ending ID", id, 54, 34, 720, 32, 18, accent);
+            Text(_card, "Ending title", title, 54, 72, 1060, 78, 58, Pale);
+            Text(_card, "Case outcome", outcome, 56, 158, 1060, 38, 24, accent);
+            Panel(_card, "Result rule", 54, 214, 1092, 1, Rim);
+            Panel(_card, "Scores", 764, 246, 382, 362, Tile);
+            Panel(_card, "Scores accent", 764, 246, 382, 3, accent);
+            Text(_card, "Epilogue", epilogue, 55, 250, 672, 360, 24, Pale, TextAlignmentOptions.TopLeft);
+            Text(_card, "Points", $"{score.Points} / 100", 790, 266, 330, 56, 40, accent);
             string time = $"{(int)duration.TotalMinutes:00}:{duration.Seconds:00}";
             Text(_card, "Results breakdown",
                 $"플레이 시간   {time}\n공식 단서   {required.Found + optional.Found} / {required.Total + optional.Total}\n필수 단서   {required.Found} / {required.Total}\n선택 단서   {optional.Found} / {optional.Total}\n추리 정확도   {score.Answers * 20}%\n판단 근거 정확도   {score.Evidence * 20}%",
-                779, 361, 313, 220, 23, Pale, TextAlignmentOptions.TopLeft);
-            ButtonAt(_card, "Quit", "게임 종료", 54, 639, 220, 54, quit, Tile, 22);
-            ButtonAt(_card, "MainMenu", "메인 메뉴로 돌아가기", 470, 639, 304, 54, mainMenu, Tile, 22);
-            ButtonAt(_card, "Restart", "다시 플레이하기", 798, 639, 318, 54, restart, accent, 23, Ink);
+                790, 342, 332, 244, 22, Pale, TextAlignmentOptions.TopLeft);
+            Panel(_card, "BottomRule", 54, 632, 1092, 1, Rim);
+            ButtonAt(_card, "Quit", "게임 종료", 54, 654, 190, 54, quit, Tile, 20);
+            ButtonAt(_card, "Credits", "크레딧", 260, 654, 174, 54, credits, Tile, 20);
+            ButtonAt(_card, "MainMenu", "메인 메뉴로", 554, 654, 266, 54, mainMenu, Tile, 20);
+            ButtonAt(_card, "Restart", "다시 플레이하기", 838, 654, 308, 54, restart, accent, 22, Ink);
         }
 
         private static RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)

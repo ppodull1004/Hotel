@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cb59118fd202214ea60b70a1fc7db2b, type: 3}
+  m_Name: HotelAudioLibrary
+  m_EditorClassIdentifier: 
+  ambLobby: {fileID: 8300000, guid: e3f6d487ac2966e4091fac49bcf790f9, type: 3}
+  ambLaundry: {fileID: 8300000, guid: b8df1f6a1fb44ee4b9e6e076a01d3c57, type: 3}
+  ambFloor2: {fileID: 8300000, guid: 3c7c6fe110e88a449aa2a7b43456d768, type: 3}
+  ambFloor3: {fileID: 8300000, guid: af0ebe354d2a86240957ac1ccacdb40c, type: 3}
+  ambFloor4: {fileID: 8300000, guid: 4b709df0cdb85c448b2ebc31dc35294b, type: 3}
+  ambRoom404: {fileID: 8300000, guid: 53742f6c7ad25784ebaa101432f54f16, type: 3}
+  ambElevatorIdle: {fileID: 8300000, guid: fbd90ac7d74459942869e6ed3b9965d7, type: 3}
+  bgmMainMenu: {fileID: 8300000, guid: 55845e27035f2f44ca6d662df86fe644, type: 3}
+  bgmIntro: {fileID: 8300000, guid: d1ab9b0ec953f734aa55f0a12bef279b, type: 3}
+  bgmExploration: {fileID: 8300000, guid: 214a007146946504f81eadd384509404, type: 3}
+  bgmTension: {fileID: 8300000, guid: e259f693029a78547a39caafa076887e, type: 3}
+  bgmReport: {fileID: 8300000, guid: f109417f40ec9e84a9b11e2d810ce921, type: 3}
+  bgmEndingTrue: {fileID: 8300000, guid: 80da2a1577181084d829fd70b958b033, type: 3}
+  bgmEndingNormal: {fileID: 8300000, guid: 6f6eaf0328923e3438db4e4c81b6b01d, type: 3}
+  bgmEndingBad: {fileID: 8300000, guid: 59b8aa9461b22344a8788e1e68776562, type: 3}
+  footstepsCarpet:
+  - {fileID: 8300000, guid: 8a07e73b19a3a3745ab7d09a1b22ae56, type: 3}
+  - {fileID: 8300000, guid: 8e759b5dc44aa2f4e9090e05e7ac35d9, type: 3}
+  - {fileID: 8300000, guid: 9ecb92261ad43444ea5f6b14742242b2, type: 3}
+  footstepsTile:
+  - {fileID: 8300000, guid: 6425dbd653eb4ba4480f3a0d7dbb8f0e, type: 3}
+  - {fileID: 8300000, guid: 39daf16c4993c93438a374f59a0431b3, type: 3}
+  - {fileID: 8300000, guid: 7c85b3d0c0042e94fa620c6c73a8e3ee, type: 3}
+  footstepsWood:
+  - {fileID: 8300000, guid: 65b76de49a4531745ac20b9bc38dd41f, type: 3}
+  - {fileID: 8300000, guid: a0539367242366445baca8064bfb00bc, type: 3}
+  - {fileID: 8300000, guid: d29d9ee047248fd4b8be337237ef48b3, type: 3}
+  footstepsMetal:
+  - {fileID: 8300000, guid: 8b6f3f7d08cf29a4ea236ff49f1f03d1, type: 3}
+  - {fileID: 8300000, guid: 1dba12b7b60f67c4bb06073e3dd24324, type: 3}
+  - {fileID: 8300000, guid: 5dc28bf24bb93df469df4d2ce9becd21, type: 3}
+  sfxServiceBell: {fileID: 8300000, guid: 2cb816cdbbe29db48a45ea880b233dcf, type: 3}
+  sfxPaperRustle: {fileID: 8300000, guid: b0fcbae27f6028f41876858f9edca617, type: 3}
+  sfxNotebookOpen: {fileID: 8300000, guid: 120a9a7e3ee0d3947876a1bac359c06d, type: 3}
+  sfxNotebookClose: {fileID: 8300000, guid: f0239f3b72f058848a9802751842ce20, type: 3}
+  sfxPageFlip: {fileID: 8300000, guid: 927e05f509c344f4384dbe6530889a6c, type: 3}
+  sfxClueAcquired: {fileID: 8300000, guid: 19159f66d3029d24b922d98c23301a18, type: 3}
+  sfxDeductionMatch: {fileID: 8300000, guid: 72f73305fc7ed584b8ecebf0df2d63bb, type: 3}
+  sfxUiHover: {fileID: 8300000, guid: 0c7d4618e2e41ce4cb929787e969f245, type: 3}
+  sfxUiClick: {fileID: 8300000, guid: bd901d7d2a258974f8fcf578762f6a6f, type: 3}
+  sfxUiCancel: {fileID: 8300000, guid: f9e49f2238cb8694c81fe1596fcbdd59, type: 3}
+  sfxReportSubmit: {fileID: 8300000, guid: 19a282790bfc9fc46ad09433b884c4c6, type: 3}
+  sfxElevButton: {fileID: 8300000, guid: 69e11214c1d631a4091d749da0f4f380, type: 3}
+  sfxElevDoorClose: {fileID: 8300000, guid: 807cc0ab839cde043a73f32495a804b6, type: 3}
+  sfxElevDoorOpen: {fileID: 8300000, guid: fb20e6ce41b0b904582276ef01357ad7, type: 3}
+  sfxElevMoveLoop: {fileID: 8300000, guid: 62583f871f39b4043b33a880de17793f, type: 3}
+  sfxElevArriveBell: {fileID: 8300000, guid: 42eb6462b2268bd4ca07e1ba55c40a28, type: 3}
+  sfxSafeKey: {fileID: 8300000, guid: 18d1478436c51904d9dae3993f0e8802, type: 3}
+  sfxSafeDelete: {fileID: 8300000, guid: 85d793bde6ea9bc4eb198cf0722988c0, type: 3}
+  sfxSafeError: {fileID: 8300000, guid: 2d2a074498ae2a94aa5cac8342cd35bc, type: 3}
+  sfxSafeUnlock: {fileID: 8300000, guid: 12d7ab0c5d930fe44b562c3a5173099b, type: 3}
+  sfxSafeDoorOpen: {fileID: 8300000, guid: 650173828d082424abaeae23e3be967f, type: 3}
+  sfxFrontPhoneClick: {fileID: 8300000, guid: bbbcb31434aa4654a91877997467e0ce, type: 3}
+  sfxDoorHandle: {fileID: 8300000, guid: 6225e3ba6e978ca499fca20905532623, type: 3}
+  hrrLaundryCartRoll: {fileID: 8300000, guid: 5a5fb3b68c92c8e4b88f93cdce2df65f, type: 3}
+  hrrKeysJingle: {fileID: 8300000, guid: 5cfe369540372d244bd60d51966c15ec, type: 3}
+  hrrTripleKnock: {fileID: 8300000, guid: cb5cad5a579233c4c81db24c142bd93b, type: 3}
+  hrrPaperShuffleGhost: {fileID: 8300000, guid: 16bfdf7ce07373c4f91e429a58227ece, type: 3}
+  hrrPhoneRing304: {fileID: 8300000, guid: b3cdaa3adb49d1546b2e26f686b44b56, type: 3}
+  hrrPhoneStaticVoice: {fileID: 8300000, guid: 0d0f9bbbc63b8574e9dc259318cbc6c3, type: 3}
+  hrrHeavyDragCorridor: {fileID: 8300000, guid: 5182853dfe8625b4ebeec6ceba3e4aa3, type: 3}
+  hrrWallThud403: {fileID: 8300000, guid: 1f084231022116946a85d6deab8a62ca, type: 3}
+  hrrShadowStinger404: {fileID: 8300000, guid: 995101a9ede8da04696493a8283b2e67, type: 3}
+  hrrFootstepsBehind: {fileID: 8300000, guid: 9f1c518544df22c419ce364978529872, type: 3}

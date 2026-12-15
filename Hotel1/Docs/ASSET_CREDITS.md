@@ -23,3 +23,21 @@
 - `Assets/Meshes/Hotel/*.asset`: 프로젝트 내에서 직접 생성한 베벨·곡면·주름·몰딩·세탁기 도어링 프로파일 3D 메시 16종(침대·베개·이불·주름 커튼·의자·전화기·호출 벨·금고·캐리어·조명기구·문틀·몰딩·산업용 세탁기 드럼 링 등).
 - `Assets/Prefabs/Hotel/*.prefab`: 재사용 가능한 시각 전용 호텔 프리팹 25종(D-1 17종 + D-2 8종: `HotelIndustrialWasher`, `HotelLaundryCartVisual`, `HotelMetalShelf`, `HotelFluorescentLight`, `HotelFilingCabinet`, `HotelArchiveBoxStack`, `HotelToolbox`, `HotelDeskLamp`).
 - `Assets/Textures/PBR/_URP_Maps/*_MetSmooth.png`: 위 CC0 Roughness 텍스처를 Unity URP Lit `MetallicGlossMap`(Alpha = `1 - Roughness`) 규격으로 변환하여 생성한 파생 텍스처.
+
+
+## 3. PHASE E 사운드 및 심리적 공포 연출 에셋 (프로젝트 자체 절차적 합성 음원)
+외부 유료/미인증 다운로드에 의존하지 않고, Unity 프로젝트 내부 DSP 합성 파이프라인으로 제작한 오리지널 WAV 음원 60종(원본 총 `44.94 MB`, 런타임 Vorbis/ADPCM 압축 임포트 적용) 및 H09 커튼 그림자 텍스처 1종이다.
+
+| 분류 | 경로 | 수량 | Unity 임포트 설정 | 용도 |
+|---|---|---|---|---|
+| 공간별 환경음 | `Assets/Audio/Ambience/AMB_*.wav` | 7 | `CompressedInMemory` / Vorbis (Q=0.65) | 1층 로비·빨래방·2/3/4층·404호·엘리베이터 대기 환경음 루프 |
+| BGM & 긴장 레이어 | `Assets/Audio/BGM/BGM_*.wav` | 8 | `Streaming` / Vorbis (Q=0.68) | 메인 메뉴·인트로·탐색·긴장·보고서·TRUE/NORMAL/BAD 엔딩 음악 |
+| 재질별 발소리 | `Assets/Audio/Footsteps/FS_*.wav` | 12 | `DecompressOnLoad` / ADPCM / Mono | 카펫·화강석/타일·목재·금속 4종 × 3변형 발소리 |
+| 상호작용·UI·금고·엘리베이터 SFX | `Assets/Audio/SFX/SFX_*.wav` | 23 | `DecompressOnLoad` / ADPCM / Mono | 호출 벨·전화기·종이·수첩·단서·추리·UI·엘리베이터·금고·보고서 효과음 |
+| 공식 공포 이벤트(H01~H10) | `Assets/Audio/Horror/HRR_*.wav` | 10 | `DecompressOnLoad` / ADPCM / Mono | 세탁 카트·열쇠·노크·서류·304호 전화/잡음·복도 끌림·403 벽 충격·404 인영·등 뒤 발소리 |
+| H09 커튼 그림자 텍스처 | `Assets/Textures/HotelPBR/Tex_ShadowSilhouette404.png` | 1 | RGBA32 Soft-Feathered Alpha | 404호 커튼 인영(`Room404_ShadowSilhouette`) 전용 페더링 실루엣 텍스처 |
+
+
+## 4. PHASE F UI 절차적 그래픽 및 크레딧 정합성
+- `Assets/Script/Notebook/NotebookVisualSkin.cs`: 탐정 수첩 종이 결, 제본 중앙 그림자, 용의자·증인 익명 실루엣 초상화를 런타임 절차적 텍스처로 생성(외부 인물 사진 및 미인증 이미지 미사용).
+- 메인 메뉴 및 엔딩 결과 화면의 `제작 크레딧` UI(`GameFlowView.ShowCredits`)에 위 Poly Haven CC0 텍스처 12종 원제작자·URL, 자체 제작 3D 메시 16종·프리팹 25종, 자체 합성 오리지널 WAV 60종, AI 개발 도구 활용 내역을 반영함. 제작자 성명·소속 항목은 제출 전 직접 기입하도록 `[제출 전 기입: 제작자 이름 / 소속]`으로 표기함.

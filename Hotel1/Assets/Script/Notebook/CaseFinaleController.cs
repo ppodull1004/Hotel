@@ -50,6 +50,7 @@ namespace Hotel1.Notebook
 
         public bool IsOpen => _panel != Panel.None;
         public bool BlocksInput => IsOpen || _releasedFrame == Time.frameCount;
+        internal event System.Action<CaseEnding> EndingStarted;
         public bool CanFileReport
         {
             get
@@ -178,6 +179,7 @@ namespace Hotel1.Notebook
         {
             if (_panel != Panel.Pin || safe.IsOpening || _pin.Length == 4) return;
             _pin += digit.ToString();
+            GameAudioRouter.PlaySafeKey();
             _ui.UpdatePin(_pin, PinHint(), false);
         }
 
@@ -185,6 +187,7 @@ namespace Hotel1.Notebook
         {
             if (_pin.Length == 0 || safe.IsOpening) return;
             _pin = _pin.Substring(0, _pin.Length - 1);
+            GameAudioRouter.PlaySafeDelete();
             _ui.UpdatePin(_pin, PinHint(), false);
         }
 
@@ -192,6 +195,7 @@ namespace Hotel1.Notebook
         {
             if (safe.IsOpening) return;
             _pin = "";
+            GameAudioRouter.PlaySafeDelete();
             _ui.UpdatePin(_pin, PinHint(), false);
         }
 
@@ -207,6 +211,7 @@ namespace Hotel1.Notebook
             if (_panel != Panel.Pin || safe.IsOpening || safe.IsOpen) return;
             if (_pin.Length != 4)
             {
+                GameAudioRouter.PlaySafeError();
                 _ui.UpdatePin(_pin, "네 자리를 모두 입력하세요.", true);
                 return;
             }
@@ -214,10 +219,13 @@ namespace Hotel1.Notebook
             {
                 _invalidAttempts++;
                 _pin = "";
+                GameAudioRouter.PlaySafeError();
                 _ui.UpdatePin(_pin, $"비밀번호가 일치하지 않습니다.\n{PinHint()}", true);
                 return;
             }
             _pin = "";
+            GameAudioRouter.PlaySafeUnlock();
+            GameAudioRouter.PlaySafeDoorOpen(safe.transform.position);
             _ui.PinAccepted();
             StartCoroutine(FinishSafeOpening());
         }
@@ -284,6 +292,7 @@ namespace Hotel1.Notebook
         private void FileReport()
         {
             if (_panel != Panel.Confirm || !ReportIsComplete()) return;
+            GameAudioRouter.PlayReportSubmit();
             var score = _report.Grade();
             _score = score;
             _finishedAt = Time.realtimeSinceStartupAsDouble;
@@ -294,6 +303,7 @@ namespace Hotel1.Notebook
         private IEnumerator PlayEnding(CaseReport.Score score)
         {
             _ui.BeginEnding(() => _skipEnding = true);
+            EndingStarted?.Invoke(score.Ending);
             yield return Fade(0, 1, .55f);
             Transform marker = score.Ending == CaseEnding.True ? checkoutView :
                 score.Ending == CaseEnding.Normal ? phoneView : elevatorView;
@@ -316,7 +326,13 @@ namespace Hotel1.Notebook
             }
             AudioClip cue = score.Ending == CaseEnding.True ? checkoutCue :
                 score.Ending == CaseEnding.Normal ? phoneCue : elevatorCue;
-            if (cue != null) AudioSource.PlayClipAtPoint(cue, marker.position);
+            if (cue != null)
+            {
+                if (GameAudioRouter.Instance != null)
+                    GameAudioRouter.Instance.Play3D(cue, marker.position, 0.92f, 2f, 20f, isHorror: true);
+                else
+                    AudioSource.PlayClipAtPoint(cue, marker.position);
+            }
             else if (score.Ending == CaseEnding.True)
                 player.GetComponent<ClueInteractor>().RingCheckoutBell();
             _ui.SetEndingScene(score.Ending);
@@ -335,7 +351,39 @@ namespace Hotel1.Notebook
             Enter(Panel.Results);
             var duration = System.TimeSpan.FromSeconds(System.Math.Max(0, _finishedAt - _startedAt));
             _ui.ShowResults(score, duration, EvidenceCount(EvidenceKind.Required), EvidenceCount(EvidenceKind.Optional),
-                Restart, ReturnToMainMenu, () => Application.Quit());
+                Restart, ReturnToMainMenu, OpenCreditsFromResults, () => Application.Quit());
+        }
+
+        private void OpenCreditsFromResults()
+        {
+            if (GameFlowController.Instance != null)
+            {
+                GameFlowController.Instance.OpenCredits();
+            }
+        }
+
+        public void DebugShowResultsPreview(int endingIndex)
+        {
+            var score = endingIndex == 0
+                ? new CaseReport.Score(5, 5, true)
+                : endingIndex == 1
+                    ? new CaseReport.Score(4, 3, true)
+                    : new CaseReport.Score(2, 1, false);
+            _score = score;
+            Enter(Panel.Results);
+            _ui.ShowResults(score, System.TimeSpan.FromMinutes(14.5), EvidenceCount(EvidenceKind.Required), EvidenceCount(EvidenceKind.Optional),
+                Restart, ReturnToMainMenu, OpenCreditsFromResults, () => Application.Quit());
+        }
+
+        public void DebugClosePreview()
+        {
+            _score = null;
+            if (_panel != Panel.None)
+            {
+                _panel = Panel.None;
+                _ui.Hide();
+                player.SetNotebookOpen(false);
+            }
         }
 
         private IEnumerator Fade(float start, float end, float seconds)

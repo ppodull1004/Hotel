@@ -21,6 +21,7 @@ namespace Hotel1.Flow
         public float sfxVolume;       // 0 .. 1
         public float mouseSensitivity;// 0.05 .. 0.45
         public bool invertY;
+        public bool reducedHorrorLighting;
     }
 
     /// <summary>
@@ -40,6 +41,7 @@ namespace Hotel1.Flow
         private const string KeySfx = KeyPrefix + "SfxVol";
         private const string KeySens = KeyPrefix + "MouseSens";
         private const string KeyInvertY = KeyPrefix + "InvertY";
+        private const string KeyReducedHorrorLight = KeyPrefix + "ReducedHorrorLight";
 
         public static GameSettingsManager Instance { get; private set; }
 
@@ -103,7 +105,8 @@ namespace Hotel1.Flow
                 bgmVolume = 0.70f,
                 sfxVolume = 0.85f,
                 mouseSensitivity = 0.15f,
-                invertY = false
+                invertY = false,
+                reducedHorrorLighting = false
             };
         }
 
@@ -122,7 +125,8 @@ namespace Hotel1.Flow
                 bgmVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(KeyBgm, def.bgmVolume)),
                 sfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(KeySfx, def.sfxVolume)),
                 mouseSensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(KeySens, def.mouseSensitivity), 0.05f, 0.45f),
-                invertY = PlayerPrefs.GetInt(KeyInvertY, def.invertY ? 1 : 0) != 0
+                invertY = PlayerPrefs.GetInt(KeyInvertY, def.invertY ? 1 : 0) != 0,
+                reducedHorrorLighting = PlayerPrefs.GetInt(KeyReducedHorrorLight, def.reducedHorrorLighting ? 1 : 0) != 0
             };
         }
 
@@ -139,6 +143,7 @@ namespace Hotel1.Flow
             PlayerPrefs.SetFloat(KeySfx, _current.sfxVolume);
             PlayerPrefs.SetFloat(KeySens, _current.mouseSensitivity);
             PlayerPrefs.SetInt(KeyInvertY, _current.invertY ? 1 : 0);
+            PlayerPrefs.SetInt(KeyReducedHorrorLight, _current.reducedHorrorLighting ? 1 : 0);
             PlayerPrefs.Save();
         }
 
@@ -239,6 +244,13 @@ namespace Hotel1.Flow
         {
             _current.invertY = invertY;
             ApplyControls();
+            SaveToPrefs();
+            SettingsApplied?.Invoke(_current);
+        }
+
+        public void SetReducedHorrorLighting(bool reduced)
+        {
+            _current.reducedHorrorLighting = reduced;
             SaveToPrefs();
             SettingsApplied?.Invoke(_current);
         }

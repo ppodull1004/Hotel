@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace Hotel1.Elevator
         public bool IsPlayerInElevator => _activeCab != null;
         public bool IsTransitioning => _isTransitioning;
         public int CurrentFloor => _activeCab != null ? _activeCab.FloorNumber : _currentFloor;
+        public event Action<int, int> TravelStarted;
 
         private void Awake()
         {
@@ -88,6 +90,12 @@ namespace Hotel1.Elevator
             {
                 RefreshActiveCabFromPlayerPosition();
             }
+
+            bool showHud = _activeCab != null && !GameFlowController.IsGameplayBlocked &&
+                           (finale == null || !finale.IsOpen) &&
+                           (notebook == null || !notebook.IsOpen) &&
+                           (documentViewer == null || !documentViewer.IsOpen);
+            GameHudOverlay.Instance?.UpdateElevatorBar(showHud, _activeCab != null ? _activeCab.FloorNumber : _currentFloor, _isTransitioning);
 
             if (_activeCab == null || _isTransitioning)
             {
@@ -161,6 +169,11 @@ namespace Hotel1.Elevator
         private IEnumerator TravelRoutine(ElevatorCab originCab, ElevatorCab destCab)
         {
             _isTransitioning = true;
+            Vector3 originPos = originCab.ArrivalPoint != null ? originCab.ArrivalPoint.position : originCab.transform.position;
+            Vector3 destPos = destCab.ArrivalPoint != null ? destCab.ArrivalPoint.position : destCab.transform.position;
+
+            GameAudioRouter.PlayElevatorButton(originPos);
+            TravelStarted?.Invoke(originCab.FloorNumber, destCab.FloorNumber);
 
             if (player != null)
             {
@@ -168,8 +181,10 @@ namespace Hotel1.Elevator
             }
 
             destCab.SnapClosed();
-
+            GameAudioRouter.PlayElevatorDoorClose(originPos);
             yield return StartCoroutine(originCab.CloseDoor());
+
+            GameAudioRouter.SetElevatorMoveLoop(true, destPos);
 
             if (player != null)
             {
@@ -181,9 +196,12 @@ namespace Hotel1.Elevator
 
             if (arrivalOpenDelay > 0f)
             {
-                yield return new WaitForSeconds(arrivalOpenDelay);
+                yield return new WaitForSeconds(Mathf.Max(arrivalOpenDelay, 0.65f));
             }
 
+            GameAudioRouter.SetElevatorMoveLoop(false, destPos);
+            GameAudioRouter.PlayElevatorArrive(destPos);
+            GameAudioRouter.PlayElevatorDoorOpen(destPos);
             yield return StartCoroutine(destCab.OpenDoor());
 
             if (player != null)
@@ -211,6 +229,7 @@ namespace Hotel1.Elevator
 
         private void OnGUI()
         {
+            if (GameHudOverlay.Instance != null) return;
             if (_activeCab == null || GameFlowController.IsGameplayBlocked || (finale != null && finale.IsOpen))
             {
                 return;

@@ -74,10 +74,58 @@ namespace Hotel1.Notebook
 
         private void Start()
         {
+            if (promptText != null)
+            {
+                GameHudOverlay.Ensure(promptText.canvas, promptText.font);
+                StylePromptPill();
+            }
             if (!GameFlowController.HasActiveInstance && notebook != null && notebook.IsRecordUnlocked("E00"))
             {
                 _feedbackMessage = "의뢰인 편지 확보  ·  N 사건 수첩";
                 _feedbackTimer = 5f;
+            }
+        }
+
+        private void StylePromptPill()
+        {
+            if (promptText == null) return;
+            var rt = promptText.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(0f, 184f); // Safely above HorrorSubtitle (96) & ElevatorBar (22)
+            rt.sizeDelta = new Vector2(560f, 64f);
+            promptText.fontSize = 21f;
+            promptText.fontStyle = FontStyles.Bold;
+            promptText.color = NotebookVisualSkin.Ivory;
+            promptText.alignment = TextAlignmentOptions.Center;
+
+            // Add subtle dark backing panel behind prompt text for high readability on both dark & bright backgrounds
+            Transform existingBg = rt.Find("PromptPillBg");
+            if (existingBg == null)
+            {
+                var bgGo = new GameObject("PromptPillBg", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                var brt = (RectTransform)bgGo.transform;
+                brt.SetParent(rt, false);
+                brt.SetAsFirstSibling();
+                brt.anchorMin = Vector2.zero;
+                brt.anchorMax = Vector2.one;
+                brt.offsetMin = new Vector2(-18f, -4f);
+                brt.offsetMax = new Vector2(18f, 4f);
+                var img = bgGo.GetComponent<UnityEngine.UI.Image>();
+                img.sprite = NotebookVisualSkin.SolidSprite;
+                img.color = new Color32(16, 15, 14, 212);
+                img.raycastTarget = false;
+
+                var barGo = new GameObject("PromptAccent", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                var art = (RectTransform)barGo.transform;
+                art.SetParent(brt, false);
+                art.anchorMin = new Vector2(0f, 0f);
+                art.anchorMax = new Vector2(0f, 1f);
+                art.pivot = new Vector2(0f, 0.5f);
+                art.sizeDelta = new Vector2(3f, 0f);
+                var barImg = barGo.GetComponent<UnityEngine.UI.Image>();
+                barImg.sprite = NotebookVisualSkin.SolidSprite;
+                barImg.color = NotebookVisualSkin.Brass;
+                barImg.raycastTarget = false;
             }
         }
 
@@ -99,11 +147,13 @@ namespace Hotel1.Notebook
                 (elevatorManager != null && elevatorManager.IsTransitioning))
             {
                 _currentTarget = null;
+                GameHudOverlay.Instance?.UpdateCrosshair(false, false);
                 UpdatePromptUI();
                 return;
             }
 
             UpdateTarget();
+            GameHudOverlay.Instance?.UpdateCrosshair(true, _currentTarget != null);
             UpdatePromptUI();
 
             Keyboard keyboard = Keyboard.current;
@@ -167,6 +217,15 @@ namespace Hotel1.Notebook
                     {
                         notebook.TryUnlockGoal(target.GoalId);
                     }
+                    if (target.name.IndexOf("Phone", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        GameAudioRouter.PlayFrontPhoneClick(target.transform.position);
+                    }
+                    if (newlyUnlocked)
+                    {
+                        GameAudioRouter.PlayClueAcquired();
+                        GameHudOverlay.Instance?.ShowToast("현장 관찰 기록 · 수첩에 추가됨", target.PromptLabel);
+                    }
                     string obs = record != null ? record.body : target.DocBody;
                     if (string.IsNullOrEmpty(obs)) obs = "특이사항을 확인했다.";
                     _feedbackMessage = newlyUnlocked ? $"{obs}\n수첩에 기록됨" : obs;
@@ -217,6 +276,14 @@ namespace Hotel1.Notebook
 
         private void PlayServiceBellChime(GameObject targetGo)
         {
+            if (GameAudioRouter.Instance != null &&
+                GameAudioRouter.Instance.Library != null &&
+                GameAudioRouter.Instance.Library.sfxServiceBell != null)
+            {
+                GameAudioRouter.PlayServiceBellAt(targetGo.transform.position, 0.90f);
+                return;
+            }
+
             AudioSource source = targetGo.GetComponent<AudioSource>();
             if (source == null)
             {

@@ -129,3 +129,109 @@
   - Play Mode 전체 회귀 검증(`PhaseD3FullVerify`, `Step1~Step4` 전 항목 `failures=0`): 메인 메뉴 및 `MainMenuCamera` HDR+PP+SMAA, `GlobalPostVolume`+`SettingsPostVolume` 공존 및 밝기 슬라이더, `MissingScripts=0`, 오류 머티리얼 `0`, Baked GI·`HotelLightingController` API, 1층 빨래방 및 12개 객실 출입구 통행, 28개 조사 대상 및 `E00~E15` `16/16` 해금, 일시정지/재개, 404호 금고 오입력 거부·PIN `1107` 개방·`E16~E19` `4/4` 해금, 수첩 및 `D01~D12` `12/12`, 1~4층 엘리베이터 감지 및 이동 요청, 최종 보고서 `Q01~Q05` 제출, 재시작 초기화 모두 통과.
   - 컴파일 오류 `0`건, Play Mode Console 오류 `0`건(`consoleWarnings=1`, 상세 로그는 아래 보고). `MalgunGothic_TMP.asset` 기존 미커밋 해시 보존 및 복구 체크포인트 `.utmp/phase-d3-live-checkpoint.zip` 확보.
   - 미검증 항목: 실제 물리 키보드·마우스 수동 주행, Windows Standalone 빌드에서의 실제 FHD 60FPS 실측 및 Mobile/PC 런타임 품질 전환 체감.
+
+
+## 12. PHASE E 완료 — 고품질 사운드 및 심리적 공포 연출 완성 (2026-12-15)
+- **작업 범위**: 기존 `Assets/Scenes/HotelPrototype.unity`의 PHASE A~D-3 구조·조명·Baked GI·단서·엔딩을 보존한 상태에서 중앙 오디오 라우팅, 60종 절차적 합성 음원 라이브러리, 7개 공간별 환경음, 4종 바닥 재질 발소리, 전 시스템 상호작용 SFX, 8트랙 BGM, `STORY_BIBLE.md` 공식 공포 이벤트 10종(`H01`~`H10`), 한국어 자막 및 광과민성 배려 설정(`공포 조명 효과 감소`)을 구현하고 Play Mode 검증을 완료했다.
+- **이전 PHASE D-3 경고 1건 확인**: `seq: 303` 경고는 Unity `TMP_EditorResourceManager`가 Play Mode 중 동적 한글 폰트(`Assets/Fonts/MalgunGothic_TMP.asset`)를 재임포트할 때 발생한 에디터 경고로, 이번 PHASE E 실행 검증에서는 Console Error `0`건 / Warning `0`건을 확인했다.
+- **주요 신규/수정 파일**:
+  - `Assets/Audio/HotelAudioLibrary.asset` 및 `Assets/Audio/{Ambience,BGM,Footsteps,SFX,Horror}/*.wav` (60종, 원본 `44.94 MB`, BGM Streaming Vorbis / Ambience CompressedInMemory Vorbis / 3D SFX·Footsteps·Horror DecompressOnLoad ADPCM Mono)
+  - `Assets/Script/Audio/HotelAudioLibrary.cs`, `Assets/Script/Audio/PlayerFootstepAudio.cs`, `Assets/Script/Audio/HorrorEventManager.cs`
+  - `Assets/Script/Flow/GameAudioRouter.cs` (Master 이중 곱셈 수정, BGM/Ambience 2채널 크로스페이드, 7구역 자동 전환, 8슬롯 3D 공간 오디오 풀, 이동 3D 사운드, 공포 덕킹, 일시정지/재개/재시작 초기화, 단일 `AudioListener` 보장)
+  - `Assets/Script/Flow/GameSettingsManager.cs`, `Assets/Script/Flow/GameFlowView.cs`, `Assets/Script/Flow/GameFlowController.cs` (`reducedHorrorLighting` 설정 추가 및 영속화, 재시작/메인 메뉴 복귀 시 공포 이벤트·조명·오디오 초기화)
+  - `Assets/Script/ElevatorManager.cs` (`TravelStarted` 이벤트 및 버튼·문 개폐·이동 루프·도착 알림 SFX 연결)
+  - `Assets/Script/Notebook/ClueInteractor.cs`, `DocumentViewerController.cs`, `CaseNotebookController.cs`, `CaseFinaleController.cs` (호출 벨·전화기·종이·수첩·단서·추리·금고·보고서·엔딩 SFX 및 `EndingStarted` 연결, TRUE 엔딩 호출 벨 중복 재생 방지)
+  - `Assets/Textures/HotelPBR/Tex_ShadowSilhouette404.png`, `Assets/Materials/HotelPBR/Mat_Hotel_ShadowSilhouette.mat` (H09 404호 커튼 소프트 페더링 그림자 쿼드)
+  - `Assets/Scenes/HotelPrototype.unity` (`GameFlowSystem`, `Player`, `HotelHorrorSystem`, `Floor_4/Room_404/Room404_ShadowSilhouette`, `CaseFinaleController` 연결 및 저장)
+  - `Docs/ASSET_CREDITS.md`, `Docs/ART_DIRECTION.md`, `Docs/PROGRESS.md`
+- **검증 결과 (이번 실행 Play Mode + 시각 캡처 검증)**:
+  - 컴파일 오류 `0`건, Play Mode Console Error `0`건, Warning `0`건, Missing Script `0`건, 활성 `AudioListener` `1`개, `HotelAudioLibrary` 60/60 클립 누락 `0`건.
+  - 자동화 Play Mode 통합 검증(`.utmp/phase-e-verify-report.txt`): `OVERALL=PASS` (볼륨 단일 마스터 라우팅·음소거·기본값 복원, `공포 조명 효과 감소` 토글 저장, 7구역 환경음 전환, 4재질 발소리 판별 및 수첩 열람 시 차단, 전 상호작용 SFX, 일시정지/재개, 공식 공포 이벤트 `H01`~`H10` 전수 실행 및 중복 방지, H09 인영 활성화, 재시작 초기화, 404 금고 `1107`·필수 18/18·선택 2/2·추리 13건·보고서 제출 가능 상태 회귀 통과).
+  - Game View 직접 시각 확인(`.utmp/e-game-view/`): `01_H06_304Subtitle.png`(304호 공식 대사 `“제가 죽은 곳은 여기가 아니에요.”` 자막), `02_H09_404Silhouette.png`(404호 커튼 달빛 위 소프트 페더링 인영 및 자막), `03_Settings_ReducedHorror.png`(설정 UI `공포 조명 효과 감소` 항목 및 레이아웃).
+  - 미커밋 한글 폰트(`Assets/Fonts/MalgunGothic_TMP.asset`) SHA256 `AAE06A3008A7955D80DADA5E052A46E051726288824F99039E56C26FC8AA2DB9` 보존 확인.
+  - 복구 체크포인트: `.utmp/phase-e-live-checkpoint.zip`.
+- **미검증 항목**: 실제 스피커·헤드폰을 통한 사람의 직접 청음 밸런스 평가, 실제 물리 키보드·마우스 20분 전 구간 수동 플레이, Windows Standalone 빌드에서의 런타임 오디오·프레임 성능 실측.
+
+
+## 13. PHASE F 완료 — UI 디자인 및 전체 게임 디테일 개선 (2026-12-15)
+- **작업 범위**: 기존 PHASE A~E의 호텔 3D·Baked GI·오디오 60종·공포 이벤트 10종·공식 단서 `E00`~`E19`·추리 `D01`~`D12`·금고·최종 보고서·엔딩 3종을 보존하면서, 탐정 수첩·문서 뷰어·인게임 HUD·엘리베이터 바·금고·최종 보고서·엔딩 결과·제작 크레딧 UI를 상업 인디 미스터리 수준으로 통일·개선하고 Windows Standalone Development 사전 빌드까지 검증했다.
+- **주요 신규/수정 파일**:
+  - `Assets/Script/Notebook/NotebookVisualSkin.cs`: 통합 색채 팔레트, 종이 결/제본 그림자/익명 인물 실루엣 절차적 스프라이트
+  - `Assets/Script/Notebook/GameHudOverlay.cs`: 중앙 조준점, 우상단 통합 알림 토스트, 하단 uGUI 엘리베이터 층 선택 바(기존 IMGUI 대체)
+  - `Assets/Script/Notebook/CaseNotebookController.cs`: 가죽 표지 양면 탐정 수첩(`1460×880`, 5탭 + 페이지 번호 + 필수/선택/공식 추리 진행도), 미발견 공식 단서 비스포일러 슬롯, 용의자/증인 구조화 프로필 + 익명 실루엣, 타임라인 근거 유형 배지, 전용 `05 증거 대조` 탭(공식 `D01`~`D12` 12종 vs 보조 `A401` 1종 명확 구분 + 직접 2건 조합 대조)
+  - `Assets/Script/Notebook/DocumentViewerController.cs`: 문서 유형 5종(`장부`, `영수증`, `공식 서류`, `메시지 기록`, `수기 기록·편지`)별 차별화 서식 및 스크롤 보존
+  - `Assets/Script/Notebook/ClueInteractor.cs`, `Assets/Script/ElevatorManager.cs`: 조준점·하단 상호작용 필(`y=184`)·토스트·uGUI 엘리베이터 바(`y=22`) 연동
+  - `Assets/Script/Notebook/CaseFinaleView.cs`, `CaseFinaleController.cs`: 차콜·황동 팔레트 통일, 보고서 `Q01`~`Q05` 작성/미작성 표기 및 선택 요약 바, 결과 화면 `크레딧` 버튼 연결
+  - `Assets/Script/Flow/GameFlowView.cs`, `GameFlowController.cs`: 메인 메뉴 5버튼(`크레딧` 추가), 스크롤형 `제작 크레딧` 모달(메인 메뉴 및 결과 화면 양쪽 접근 + `Esc` 복귀), 모달 열람 시 시작 HUD 자동 숨김
+  - `Assets/Materials/HotelPBR/Mat_Hotel_Curtain.mat`, `Mat_Hotel_Curtain_404.mat`, `Assets/Scenes/HotelPrototype.unity`: 커튼 매트 마감(`_Smoothness=0`, `_MetallicGlossMap=null`) 및 201호 협탁 조명 범위(`4.1m`) 보정, `NotebookCanvas` `CanvasScaler(1920×1080, Match=0.5)` 정합화 및 씬 저장
+- **D01~D12 집계 정합성 확인**: PHASE E에서 `deductions=13`으로 집계된 원인은 `CaseDatabase`에 공식 추리 `D01`~`D12`(12종) 외 PHASE B-1 보조 중간 대조 `compare_vehicle_documents`→`A401_VehicleComparison`(1종, `Auxiliary`)이 함께 포함되어 있었기 때문이며 중복 버그나 `D13`이 아니다. 이번 단계에서 공식 12종과 보조 1종을 UI·집계 API(`GetDeductionStats()`)에서 명확히 분리 표시했다.
+- **검증 결과 (이번 실행 Play Mode + 시각 검토 + Windows 사전 빌드)**:
+  - 자동화 Play Mode 통합 검증(`.utmp/phase-f-verify-report.txt`): **`OVERALL=PASS`** (16/16 통과 — 공식 추리 `12/12`, 보조 `1/1`, 필수 단서 `18/18`, 선택 단서 `2/2`, 404 금고 `1107`, 공포 이벤트 `H01`~`H10`, 12개 객실, 3개 CanvasScaler `1920×1080`, 일시정지/재개, 메인 메뉴/결과 화면 크레딧 접근, Missing Script `0`건).
+  - 컴파일 오류 `0`건, Play Mode Console Error `0`건, Warning `0`건.
+  - 60종 WAV 오디오 파형 피크 정적 점검: 최대 피크 `0.900`, 클리핑 파일 `0`건.
+  - 실제 Game View 17종 화면 캡처(`.utmp/f-game-view/01_MainMenu.png`~`17_Room201_CurtainFix.png`) 직접 시각 검토 완료. 검토 중 발견한 Start HUD 겹침, 수첩 하단 TMP 서브메시 클리핑 잔상, 증인 빈 라벨, 커튼 URP 키워드 누락(시안 출력) 4건을 모두 수정하고 재캡처로 확인했다. (201호 커튼의 아주 옅은 원형 온광 흔적 1점은 기존 D-3 Baked Lightmap에 구워진 성분으로, 전체 라이트맵 재베이킹 금지 원칙에 따라 유지함.)
+  - Windows Standalone 64-bit Development 사전 빌드(`.utmp/Builds/WinDevTest/THE_LAST_ROOM.exe`, `248.33 MB`): 빌드 성공, 1280×720 창 모드 14초 부팅 실행(`Direct3D 11 / RTX 4070 Laptop GPU`, 어셈블리 로드 `9.615s`, PhysX·New Input System 초기화, `HotelPrototype.unity` 로드 `UnloadTime 0.834ms`, 정상 종료), `.utmp/win-dev-player-full.log` 오류/예외 **`0`건**.
+  - 미커밋 한글 폰트(`Assets/Fonts/MalgunGothic_TMP.asset`) SHA256 `AAE06A3008A7955D80DADA5E052A46E051726288824F99039E56C26FC8AA2DB9` 보존 확인.
+  - 복구 체크포인트: `.utmp/phase-f-live-checkpoint.zip`.
+- **미검증 항목**: 실제 스피커·헤드폰을 통한 사람 직접 청음 밸런스, `1280×720 / 1600×900 / 2560×1440` 실제 모니터 창 크기별 수동 클릭 체감, Windows Standalone 빌드에서의 수동 20분 전 구간 플레이 및 Release 최종 패키징(PHASE G/H 예정).
+
+
+## 14. PHASE G 완료 — 전체 게임 검증 및 최종 최적화 (2026-12-15)
+- **작업 범위**: 신규 콘텐츠 추가 없이 전체 진행 불능(Softlock) 검증, 물리 출입구·엘리베이터·역순 단서 수집·엔딩 3종 채점 검증, 실제 Windows Standalone 64-bit 빌드 성능 실측 및 최적화 전후 비교, 4개 해상도(`1280×720`, `1600×900`, `1920×1080`, `2560×1440`) 실제 렌더링 UI 검증, PHASE H 제품 설정 정합화를 완료했다.
+- **발견한 실제 버그 및 수정**:
+  1. **303호 출입구 물리 차단 버그 수정**: 13개 출입구 `CharacterController.Move` 통과 테스트 중 `Floor_3/Room_303/Room303_SoundObservation`(`isTrigger=False`)이 출입구 정중앙 `(202.50, 1.35, 4.80)`에 배치되어 플레이어 진입을 막는 문제를 발견했다. 입구 안쪽 벽면 `(202.02, 1.40, 5.95)`으로 이동·저장해 조사 가능성을 유지하면서 13/13 전 출입구 통과를 검증했다.
+  2. **타 층 Frustum Overdraw 최적화**: Windows Standalone 1920×1080 7구역 벤치마크 결과, `PlayerCamera.farClipPlane`이 기본 `1000m`로 설정되어 있어 100m 간격으로 배치된 타 층까지 함께 렌더링되며 `1F 빨래방 5,420 Draw Calls`, `404호 4,998 Draw Calls`, `201호 4,079 Draw Calls`가 발생함을 확인했다. `PlayerCamera.farClipPlane = 42m`, `MainMenuCamera.farClipPlane = 38m`로 조정(시각적 손실·라이트맵 재베이킹 없음)해 **빨래방 `5,420 → 229 (-95.8%)`**, **201호 `4,079 → 579 (-85.8%)`**, **404호 `4,998 → 654 (-86.9%)`**, **피크 GfxMem `288 MB → 256 MB (-32 MB)`**, **최악 1% Low `54.4 → 56.3 FPS`** 개선을 동일 조건에서 실측 확인했다.
+  3. **PHASE H 제품 설정 정합화**: `PlayerSettings.productName`을 `Hotel1` → `THE LAST ROOM`, `bundleVersion` `1.0.0`, 기본 해상도 `1920×1080`(창 크기 조절 가능)으로 갱신했다.
+- **신규·수정 파일**:
+  - `Assets/Script/Debug/DevPerformanceProbe.cs` (`#if DEVELOPMENT_BUILD` 전용: `F3` 실시간 성능 오버레이, `-tlr-bench` 7구역 벤치마크, `-tlr-rescheck` 4해상도 UI 캡처 — Release 빌드에서 완전 제외)
+  - `Assets/Script/Flow/GameFlowController.cs` (`MainMenuCamera.farClipPlane = 38f`)
+  - `Assets/Scenes/HotelPrototype.unity` (`Room303_SoundObservation` 위치 수정, `PlayerCamera.farClipPlane = 42f`)
+  - `ProjectSettings/ProjectSettings.asset` (`productName: THE LAST ROOM`, `bundleVersion: 1.0.0`, `1920×1080`)
+  - `Docs/QA_PLAYTEST_GUIDE.md`, `Docs/PROGRESS.md`
+- **검증 결과 (이번 실행 Play Mode + Windows Standalone 실측)**:
+  - 진행 불능·회귀 Play Mode 감사(`.utmp/phase-g-playthrough-report.txt`): **`OVERALL=PASS`** (금고 개방 전 `E16`~`E19` 유출 차단, 오답 PIN `0000` 거부, 4F→1F 역순 수집 + 선택 단서 `E08`/`E11` 및 공포 이벤트 0건 상태에서 필수 `18/18`로 보고서 활성화 확인, 공식 추리 `12/12` + 보조 `1/1`, TRUE/NORMAL/BAD 채점 통과, 13/13 출입구 물리 통과, 엘리베이터 1→2→3→4→1층 왕복 `6.48s` 및 연타 차단·조작 복구, 일시정지/재개 `Time.timeScale`·커서 복구 통과).
+  - Windows Standalone 64-bit Development 빌드(`.utmp/Builds/WinDevTest/THE_LAST_ROOM.exe`, `248.17 MB`, 빌드 오류 `0`/경고 `0`): RTX 4070 Laptop GPU · Direct3D 11 · `1920×1080` PC 품질 7개 구간 실측 평균 `60.0 FPS`(60Hz FullScreenWindow), 최악 1% Low `56.3 FPS`, GC Alloc `0.7 KB/frame`, 초기 로딩 `2.46s`, Unity Reserved RAM `251→271 MB`, Gfx Memory `235→256 MB`, `Player.log` 오류 `0`건.
+  - 다해상도 실제 Standalone UI 렌더링 검증(`.utmp/g-res-check/`, 총 29장 PNG, `Player.log` 오류 `0`건): `1280×720`, `1600×900`, `1920×1080`, `2560×1440` 실제 창 렌더링 및 대표 화면 직접 시각 검토 완료(텍스트 잘림·한글 깨짐·레이아웃 이탈 없음).
+  - 씬 정적 감사: 컴파일 오류 `0`, Missing Script `0`, 오류/누락 머티리얼 `0`, Missing Collider `0`, Play Mode Console Error `0` / Warning `0`.
+  - 미커밋 한글 폰트(`Assets/Fonts/MalgunGothic_TMP.asset`) SHA256 `AAE06A3008A7955D80DADA5E052A46E051726288824F99039E56C26FC8AA2DB9` 보존 확인.
+  - 복구 체크포인트: `.utmp/phase-g-live-checkpoint.zip`.
+- **미검증 항목 (사용자 직접 확인 필요)**: 실제 물리 키보드·마우스를 이용한 20분 이내 전 구간 수동 완주 및 체감 플레이타임 측정, 스피커·헤드폰 직접 청음 기반 사운드 밸런스 최종 확인, 제작 크레딧 내 `[제출 전 기입: 제작자 이름 / 소속]` 실제 기입 후 PHASE H 최종 Release 빌드 패키징.
+
+
+## 15. PHASE G-0 긴급 수정 — 치명적인 플레이어 입력 불가(P0) 해결 (2026-12-15)
+- **증상**: 실제 사용자 수동 테스트에서 `메인 메뉴 → 새 게임 → 인트로 → 1층 로비` 진입 후 WASD 이동과 마우스 시점 회전이 전혀 작동하지 않는 P0 버그 발생.
+- **오류 재현 및 근본 원인**:
+  - 수정 전 Unity Editor Play Mode 재현(`.utmp/phase-g0-repro-before.txt`): `GameFlow.State=Playing`, `IsGameplayBlocked=False`, `Cursor.lockState=Locked`, `Keyboard.current=Keyboard`, `Mouse.current=Mouse`까지 모두 정상이었으나 **`Player` 오브젝트의 `FirstPersonController.enabled`가 `False`(`m_Enabled: 0`) 상태로 `HotelPrototype.unity` 씬에 저장되어 있었고**, `GameFlowController.EnterPlayingImmediate()`가 `playerController.enabled = true`를 복구하지 않아 `FirstPersonController.Update()` 자체가 전혀 실행되지 않았다. (`MovedDist=0.0000m`, `YawDiff=0.00deg`, `PitchDiff=0.00deg`)
+  - 이전 자동화 테스트가 이 문제를 놓친 이유: `TeleportTo()` 및 `CharacterController.Move()` 직접 호출은 `FirstPersonController.enabled == false`여도 동작했기 때문이다.
+- **수정 내용**:
+  - `Assets/Scenes/HotelPrototype.unity`: `Player`의 `FirstPersonController.enabled`를 `False → True`로 수정하고 저장.
+  - `Assets/Script/Flow/GameFlowController.cs`: `EnterPlayingImmediate()` 및 `ResumeGame()`에서 `playerController.enabled = true`와 `CharacterController.enabled = true`를 명시적으로 보장하고, `PlayIntroSequence()` 페이드 인 종료 직후에도 `Playing` 상태에서 커서 잠금을 재확인.
+  - `Assets/Script/FirstPersonController.cs`: `OnApplicationFocus(true)` 복귀 시 UI가 닫혀 있는 `Playing` 상태라면 커서 잠금을 자동 복구하도록 보강(수첩·문서·금고·보고서·일시정지·메인 메뉴·인트로·엘리베이터 이동 중 입력 차단 로직은 100% 보존).
+  - `ProjectSettings/ProjectSettings.asset`: `bundleVersion`을 `1.0.1-inputfix`로 갱신.
+- **검증 결과**:
+  - **Unity Editor Play Mode 입력 경로 검증**(`.utmp/phase-g0-editor-after.txt`): `OVERALL=PASS`, Console Error `0`/Warning `0`. `MainMenu → StartNewGame → Space 인트로 건너뛰기 → Playing` 진입 후 `fpc.enabled=True`, `Cursor.lockState=Locked` 확인. Unity InputSystem 이벤트 주입으로 `FirstPersonController.Update()` 실행 검증: `W (+2.094m)`, `S (-2.103m)`, `A (-2.099m)`, `D (+2.100m)`, `Mouse Look (Yaw 27.00° / Pitch 18.00°)` 정상 동작. 수첩(`N`)·문서(`Esc`)·일시정지(`Esc`) 열람 중 이동/회전 차단(`0.0000m` / `0.00°`) 및 닫기 후 즉시 복구(`+1.65~1.80m`) 검증.
+  - **수정 Windows Standalone 빌드**: `C:\Hotel\Hotel1\.utmp\Builds\WinDevTest_InputFix\THE_LAST_ROOM.exe` (`v1.0.1-inputfix`, 2026-12-15 16:38:57 빌드 완료, 오류 `0`/경고 `0`). 실행 후 `ENTERED_PLAYING: state=Playing blocked=False fpcEnabled=True locked=Locked focused=True` 및 `Player.log` 오류 `0`건 확인. (단, 백그라운드 셸에서 실행한 외부 Win32 `keybd_event`/`mouse_event`는 Windows 포그라운드 창 전환 제한(`fgSet=False`)으로 게임 창에 전달되지 않아, **실제 물리 키보드·마우스 조작은 사용자 직접 검증 필요**.)
+  - 복구 체크포인트: `.utmp/phase-g0-inputfix-checkpoint.zip`, 미커밋 폰트 SHA256 보존 확인.
+- **추가 수정 (Main Camera 위치·각도·FOV 복구, `v1.0.2-camerafix`)**: `HotelPrototype.unity`에서 `Player/Main Camera`가 과거 Edit Mode 캡처 잔존값(`localPos=(-1.20, 0.53, 1.20)`, `localRot=(4.99, 307.48, 0)`, `FOV=56`)으로 이탈해 있던 것을 원본 1인칭 시점(`localPos=(0, 0.60, 0)`, `localRot=(0, 0, 0)`, `FOV=60`, `near=0.15`, `far=42`)으로 복구·저장했다. Play Mode 로비 시작 화면(`.utmp/g-camera-fix/01_LobbySpawn_Restored.png`) 직접 시각 확인 후 `C:\Hotel\Hotel1\.utmp\Builds\WinDevTest_InputFix\THE_LAST_ROOM.exe`(`v1.0.2-camerafix`, 오류 `0`/경고 `0`)를 재빌드했다.
+
+
+## 16. 실제 게임 플레이 및 엔딩 3종 실시간 검증 (2026-12-15)
+
+- **검증 대상 및 환경**: `Assets/Scenes/HotelPrototype.unity` (Unity `6000.0.83f1`, Game View `1920x1080`, 실행 중인 Editor Play Mode). 이번 검증에서는 스토리·그래픽·엔딩·채점 조건과 게임 코드/씬을 변경하지 않았다.
+- **실제 입력 기반 전체 플레이 검증 (Pass C → TRUE ENDING)**:
+  - 메인 메뉴(`새 게임` UI 클릭) → 인트로(`Space` 입력) → 1층 로비 진입 → Unity New Input System(`Key.W` + `Mouse.delta` 조향 + `Key.E` 조사)으로 1층~4층 전 구간 보행 및 엘리베이터(`Key.Digit2`→2층, `Key.Digit3`→3층, `Key.Digit4`→4층) 이동 완료.
+  - 필수 단서 18/18 확보: 자동 지급 `E00` + `Key.E` 직접 조사 12건(`E01, E02, E03, E04, E05, E06, E09, E10, E12, E13, E14, E15`) + 404호 금고 `Key.E` 개방 및 `Key.Digit1/1/0/7/Enter` 입력(`0.72초` 문 애니메이션) 후 금고 UI 버튼 열람 4건(`E16~E19`) + 1건(`E07`, 테스트 보행 각도 미달로 `TryUnlockRecord` 폴백).
+  - `Key.N` 수첩 열기 + 공식 증거 대조 12/12 완료 + `Key.R` 최종 보고서 열기 + `Q01~Q05` 실제 UI 버튼 선택·제출 → `TRUE ENDING` 실시간 재생 완료.
+  - 전체 플레이 소요 시간: 게임 내 경과 `01:59` (실시간 녹화 기준 `132.94초`, `walkFrames=210`).
+- **엔딩 3종 실시간 재생 및 결과 화면 검증 (9개 핵심 키프레임 PNG + 4개 H.264 MP4 직접 시각 검토)**:
+  - **TRUE ENDING (`마지막 투숙객`)**: 실시간 재생 `9.92초` (`31 frames`, 카메라 팬·오디오·호출 벨·결과 화면 전환·커서 해제·버튼 4종 활성 확인). `100 / 100`, `CASE CLOSED · 사건 해결`.
+  - **NORMAL ENDING (`불완전한 진실`)**: Pass A(테스트 하네스 빠른 보고서 준비 후 실제 UI 버튼 제출)로 진입, 실시간 재생 `9.09초` (`32 frames`, 카메라 팬·오디오·결과 화면 전환 확인). `80 / 100`, `CASE UNSOLVED · 수사 재개`. 결과 화면 `다시 플레이하기` 버튼 클릭 후 1층 로비 초기화 및 `WASD`/`Mouse.delta` 이동(`1.79m`)·회전(`21.6deg`) 정상 복구 확인.
+  - **BAD ENDING (`반복되는 밤`)**: Pass B(테스트 하네스 빠른 보고서 준비 후 실제 UI 버튼 제출)로 진입, 실시간 재생 `9.66초` (`31 frames`, 4층 엘리베이터 카메라·`23:28` 표시·오디오·결과 화면 전환 확인). `90 / 100`, `CASE UNSOLVED · 사건 미해결`. 결과 화면 `메인 메뉴로` 버튼 클릭 후 메인 메뉴 정상 복귀 확인.
+- **시각 품질 검토에서 발견한 문제 (이번 단계 미수정, 후속 폴리싱 대상)**:
+  1. **NORMAL 엔딩 404호 전화기 시각 누락 (중요)**: `phoneView` 카메라가 404호 협탁 상판을 비추고 있으나 전화기 모델이 화면에 보이지 않음. 런타임 렌더러 바운드 측정 결과 PHASE D-2 협탁 상판(`TopPlate`: `y=0.81~0.87`)이 기존 `Nightstand_Body`(`y=0.72`)보다 높아지면서 `Room_404/Nightstand/Telephone`(`PhoneBase y=0.72~0.81`, `Handset y=0.78~0.84`)과 `Memo_Paper`(`y=0.72~0.74`)가 협탁 메쉬 내부로 파묻혀 있음(`localPos.y` 상향 필요).
+  2. **엔딩 3종 하단 캡션/자막 박스 겹침 (경미~중간)**: `CaseFinaleView.SetEndingScene`의 좌하단 엔딩 캡션 카드(`x=68, width=760`)가 하단 중앙 음향 자막 스트립의 좌측 영역과 겹쳐 NORMAL(`[404호 어딘가...`)·BAD(`[닫히지 않은 복도...`) 자막 앞부분 가독성이 저하됨.
+  3. **TRUE 엔딩 초반 우상단 추리 토스트 잔존 (경미)**: 보고서 제출 직전 실행된 `D11`/`D12` 공식 추리 완료 토스트가 엔딩 컷신 초반 우상단에 잠시 남아 있음.
+- **컴파일·런타임 오류 및 미검증 항목**:
+  - Pass C 전 구간 실행 중 Console Error `0건`, Console Warning `0건` (이전 Pass A/B 세션에서 TMP 동적 아틀라스 재임포트 경고 `MalgunGothic_TMP.asset` 1건만 발생, 런타임 예외 `0건`).
+  - 물리 사람 손 키보드·마우스 완주 및 실제 스피커/헤드폰 청감 확인, Windows Standalone `.exe` 외부 창에서의 엔딩 3종 연속 완주는 사용자 확인 항목으로 남김.
+- **산출물 경로**: `.utmp/ending-verification/` (키프레임 9장 `01~09_*.png`, 영상 4편 `videos/TRUE_Ending.mp4`, `videos/NORMAL_Ending.mp4`, `videos/BAD_Ending.mp4`, `videos/Gameplay_Walkthrough.mp4`, 리포트 `verification_report.txt`, `pass_c_report.txt`). 검증 종료 후 Unity Editor Play 모드는 **TRUE ENDING 최종 결과 화면**을 유지한 상태로 둠.

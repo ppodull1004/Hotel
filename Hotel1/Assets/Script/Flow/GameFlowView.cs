@@ -58,6 +58,7 @@ namespace Hotel1.Flow
         private TextMeshProUGUI _sfxValueText;
         private TextMeshProUGUI _sensValueText;
         private TextMeshProUGUI _invertValueText;
+        private TextMeshProUGUI _reducedHorrorValueText;
 
         internal GameFlowView(Canvas canvas, TMP_FontAsset font)
         {
@@ -125,7 +126,7 @@ namespace Hotel1.Flow
             _fadeOverlay.transform.SetAsLastSibling();
         }
 
-        internal void ShowMainMenu(Action onNewGame, Action onSettings, Action onControls, Action onQuit)
+        internal void ShowMainMenu(Action onNewGame, Action onSettings, Action onControls, Action onCredits, Action onQuit)
         {
             ClearScreen();
             HideStartHud();
@@ -159,13 +160,14 @@ namespace Hotel1.Flow
             Text(_screenRoot, "Tagline", "열두 개의 객실, 네 명의 용의자, 세 명의 증인.\n모두가 진실을 이야기했지만, 그 누구도 모든 진실을 이야기하지 않았다.",
                 144, 384, 650, 72, 18, Muted, TextAlignmentOptions.TopLeft);
 
-            // Menu buttons
-            float startY = 500f;
-            float step = 76f;
-            CreateMenuButton(_screenRoot, "BtnNewGame", "새 게임", "NEW INVESTIGATION", 144, startY, 390, 62, onNewGame, true);
-            CreateMenuButton(_screenRoot, "BtnSettings", "설정", "SETTINGS", 144, startY + step, 390, 62, onSettings, false);
-            CreateMenuButton(_screenRoot, "BtnControls", "조작 방법", "CONTROLS", 144, startY + step * 2, 390, 62, onControls, false);
-            CreateMenuButton(_screenRoot, "BtnQuit", "게임 종료", "EXIT", 144, startY + step * 3, 390, 62, onQuit, false);
+            // Menu buttons (5 cleanly spaced editorial entries)
+            float startY = 486f;
+            float step = 68f;
+            CreateMenuButton(_screenRoot, "BtnNewGame", "새 게임", "NEW INVESTIGATION", 144, startY, 390, 56, onNewGame, true);
+            CreateMenuButton(_screenRoot, "BtnSettings", "설정", "SETTINGS", 144, startY + step, 390, 56, onSettings, false);
+            CreateMenuButton(_screenRoot, "BtnControls", "조작 방법", "CONTROLS", 144, startY + step * 2, 390, 56, onControls, false);
+            CreateMenuButton(_screenRoot, "BtnCredits", "크레딧", "CREDITS", 144, startY + step * 3, 390, 56, onCredits, false);
+            CreateMenuButton(_screenRoot, "BtnQuit", "게임 종료", "EXIT", 144, startY + step * 4, 390, 56, onQuit, false);
 
             // Bottom subtle dossier footer
             Text(_screenRoot, "FooterLeft", "2026. 11. 07   ·   철거를 앞둔 해원호텔 1층 로비", 144, 966, 680, 32, 16, Muted);
@@ -290,18 +292,18 @@ namespace Hotel1.Flow
             _modalRoot = CreateStretchRoot("SettingsModal");
             Panel(_modalRoot, "SettingsScrim", 0, 0, 1920, 1080, new Color32(8, 9, 12, 224));
 
-            RectTransform card = CreateCenteredCard(_modalRoot, "SettingsCard", 1220, 770, Brass);
+            RectTransform card = CreateCenteredCard(_modalRoot, "SettingsCard", 1220, 810, Brass);
             Text(card, "SettingsEyebrow", "SYSTEM PREFERENCES", 52, 34, 500, 28, 16, Brass);
             Text(card, "SettingsTitle", "설정", 52, 64, 500, 56, 44, Ivory, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
             Text(card, "SettingsNote", "변경된 설정은 즉시 적용되며 게임을 종료해도 유지됩니다.", 560, 82, 608, 34, 17, Muted, TextAlignmentOptions.MidlineRight);
             Panel(card, "TopRule", 52, 134, 1116, 1, Rim);
 
             // Left column: Graphics
-            Panel(card, "GraphicsPanel", 52, 158, 540, 496, SubPanelBg);
+            Panel(card, "GraphicsPanel", 52, 158, 540, 540, SubPanelBg);
             Panel(card, "GraphicsAccent", 52, 158, 540, 3, Brass);
-            Text(card, "GraphicsHeader", "그래픽 설정", 76, 176, 490, 38, 24, Brass, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
+            Text(card, "GraphicsHeader", "그래픽 설정", 76, 174, 490, 36, 24, Brass, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
 
-            _resValueText = CreateCycleRow(card, "RowResolution", "화면 해상도", 76, 232, 492,
+            _resValueText = CreateCycleRow(card, "RowResolution", "화면 해상도", 76, 224, 492,
                 () =>
                 {
                     int idx = settings.GetCurrentResolutionIndex();
@@ -317,11 +319,11 @@ namespace Hotel1.Flow
                     RefreshSettingsValues(settings);
                 });
 
-            _modeValueText = CreateCycleRow(card, "RowWindowMode", "화면 모드", 76, 304, 492,
+            _modeValueText = CreateCycleRow(card, "RowWindowMode", "화면 모드", 76, 288, 492,
                 () => { settings.SetFullscreen(!settings.Current.fullscreen); RefreshSettingsValues(settings); },
                 () => { settings.SetFullscreen(!settings.Current.fullscreen); RefreshSettingsValues(settings); });
 
-            _qualityValueText = CreateCycleRow(card, "RowQuality", "그래픽 품질", 76, 376, 492,
+            _qualityValueText = CreateCycleRow(card, "RowQuality", "그래픽 품질", 76, 352, 492,
                 () =>
                 {
                     int n = Mathf.Max(1, QualitySettings.names.Length);
@@ -335,18 +337,23 @@ namespace Hotel1.Flow
                     RefreshSettingsValues(settings);
                 });
 
-            _vsyncValueText = CreateCycleRow(card, "RowVSync", "수직 동기화", 76, 448, 492,
+            _vsyncValueText = CreateCycleRow(card, "RowVSync", "수직 동기화", 76, 416, 492,
                 () => { settings.SetVSync(!settings.Current.vsync); RefreshSettingsValues(settings); },
                 () => { settings.SetVSync(!settings.Current.vsync); RefreshSettingsValues(settings); });
 
-            _brightnessValueText = CreateSliderRow(card, "RowBrightness", "화면 밝기 / 감마", 76, 524, 492,
+            _brightnessValueText = CreateSliderRow(card, "RowBrightness", "화면 밝기 / 감마", 76, 484, 492,
                 -1.5f, 1.5f, settings.Current.brightness,
                 val => { settings.SetBrightness(val); RefreshSettingsValues(settings); });
 
+            _reducedHorrorValueText = CreateCycleRow(card, "RowReducedHorror", "공포 조명 효과 감소", 76, 560, 492,
+                () => { settings.SetReducedHorrorLighting(!settings.Current.reducedHorrorLighting); RefreshSettingsValues(settings); },
+                () => { settings.SetReducedHorrorLighting(!settings.Current.reducedHorrorLighting); RefreshSettingsValues(settings); });
+            Text(card, "ReducedHorrorHint", "조명 깜빡임과 급격한 조도 변화를 완화합니다. (광과민성 배려)", 76, 616, 492, 28, 14.5f, Muted, TextAlignmentOptions.MidlineLeft);
+
             // Right top: Audio
-            Panel(card, "AudioPanel", 628, 158, 540, 282, SubPanelBg);
+            Panel(card, "AudioPanel", 628, 158, 540, 286, SubPanelBg);
             Panel(card, "AudioAccent", 628, 158, 540, 3, Brass);
-            Text(card, "AudioHeader", "사운드 설정", 652, 176, 490, 38, 24, Brass, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
+            Text(card, "AudioHeader", "사운드 설정", 652, 174, 490, 36, 24, Brass, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
 
             _masterValueText = CreateSliderRow(card, "RowMasterVol", "전체 볼륨", 652, 224, 492,
                 0f, 1f, settings.Current.masterVolume,
@@ -361,26 +368,26 @@ namespace Hotel1.Flow
                 val => { settings.SetSfxVolume(val); RefreshSettingsValues(settings); });
 
             // Right bottom: Controls
-            Panel(card, "ControlPanel", 628, 460, 540, 194, SubPanelBg);
-            Panel(card, "ControlAccent", 628, 460, 540, 3, Brass);
-            Text(card, "ControlHeader", "조작 설정", 652, 476, 490, 36, 24, Brass, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
+            Panel(card, "ControlPanel", 628, 464, 540, 234, SubPanelBg);
+            Panel(card, "ControlAccent", 628, 464, 540, 3, Brass);
+            Text(card, "ControlHeader", "조작 설정", 652, 480, 490, 36, 24, Brass, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
 
-            _sensValueText = CreateSliderRow(card, "RowSensitivity", "마우스 감도", 652, 518, 492,
+            _sensValueText = CreateSliderRow(card, "RowSensitivity", "마우스 감도", 652, 526, 492,
                 0.05f, 0.45f, settings.Current.mouseSensitivity,
                 val => { settings.SetMouseSensitivity(val); RefreshSettingsValues(settings); });
 
-            _invertValueText = CreateCycleRow(card, "RowInvertY", "Y축 시점 반전", 652, 586, 492,
+            _invertValueText = CreateCycleRow(card, "RowInvertY", "Y축 시점 반전", 652, 600, 492,
                 () => { settings.SetInvertY(!settings.Current.invertY); RefreshSettingsValues(settings); },
                 () => { settings.SetInvertY(!settings.Current.invertY); RefreshSettingsValues(settings); });
 
             // Footer buttons
-            Panel(card, "BottomRule", 52, 676, 1116, 1, Rim);
-            CreateActionButton(card, "BtnResetDefaults", "기본값 복원", 52, 694, 240, 52, () =>
+            Panel(card, "BottomRule", 52, 718, 1116, 1, Rim);
+            CreateActionButton(card, "BtnResetDefaults", "기본값 복원", 52, 736, 240, 52, () =>
             {
                 settings.ResetToDefaults();
                 ShowSettings(settings, onClose);
             }, false);
-            CreateActionButton(card, "BtnCloseSettings", "적용 및 닫기   ·   Esc", 878, 694, 290, 52, onClose, true);
+            CreateActionButton(card, "BtnCloseSettings", "적용 및 닫기   ·   Esc", 878, 736, 290, 52, onClose, true);
 
             RefreshSettingsValues(settings);
             KeepFadeOnTop();
@@ -444,6 +451,91 @@ namespace Hotel1.Flow
             KeepFadeOnTop();
         }
 
+        internal void ShowCredits(Action onClose)
+        {
+            ClearModal();
+            _modalRoot = CreateStretchRoot("CreditsModal");
+            Panel(_modalRoot, "CreditsScrim", 0, 0, 1920, 1080, new Color32(6, 7, 10, 232));
+
+            RectTransform card = CreateCenteredCard(_modalRoot, "CreditsCard", 1220, 800, Brass);
+            Text(card, "CreditsEyebrow", "PRODUCTION CREDITS & ASSET LICENSES", 52, 34, 620, 28, 16, Brass);
+            Text(card, "CreditsTitle", "제작 크레딧", 52, 64, 520, 56, 44, Ivory, TextAlignmentOptions.MidlineLeft, FontStyles.Bold);
+            Text(card, "CreditsSubtitle", "THE LAST ROOM   ·   해원호텔 304호 미제살인사건", 560, 82, 608, 34, 17, Muted, TextAlignmentOptions.MidlineRight);
+            Panel(card, "TopRule", 52, 134, 1116, 1, Rim);
+
+            // Scrollable editorial credits container
+            var scrollGo = new GameObject("CreditsScroll", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+            var scrollRt = (RectTransform)scrollGo.transform;
+            scrollRt.SetParent(card, false);
+            scrollRt.anchorMin = scrollRt.anchorMax = scrollRt.pivot = new Vector2(0f, 1f);
+            scrollRt.anchoredPosition = new Vector2(52f, -154f);
+            scrollRt.sizeDelta = new Vector2(1116f, 540f);
+            var sBg = scrollGo.GetComponent<Image>();
+            sBg.sprite = _whiteSprite;
+            sBg.color = SubPanelBg;
+
+            var contentGo = new GameObject("CreditsBody", typeof(RectTransform), typeof(TextMeshProUGUI), typeof(ContentSizeFitter));
+            var contentRt = (RectTransform)contentGo.transform;
+            contentRt.SetParent(scrollRt, false);
+            contentRt.anchorMin = new Vector2(0f, 1f);
+            contentRt.anchorMax = new Vector2(1f, 1f);
+            contentRt.pivot = new Vector2(0.5f, 1f);
+            contentRt.anchoredPosition = new Vector2(0f, -20f);
+            contentRt.sizeDelta = new Vector2(-56f, 0f);
+
+            var tmp = contentGo.GetComponent<TextMeshProUGUI>();
+            if (_font != null) tmp.font = _font;
+            tmp.fontSize = 18.5f;
+            tmp.lineSpacing = 12f;
+            tmp.color = Ivory;
+            tmp.alignment = TextAlignmentOptions.TopLeft;
+            tmp.textWrappingMode = TextWrappingModes.Normal;
+            tmp.overflowMode = TextOverflowModes.Overflow;
+            tmp.text =
+                "<color=#CEAE6C><b>■ 게임 정보</b></color>\n" +
+                "  타이틀: THE LAST ROOM (해원호텔 304호 미제살인사건)\n" +
+                "  제작자: [제출 전 기입: 제작자 이름 / 소속]\n" +
+                "  게임 엔진: Unity 6000.0.83f1  ·  Universal Render Pipeline (URP 17.0.4)  ·  New Input System (1.19.0)\n\n" +
+                "<color=#CEAE6C><b>■ 외부 그래픽 에셋 (CC0 1.0 Universal — Public Domain)</b></color>\n" +
+                "  출처: Poly Haven (https://polyhaven.com)\n" +
+                "  • quatrefoil_jacquard_fabric, rough_linen, poly_wool_herringbone — colormass, Rico Cilliers\n" +
+                "  • beige_wall_001 — Dimitrios Savva, Rico Cilliers\n" +
+                "  • dirty_carpet — Rohit Seervi  |  granite_tile_02 — Charlotte Baglioni\n" +
+                "  • american_walnut_veneer, ash_veneer — Jenelle van Heerden\n" +
+                "  • brown_planks_05, brown_leather, metal_plate_02, metal_plate — Rob Tuytel\n\n" +
+                "<color=#CEAE6C><b>■ 자체 제작 그래픽 및 3D 에셋</b></color>\n" +
+                "  • 호텔 3D 메시 16종 (Assets/Meshes/Hotel/*.asset) 및 재사용 호텔 프리팹 25종 (Assets/Prefabs/Hotel/*.prefab)\n" +
+                "  • URP MetallicGlossMap 변환 텍스처 및 404호 커튼 그림자 텍스처 (Tex_ShadowSilhouette404.png)\n" +
+                "  • 탐정 수첩·문서 뷰어·익명 인물 실루엣·UI 절차적 텍스처 (NotebookVisualSkin)\n\n" +
+                "<color=#CEAE6C><b>■ 사운드 및 음악 에셋 (외부 음원 미사용 · 프로젝트 자체 합성)</b></color>\n" +
+                "  • Unity C# DSP 절차적 합성 파이프라인으로 제작한 오리지널 WAV 음원 60종 (Assets/Audio/)\n" +
+                "  • 공간 환경음 7종 · BGM 8종 · 재질별 발소리 12종 · 상호작용/UI/금고/엘리베이터 SFX 23종 · 공포 이벤트 10종\n\n" +
+                "<color=#CEAE6C><b>■ AI 개발 도구 활용 내역</b></color>\n" +
+                "  • 기획 문서화, C# 시스템 구현 보조, 에셋 통합 및 Editor 자동화 검증 과정에서 AI 코딩 어시스턴트(Antigravity, Codex CLI)를 활용함.\n\n" +
+                "<color=#CEAE6C><b>■ 라이선스 및 폰트 표기</b></color>\n" +
+                "  • 외부 PBR 텍스처: CC0 1.0 Universal (상업·비상업 자유 이용, 저작자 표시 완료)\n" +
+                "  • UI 한글 폰트: 프로젝트 내 기존 TextMeshPro 폰트 에셋 (Assets/Fonts/MalgunGothic_TMP.asset)";
+
+            var fitter = contentGo.GetComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var sr = scrollGo.GetComponent<ScrollRect>();
+            sr.viewport = scrollRt;
+            sr.content = contentRt;
+            sr.horizontal = false;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 36f;
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRt);
+            sr.verticalNormalizedPosition = 1f;
+
+            Panel(card, "BottomRule", 52, 712, 1116, 1, Rim);
+            Text(card, "CreditsHint", "마우스 휠로 전체 내역을 확인할 수 있습니다.", 52, 730, 620, 44, 16, Muted);
+            CreateActionButton(card, "BtnCloseCredits", "닫기   ·   Esc", 928, 728, 240, 52, onClose, true);
+
+            KeepFadeOnTop();
+        }
+
         internal void ShowConfirm(string title, string message, string confirmLabel, Action onCancel, Action onConfirm)
         {
             ClearModal();
@@ -502,6 +594,7 @@ namespace Hotel1.Flow
             if (_sfxValueText != null) _sfxValueText.text = $"{Mathf.RoundToInt(d.sfxVolume * 100f)}%";
             if (_sensValueText != null) _sensValueText.text = $"{d.mouseSensitivity:0.00}";
             if (_invertValueText != null) _invertValueText.text = d.invertY ? "켜기" : "끄기";
+            if (_reducedHorrorValueText != null) _reducedHorrorValueText.text = d.reducedHorrorLighting ? "켜기" : "끄기";
         }
 
         private void CreateGuideBlock(Transform parent, string name, string heading, string body, float x, float y, float w, float h)

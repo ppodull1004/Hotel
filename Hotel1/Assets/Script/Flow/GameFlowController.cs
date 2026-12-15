@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using Hotel1.Audio;
 using Hotel1.Elevator;
+using Hotel1.Lighting;
 using Hotel1.Notebook;
 using Hotel1.Player;
 using TMPro;
@@ -25,7 +27,8 @@ namespace Hotel1.Flow
         None = 0,
         Settings = 1,
         Controls = 2,
-        Confirm = 3
+        Confirm = 3,
+        Credits = 4
     }
 
     /// <summary>
@@ -252,6 +255,22 @@ namespace Hotel1.Flow
                         ResumeGame();
                     }
                 }
+                return;
+            }
+
+            if (_state == GameFlowState.Playing && _subPanel == GameFlowSubPanel.Credits && kb.escapeKey.wasPressedThisFrame)
+            {
+                CloseSubPanel();
+            }
+
+            if (_hudCoroutine != null &&
+                ((notebookController != null && notebookController.IsOpen) ||
+                 (documentViewer != null && documentViewer.IsOpen) ||
+                 (finaleController != null && finaleController.IsOpen)))
+            {
+                StopCoroutine(_hudCoroutine);
+                _hudCoroutine = null;
+                _view.HideStartHud();
             }
         }
 
@@ -298,10 +317,22 @@ namespace Hotel1.Flow
             _view.ShowControls(CloseSubPanel);
         }
 
+        public void OpenCredits()
+        {
+            if (_state != GameFlowState.MainMenu && _state != GameFlowState.Paused &&
+                !(finaleController != null && finaleController.IsSubmitted))
+            {
+                return;
+            }
+            _subPanel = GameFlowSubPanel.Credits;
+            _view.ShowCredits(CloseSubPanel);
+        }
+
         public void CloseSubPanel()
         {
             if (_subPanel == GameFlowSubPanel.None) return;
             _subPanel = GameFlowSubPanel.None;
+            _releasedFrame = Time.frameCount;
             _view.ClearModal();
         }
 
@@ -356,6 +387,9 @@ namespace Hotel1.Flow
 
             if (playerController != null)
             {
+                playerController.enabled = true;
+                var cc = playerController.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = true;
                 playerController.SetNotebookOpen(false);
             }
             Cursor.lockState = CursorLockMode.Locked;
@@ -403,6 +437,10 @@ namespace Hotel1.Flow
             if (_isTransitioning) return;
             _isTransitioning = true;
             _nextLaunchMode = LaunchMode.DirectGameplay;
+            GameHudOverlay.Instance?.ClearToastsImmediate();
+            HorrorEventManager.Instance?.ResetAllEvents();
+            HotelLightingController.Instance?.ResetAllLights();
+            _audio?.ResetForRestartOrMenu(toMenu: false);
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -414,6 +452,10 @@ namespace Hotel1.Flow
             if (_isTransitioning) return;
             _isTransitioning = true;
             _nextLaunchMode = LaunchMode.MainMenu;
+            GameHudOverlay.Instance?.ClearToastsImmediate();
+            HorrorEventManager.Instance?.ResetAllEvents();
+            HotelLightingController.Instance?.ResetAllLights();
+            _audio?.ResetForRestartOrMenu(toMenu: true);
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -490,7 +532,7 @@ namespace Hotel1.Flow
             Cursor.visible = true;
 
             _audio.SetMenuAmbienceActive(true);
-            _view.ShowMainMenu(StartNewGame, OpenSettings, OpenControls, QuitGame);
+            _view.ShowMainMenu(StartNewGame, OpenSettings, OpenControls, OpenCredits, QuitGame);
             _view.SetFade(0f);
         }
 
@@ -505,6 +547,7 @@ namespace Hotel1.Flow
             _state = GameFlowState.Intro;
             _skipIntroRequested = false;
             _introElapsedSinceStart = 0f;
+            _audio?.SetBgmTrack(HotelBgmTrack.Intro, 1.0f);
 
             if (_menuCamera != null) _menuCamera.enabled = false;
             if (playerCamera != null) playerCamera.enabled = true;
@@ -562,6 +605,15 @@ namespace Hotel1.Flow
             yield return FadeRoutine(1f, 0f, 0.65f);
             _isTransitioning = false;
             _introCoroutine = null;
+
+            if (_state == GameFlowState.Playing &&
+                (notebookController == null || !notebookController.IsOpen) &&
+                (documentViewer == null || !documentViewer.IsOpen) &&
+                (finaleController == null || !finaleController.IsOpen))
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
         }
 
         private void EnterPlayingImmediate(bool showStartHud)
@@ -578,6 +630,9 @@ namespace Hotel1.Flow
             if (playerCamera != null) playerCamera.enabled = true;
             if (playerController != null)
             {
+                playerController.enabled = true;
+                var cc = playerController.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = true;
                 playerController.SetNotebookOpen(false);
                 playerController.SetMovementEnabled(true);
             }
@@ -592,6 +647,7 @@ namespace Hotel1.Flow
             }
 
             _audio.SetMenuAmbienceActive(false);
+            _audio.SetAmbienceZone(HotelAmbienceZone.Lobby, 0.8f);
 
             if (showStartHud)
             {
@@ -711,7 +767,7 @@ namespace Hotel1.Flow
             if (_menuCamera == null) _menuCamera = camGo.AddComponent<Camera>();
             _menuCamera.fieldOfView = 44f;
             _menuCamera.nearClipPlane = 0.1f;
-            _menuCamera.farClipPlane = 120f;
+            _menuCamera.farClipPlane = 38f;
             _menuCamera.clearFlags = CameraClearFlags.SolidColor;
             _menuCamera.backgroundColor = new Color(0.03f, 0.03f, 0.04f, 1f);
             _menuCamera.depth = 1f;

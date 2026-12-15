@@ -105,9 +105,16 @@ namespace Hotel1.Player
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (!hasFocus && !_isNotebookOpen && !GameFlowController.IsGameplayBlocked)
+            if (!_isNotebookOpen && !GameFlowController.IsGameplayBlocked)
             {
-                SetCursorLocked(false);
+                if (!hasFocus)
+                {
+                    SetCursorLocked(false);
+                }
+                else if (GameFlowController.HasActiveInstance)
+                {
+                    SetCursorLocked(true);
+                }
             }
         }
 
