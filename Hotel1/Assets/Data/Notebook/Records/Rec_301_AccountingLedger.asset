@@ -13,22 +13,19 @@ MonoBehaviour:
   m_Name: Rec_301_AccountingLedger
   m_EditorClassIdentifier: 
   recordId: clue_301_accounting_ledger
-  title: "\uC6B4\uC601\uC2E4 \uD68C\uACC4 \uC7A5\uBD80"
-  body: "\uC6B4\uC601\uC2E4\uC7A5 \uCD5C\uBBFC\uC11D\uC774 \uAD00\uB9AC\uD558\uB358
-    \uD638\uD154 \uD68C\uACC4 \uC7A5\uBD80\uC5D0 \uC0AC\uAC74 \uB2F9\uC77C \uBC95\uC778
-    \uCC28\uB7C9 \uC6B4\uD589 \uBC0F \uC720\uB958 \uC815\uC0B0 \uAD00\uB828 \uB0B4\uC5ED\uC774
-    \uAE30\uC7AC\uB418\uC5B4 \uC788\uB2E4.\n(\uC138\uBD80 \uAC70\uB798\uCC98\xB7\uAE08\uC561
-    \uB4F1 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC \uC6D0\uBB38 \uBBF8\uD655\uC778 \uD56D\uBAA9\uC740
-    \uBCF4\uB958)"
-  sourceOrLocation: "3\uCE35 301\uD638(\uCD5C\uBBFC\uC11D \uC6B4\uC601\uC2E4) \uC11C\uB78D\uC7A5
-    \xB7 \uD68C\uACC4 \uC7A5\uBD80"
+  title: "운영실 회계 장부"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "회계 기록 일부가 맞지 않는다. 구체적인 금액과 거래처는 확인되지 않았다. 차량 운행 기록과 유류 자료를 함께 확인할 수 있다."
+  sourceOrLocation: "301호 서랍장 · 운영 장부"
   relatedPersonIds:
   - choi_minseok
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

@@ -12,20 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_1F_GuestLedger
   m_EditorClassIdentifier: 
-  recordId: clue_1f_guest_ledger
-  title: "\uC0AC\uAC74 \uB2F9\uC77C \uAC1D\uC2E4 \uBC30\uC815\uD45C"
-  body: "\uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uC740 \uC0AC\uAC74 \uB2F9\uC77C 304\uD638\uC5D0
-    \uD22C\uC219 \uBC30\uC815\uB418\uC5B4 \uC788\uC5C8\uB2E4.\n404\uD638\uB294 \uC2DC\uC124
-    \uC810\uAC80\uC73C\uB85C \uC778\uD574 \uC0AC\uC6A9 \uC911\uC9C0 \uC0C1\uD0DC\uB85C
-    \uAE30\uC7AC\uB418\uC5B4 \uC788\uB2E4."
-  sourceOrLocation: "1\uCE35 \uD504\uB7F0\uD2B8 \uB370\uC2A4\uD06C \xB7 \uD22C\uC219\uAC1D
-    \uC7A5\uBD80"
+  recordId: E01
+  title: "투숙객 장부와 최초 신고"
+  evidenceKind: 1
+  requiresSafeOpening: 0
+  body: "11월 7일 22:10 · 윤서진, 304호 체크인. 퇴실일은 비어 있다.\n404호 · 시설 점검으로 이용 중지.\n\n탐정 지참 신고 기록\n23:48 · 야간 직원 박정호가 304호에서 윤서진의 시신을 발견했다고 경찰에 신고했다."
+  sourceOrLocation: "1층 프런트 장부 · 탐정 지참 신고 사본"
   relatedPersonIds:
-  - victim_yoon
-  hasEventTime: 0
-  eventTimeMinutes: 0
-  eventTimeLabel: "\uC0AC\uAC74 \uB2F9\uC77C"
+  - park_jungho
+  hasEventTime: 1
+  eventTimeMinutes: 1330
+  eventTimeLabel: "22:10"
   basisType: 0
+  customBasisLabel: ""
   showInEvidenceTab: 1
-  showInTimelineTab: 0
+  showInTimelineTab: 1
   unlockedByDefault: 0
+  timelineSourceRecordId:

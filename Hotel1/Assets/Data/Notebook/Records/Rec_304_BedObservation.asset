@@ -13,20 +13,18 @@ MonoBehaviour:
   m_Name: Rec_304_BedObservation
   m_EditorClassIdentifier: 
   recordId: clue_304_bed_observation
-  title: "304\uD638 \uCE68\uB300 \uC8FC\uBCC0 \uAD00\uCC30"
-  body: "[\uD604\uC7AC \uAC1D\uC2E4 \uAD00\uCC30] 304\uD638 \uCE68\uB300 \uC704\uC5D0\uC11C
-    \uD53C\uD574\uC790\uAC00 \uBC1C\uACAC\uB41C \uD604\uC7A5 \uD754\uC801\uC744 \uC9C1\uC811
-    \uD655\uC778\uD588\uB2E4.\n\uD604\uC7A5 \uAE30\uB85D\uC9C0\uC758 23:48 \uBC1C\uACAC
-    \uACBD\uC704\uC640 \uB300\uC870\uD558\uC5EC \uC0AC\uAC74 \uB2F9\uC77C\uC758 \uC0AC\uC2E4\uACFC
-    \uAD6C\uBCC4\uD574 \uAE30\uB85D\uD55C\uB2E4."
-  sourceOrLocation: "3\uCE35 304\uD638(\uC724\uC11C\uC9C4 \uBC1C\uACAC \uD604\uC7A5)
-    \uCE68\uB300 \xB7 \uD604\uC7AC \uAC1D\uC2E4 \uAD00\uCC30"
+  title: "304호 침대 관찰"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "수사 기록에서 시신이 발견된 위치로 표시된 침대다. 현재 관찰만으로 당시 치명상이 발생한 지점을 알 수 없다."
+  sourceOrLocation: "304호 · 침대 주변 현장 관찰"
   relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uD604\uC7AC \uAD00\uCC30"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: "\uD604\uC7AC \uAC1D\uC2E4 \uAD00\uCC30"
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

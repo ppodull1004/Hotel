@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_T_E06_End
+  m_EditorClassIdentifier:
+  recordId: T_E06_End
+  title: "202호 인터뷰 종료"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:32, 녹취상 이재현과 오수경의 연속 인터뷰가 끝났다."
+  sourceOrLocation: "203호 책상 · 탐정 지참 진술·인터뷰 자료"
+  relatedPersonIds: []
+  hasEventTime: 1
+  eventTimeMinutes: 1412
+  eventTimeLabel: "23:32"
+  basisType: 0
+  customBasisLabel: ""
+  showInEvidenceTab: 0
+  showInTimelineTab: 1
+  unlockedByDefault: 0
+  timelineSourceRecordId: E06

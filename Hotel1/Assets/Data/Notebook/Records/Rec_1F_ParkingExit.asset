@@ -13,20 +13,19 @@ MonoBehaviour:
   m_Name: Rec_1F_ParkingExit
   m_EditorClassIdentifier: 
   recordId: clue_1f_parking_exit
-  title: "\uC8FC\uCC28\uC7A5 \uCD9C\uCC28 \uAE30\uB85D"
-  body: "\uC6A9\uC758\uC790 \uD55C\uB3C4\uC724 \uC18C\uC720\uC758 \uCC28\uB7C9\uC774
-    \uD638\uD154 \uC8FC\uCC28\uC7A5\uC744 \uCD9C\uCC28\uD55C \uAE30\uB85D\uC774 \uD655\uC778\uB418\uC5C8\uB2E4.\n\uCD9C\uCC28
-    \uC2DC\uAC01\uC740 \uBBF8\uC0C1\uC774\uBA70, \uB2F9\uC2DC \uC2E4\uC81C \uC6B4\uC804\uC790\uB294
-    \uD655\uC778\uB418\uC9C0 \uC54A\uC558\uB2E4."
-  sourceOrLocation: "1\uCE35 \uD504\uB7F0\uD2B8 \uB4A4\uCABD \uC11C\uB958\uD568 \xB7
-    \uC8FC\uCC28\uC7A5 \uCD9C\uCC28 \uAE30\uB85D"
+  title: "주차장 출차 기록"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:10 · 한도윤 소유 차량 출차. 이 기록에는 실제 운전자가 나오지 않는다."
+  sourceOrLocation: "1층 프런트 뒤 · 출차 기록"
   relatedPersonIds:
   - han_doyoon
   hasEventTime: 0
   eventTimeMinutes: 0
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
-  showInTimelineTab: 1
+  showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

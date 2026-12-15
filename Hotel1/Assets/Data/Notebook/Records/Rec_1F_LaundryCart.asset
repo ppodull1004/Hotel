@@ -13,16 +13,18 @@ MonoBehaviour:
   m_Name: Rec_1F_LaundryCart
   m_EditorClassIdentifier: 
   recordId: clue_1f_laundry_cart
-  title: "\uBE68\uB798\uBC29 \uC138\uD0C1 \uCE74\uD2B8 \uD655\uC778"
-  body: "1\uCE35 \uBE68\uB798\uBC29 \uB0B4\uBD80\uC5D0 \uC138\uD0C1 \uCE74\uD2B8\uAC00
-    \uC138\uC6CC\uC838 \uC788\uB2E4. \uC57C\uAC04 \uC2DC\uAC04\uB300 \uC138\uD0C1\uBB3C
-    \uC774\uB3D9\uC5D0 \uC0AC\uC6A9\uB41C \uAC83\uC73C\uB85C \uBCF4\uC778\uB2E4."
-  sourceOrLocation: "1\uCE35 \uBE68\uB798\uBC29 \xB7 \uC138\uD0C1 \uCE74\uD2B8"
+  title: "세탁 카트 관찰"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "세탁물을 옮기는 카트다. 사용 내역은 인계표에서 확인할 수 있다."
+  sourceOrLocation: "1층 빨래방 · 현장 관찰"
   relatedPersonIds: []
   hasEventTime: 0
   eventTimeMinutes: 0
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeLabel: "시각 미상"
   basisType: 0
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

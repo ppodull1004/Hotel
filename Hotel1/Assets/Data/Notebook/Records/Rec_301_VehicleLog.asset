@@ -12,24 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_301_VehicleLog
   m_EditorClassIdentifier: 
-  recordId: clue_301_vehicle_log
-  title: "301\uD638 \uCC28\uB7C9 \uC6B4\uD589 \uAE30\uB85D"
-  body: "2016\uB144 11\uC6D4 7\uC77C 21:40, \uD55C\uB3C4\uC724 \uC18C\uC720 \uBC95\uC778
-    \uCC28\uB7C9\uC744 \uC2E4\uC81C\uB85C \uC6B4\uC804\uD55C \uC778\uBB3C\uC740 \uC6B4\uC601\uC2E4\uC7A5
-    \uCD5C\uBBFC\uC11D\uC73C\uB85C \uAE30\uB85D\uB418\uC5B4 \uC788\uC73C\uBA70 22:15
-    \uBCF5\uADC0\uD558\uC600\uB2E4.\n\uB530\uB77C\uC11C \uCC28\uB7C9 \uCD9C\uCC28
-    \uAE30\uB85D\uB9CC\uC73C\uB85C \uC18C\uC720\uC8FC \uD55C\uB3C4\uC724\uC774 \uC9C1\uC811
-    \uD638\uD154\uC744 \uB5A0\uB0AC\uB2E4\uACE0 \uB2E8\uC815\uD560 \uC218 \uC5C6\uB2E4."
-  sourceOrLocation: "3\uCE35 301\uD638(\uCD5C\uBBFC\uC11D \uC6B4\uC601\uC2E4) \uCC45\uC0C1
-    \xB7 \uCC28\uB7C9 \uC6B4\uD589 \uAE30\uB85D"
+  recordId: E09
+  title: "이중 장부와 차량 이동 증거"
+  evidenceKind: 1
+  requiresSafeOpening: 0
+  body: "운영 장부 일부가 일치하지 않으며, 최민석의 횡령을 의심할 정황이 있다.\n\n23:10 · 한도윤 소유 차량이 호텔을 출차했다.\n23:27 · 주유소 영수증과 탐정이 확보한 CCTV 자료를 대조한 결과, 실제 운전자는 최민석이었다. 호텔에서 해당 주유소까지는 차량으로 최소 15분이 걸린다."
+  sourceOrLocation: "301호 운영실 · 회계·차량 자료 및 탐정 지참 CCTV 자료"
   relatedPersonIds:
   - choi_minseok
   - han_doyoon
   hasEventTime: 1
-  eventTimeMinutes: 1300
-  eventTimeLabel: 2016-11-07 21:40
+  eventTimeMinutes: 1390
+  eventTimeLabel: "23:10"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 1
   unlockedByDefault: 0
+  timelineSourceRecordId:

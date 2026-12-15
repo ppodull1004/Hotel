@@ -1,3 +1,4 @@
+using Hotel1.Flow;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +17,7 @@ namespace Hotel1.Player
         [Header("Look")]
         [SerializeField] private Transform cameraPivot;
         [SerializeField] private float mouseSensitivity = 0.15f;
+        [SerializeField] private bool invertY;
         [SerializeField] private float minPitch = -85f;
         [SerializeField] private float maxPitch = 85f;
 
@@ -28,6 +30,14 @@ namespace Hotel1.Player
 
         public bool IsCursorLocked => Cursor.lockState == CursorLockMode.Locked;
         public bool IsMovementEnabled => _movementEnabled;
+        public float MouseSensitivity => mouseSensitivity;
+        public bool InvertY => invertY;
+
+        public void SetLookSettings(float sensitivity, bool invertYAxis)
+        {
+            mouseSensitivity = Mathf.Clamp(sensitivity, 0.05f, 0.45f);
+            invertY = invertYAxis;
+        }
 
         public void SetMovementEnabled(bool enabled)
         {
@@ -87,7 +97,7 @@ namespace Hotel1.Player
                 cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
             }
 
-            if (Application.isFocused)
+            if (Application.isFocused && !GameFlowController.IsGameplayBlocked)
             {
                 SetCursorLocked(true);
             }
@@ -95,7 +105,7 @@ namespace Hotel1.Player
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (!hasFocus && !_isNotebookOpen)
+            if (!hasFocus && !_isNotebookOpen && !GameFlowController.IsGameplayBlocked)
             {
                 SetCursorLocked(false);
             }
@@ -103,9 +113,12 @@ namespace Hotel1.Player
 
         private void Update()
         {
-            if (_isNotebookOpen)
+            if (_isNotebookOpen || GameFlowController.IsGameplayBlocked)
             {
-                HandleMovement(readInput: false);
+                if (Time.timeScale > 0f)
+                {
+                    HandleMovement(readInput: false);
+                }
                 return;
             }
 
@@ -127,7 +140,8 @@ namespace Hotel1.Player
             Keyboard keyboard = Keyboard.current;
             Mouse mouse = Mouse.current;
 
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && Time.frameCount != _suppressEscFrame)
+            if (!GameFlowController.HasActiveInstance &&
+                keyboard != null && keyboard.escapeKey.wasPressedThisFrame && Time.frameCount != _suppressEscFrame)
             {
                 SetCursorLocked(false);
                 return;
@@ -153,7 +167,8 @@ namespace Hotel1.Player
 
             if (cameraPivot != null)
             {
-                _pitch = Mathf.Clamp(_pitch - lookDelta.y, minPitch, maxPitch);
+                float verticalDelta = invertY ? -lookDelta.y : lookDelta.y;
+                _pitch = Mathf.Clamp(_pitch - verticalDelta, minPitch, maxPitch);
                 cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
             }
         }

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_404_Statement
+  m_EditorClassIdentifier:
+  recordId: E19
+  title: "박정호의 상세 미제출 진술서"
+  evidenceKind: 1
+  requiresSafeOpening: 1
+  body: "“23시 42분, 프런트로 전화가 왔다. 피해자의 목소리가 아니었다. 사장님은 304호를 확인하라고 했다. 경찰에게는 그 여자가 직접 전화했다고 말하라며 내 가족을 위협했다. 나중에 404호에서 녹음기와 범행 흔적을 발견했다. 나는 아무것도 제출하지 못했다. 적어도 이 기록만은 남겨야 했다.”"
+  sourceOrLocation: "404호 금고 · 박정호 자필 진술서"
+  relatedPersonIds:
+  - park_jungho
+  - han_doyoon
+  hasEventTime: 1
+  eventTimeMinutes: 1422
+  eventTimeLabel: "23:42"
+  basisType: 1
+  customBasisLabel: ""
+  showInEvidenceTab: 1
+  showInTimelineTab: 1
+  unlockedByDefault: 0
+  timelineSourceRecordId:

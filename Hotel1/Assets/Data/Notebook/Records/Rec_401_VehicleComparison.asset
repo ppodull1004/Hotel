@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_401_VehicleComparison
+  m_EditorClassIdentifier:
+  recordId: A401_VehicleComparison
+  title: "차량 소유자와 운전자 대조"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "401호 운행 지시서와 301호의 CCTV 자료는 최민석이 한도윤의 차를 운전했다는 정황을 함께 뒷받침한다. 차량 출차 기록만으로 한도윤 자신의 위치를 확정할 수 없다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: ""
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0
+  timelineSourceRecordId:

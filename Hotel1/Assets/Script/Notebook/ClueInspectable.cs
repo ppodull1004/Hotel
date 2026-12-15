@@ -6,7 +6,9 @@ namespace Hotel1.Notebook
     {
         Document = 0,
         Observation = 1,
-        Bell = 2
+        Bell = 2,
+        Safe = 3,
+        Report = 4
     }
 
     /// <summary>
@@ -23,6 +25,7 @@ namespace Hotel1.Notebook
         [SerializeField] private string docBody;
         [SerializeField] private string docSource;
         [SerializeField] private bool recordInNotebook = true;
+        [SerializeField] private CaseRecordData[] safeContents;
 
         public ClueInteractionType InteractionType => interactionType;
         public string RecordId => recordId;
@@ -32,6 +35,7 @@ namespace Hotel1.Notebook
         public string DocBody => docBody;
         public string DocSource => docSource;
         public bool RecordInNotebook => recordInNotebook;
+        public System.Collections.Generic.IReadOnlyList<CaseRecordData> SafeContents => safeContents;
 
         public void Configure(string id, string label)
         {

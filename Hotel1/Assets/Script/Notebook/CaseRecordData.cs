@@ -10,12 +10,21 @@ namespace Hotel1.Notebook
         Estimate = 2
     }
 
+    public enum EvidenceKind
+    {
+        Auxiliary,
+        Required,
+        Optional
+    }
+
     [CreateAssetMenu(fileName = "CaseRecord", menuName = "Hotel1/Notebook/Case Record")]
     public class CaseRecordData : ScriptableObject
     {
         [Header("Identity")]
         public string recordId;
         public string title;
+        public EvidenceKind evidenceKind;
+        public bool requiresSafeOpening;
 
         [Header("Content")]
         [TextArea(4, 12)]
@@ -35,6 +44,8 @@ namespace Hotel1.Notebook
         public bool showInEvidenceTab = true;
         public bool showInTimelineTab = false;
         public bool unlockedByDefault = false;
+        [Tooltip("A timeline-only entry shown when its source record is acquired.")]
+        public string timelineSourceRecordId;
 
         public string GetBasisLabel()
         {
@@ -66,6 +77,7 @@ namespace Hotel1.Notebook
     {
         public string goalId;
         public string title;
+        public bool availableByDefault;
         public List<string> completionRecordIds = new List<string>();
     }
 
@@ -77,6 +89,7 @@ namespace Hotel1.Notebook
         public string recordIdA;
         public string recordIdB;
         public List<string> requiredRecordIds = new List<string>();
+        public List<string> optionalRecordIds = new List<string>();
         public string resultRecordId;
         public string unlockGoalId;
     }

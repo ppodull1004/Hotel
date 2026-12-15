@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Hotel1.Elevator;
+using Hotel1.Flow;
 using Hotel1.Player;
 
 namespace Hotel1.Notebook
@@ -16,6 +17,8 @@ namespace Hotel1.Notebook
         [SerializeField] private DocumentViewerController documentViewer;
         [SerializeField] private ElevatorManager elevatorManager;
         [SerializeField] private FirstPersonController playerController;
+        [SerializeField] private CaseFinaleController finale;
+        [SerializeField] private GameObject checkoutBell;
         [SerializeField] private TextMeshProUGUI promptText;
         [SerializeField] private float inspectDistance = 2.8f;
 
@@ -69,6 +72,15 @@ namespace Hotel1.Notebook
             }
         }
 
+        private void Start()
+        {
+            if (!GameFlowController.HasActiveInstance && notebook != null && notebook.IsRecordUnlocked("E00"))
+            {
+                _feedbackMessage = "의뢰인 편지 확보  ·  N 사건 수첩";
+                _feedbackTimer = 5f;
+            }
+        }
+
         private void Update()
         {
             if (_feedbackTimer > 0f)
@@ -80,7 +92,9 @@ namespace Hotel1.Notebook
                 }
             }
 
-            if ((notebook != null && notebook.IsOpen) ||
+            if (GameFlowController.IsGameplayBlocked ||
+                (finale != null && finale.BlocksInput) ||
+                (notebook != null && notebook.IsOpen) ||
                 (documentViewer != null && documentViewer.IsOpen) ||
                 (elevatorManager != null && elevatorManager.IsTransitioning))
             {
@@ -92,9 +106,9 @@ namespace Hotel1.Notebook
             UpdateTarget();
             UpdatePromptUI();
 
-            if (_currentTarget != null &&
-                Keyboard.current != null &&
-                Keyboard.current.eKey.wasPressedThisFrame)
+            Keyboard keyboard = Keyboard.current;
+            if (_currentTarget != null && keyboard != null && keyboard.eKey.wasPressedThisFrame &&
+                !keyboard.nKey.wasPressedThisFrame && !keyboard.escapeKey.wasPressedThisFrame)
             {
                 InspectTarget(_currentTarget);
             }
@@ -102,12 +116,34 @@ namespace Hotel1.Notebook
 
         public bool InspectTarget(ClueInspectable target)
         {
+            if (GameFlowController.IsGameplayBlocked) return false;
             if (target == null || notebook == null)
             {
                 return false;
             }
-            if (notebook.IsOpen || (documentViewer != null && documentViewer.IsOpen))
+            if (notebook.IsOpen || (documentViewer != null && documentViewer.IsOpen) ||
+                (elevatorManager != null && elevatorManager.IsTransitioning) || (finale != null && finale.BlocksInput))
             {
+                return false;
+            }
+
+            CaseRecordData record = notebook.GetRecordById(target.RecordId);
+            if (target.InteractionType == ClueInteractionType.Safe)
+            {
+                return finale != null && finale.OpenSafe(target);
+            }
+            if (record != null && record.requiresSafeOpening) return false;
+            if (target.InteractionType == ClueInteractionType.Report)
+            {
+                if (finale == null) return false;
+                if (finale.OpenReport()) return true;
+                if (documentViewer != null)
+                {
+                    var required = finale.EvidenceCount(EvidenceKind.Required);
+                    documentViewer.OpenDocument("최종 사건 보고서",
+                        $"필수 증거 {required.Found} / {required.Total}\n\n필수 증거를 모두 확인한 뒤 프런트 데스크나 사건 수첩에서 보고서를 작성할 수 있다.",
+                        "1층 · 프런트 데스크", false);
+                }
                 return false;
             }
 
@@ -131,11 +167,8 @@ namespace Hotel1.Notebook
                     {
                         notebook.TryUnlockGoal(target.GoalId);
                     }
-                    string obs = string.IsNullOrEmpty(target.DocBody) ? "특이사항을 확인했다." : target.DocBody;
-                    if (target.RecordId == "clue_304_extension_phone" && notebook.IsRecordUnlocked("clue_2f_park_memo"))
-                    {
-                        obs += "\n참고: 204호 메모의 '마지막 전화의 내선 기록 확인'은 402호에서 확인 필요.";
-                    }
+                    string obs = record != null ? record.body : target.DocBody;
+                    if (string.IsNullOrEmpty(obs)) obs = "특이사항을 확인했다.";
                     _feedbackMessage = newlyUnlocked ? $"{obs}\n수첩에 기록됨" : obs;
                     _feedbackTimer = 2.6f;
                     UpdatePromptUI();
@@ -144,18 +177,10 @@ namespace Hotel1.Notebook
 
                 default:
                 {
-                    CaseRecordData rec = !string.IsNullOrEmpty(target.RecordId)
-                        ? notebook.GetRecordById(target.RecordId)
-                        : null;
-                    string title = !string.IsNullOrEmpty(target.DocTitle)
-                        ? target.DocTitle
-                        : (rec != null ? rec.title : target.PromptLabel);
-                    string body = !string.IsNullOrEmpty(target.DocBody)
-                        ? target.DocBody
-                        : (rec != null ? rec.body : string.Empty);
-                    string source = !string.IsNullOrEmpty(target.DocSource)
-                        ? target.DocSource
-                        : (rec != null ? rec.sourceOrLocation : string.Empty);
+                    string title = record != null ? record.title :
+                        (string.IsNullOrEmpty(target.DocTitle) ? target.PromptLabel : target.DocTitle);
+                    string body = record != null ? record.body : target.DocBody;
+                    string source = record != null ? notebook.GetEffectiveSource(record) : target.DocSource;
 
                     bool newlyUnlocked = target.RecordInNotebook &&
                                          !string.IsNullOrEmpty(target.RecordId) &&
@@ -185,6 +210,11 @@ namespace Hotel1.Notebook
             }
         }
 
+        internal void RingCheckoutBell()
+        {
+            if (checkoutBell != null) PlayServiceBellChime(checkoutBell);
+        }
+
         private void PlayServiceBellChime(GameObject targetGo)
         {
             AudioSource source = targetGo.GetComponent<AudioSource>();
@@ -211,7 +241,7 @@ namespace Hotel1.Notebook
                 _bellClip.SetData(data, 0);
             }
 
-            source.PlayOneShot(_bellClip);
+            GameAudioRouter.PlaySfx(source, _bellClip, 1f);
         }
 
         private void UpdateTarget()
@@ -236,21 +266,26 @@ namespace Hotel1.Notebook
                 return;
             }
 
-            if ((notebook != null && notebook.IsOpen) ||
+            if (GameFlowController.IsGameplayBlocked ||
+                (finale != null && finale.BlocksInput) ||
+                (notebook != null && notebook.IsOpen) ||
                 (documentViewer != null && documentViewer.IsOpen))
             {
                 promptText.gameObject.SetActive(false);
                 return;
             }
 
-            if (!string.IsNullOrEmpty(_feedbackMessage))
+            if (_currentTarget != null)
             {
-                promptText.text = _feedbackMessage;
+                string status = notebook != null && notebook.IsRecordUnlocked(_currentTarget.RecordId)
+                    ? "  ·  기록됨" : string.Empty;
+                string prompt = $"E  {_currentTarget.PromptLabel}{status}";
+                promptText.text = string.IsNullOrEmpty(_feedbackMessage) ? prompt : $"{prompt}\n{_feedbackMessage}";
                 promptText.gameObject.SetActive(true);
             }
-            else if (_currentTarget != null)
+            else if (!string.IsNullOrEmpty(_feedbackMessage))
             {
-                promptText.text = $"E {_currentTarget.PromptLabel}";
+                promptText.text = _feedbackMessage;
                 promptText.gameObject.SetActive(true);
             }
             else

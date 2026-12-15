@@ -12,21 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_InitialOverview
   m_EditorClassIdentifier: 
-  recordId: init_case_overview
-  title: "\u300C\uD574\uC6D0\uD638\uD154 304\uD638 \uBBF8\uC81C\uC0B4\uC778\uC0AC\uAC74\u300D
-    \uAC1C\uC694"
-  body: "2016\uB144 11\uC6D4 7\uC77C, \uD574\uC6D0\uD638\uD154 304\uD638\uC5D0\uC11C
-    \uD0D0\uC0AC\uBCF4\uB3C4 \uAE30\uC790 \uC724\uC11C\uC9C4\uC774 \uC0AC\uB9DD\uD55C
-    \uCC44 \uBC1C\uACAC\uB418\uC5C8\uB2E4.\n\uCD08\uAE30 \uD604\uC7A5 \uAE30\uB85D
-    \uBC0F \uCD5C\uCD08 \uC2E0\uACE0 \uC694\uC57D\uC744 \uBC14\uD0D5\uC73C\uB85C
-    \uC0AC\uAC74 \uACBD\uC704\uB97C \uC7AC\uC870\uC0AC\uD55C\uB2E4."
-  sourceOrLocation: "\uBC1C\uACAC \uC7A5\uC18C: 304\uD638 / \uCD08\uAE30 \uACBD\uCC30
-    \uC0AC\uAC74 \uAC1C\uC694"
-  relatedPersonIds: []
+  recordId: E00
+  title: "의뢰인의 편지와 사건 개요"
+  evidenceKind: 1
+  requiresSafeOpening: 0
+  body: "2026.11.07 · 철거 전 해원호텔\n\n2016.11.07 23:48 / 해원호텔 304호 / 피해자 윤서진 / 미제\n\n박정호의 딸이 아버지의 유품에서 발견한 편지와 오래된 열쇠를 건넸다. 사건 10주년인 오늘, 호텔을 다시 조사한다.\n\n나는 살인범이 아니다.\n\n하지만 경찰에게 거짓말을 했고, 그 거짓말 때문에 진실은 영원히 묻혀버렸다.\n\n그날 밤, 네 사람이 서로 다른 이유로 자신의 죄를 숨겼다.\n\n경찰은 그중 가장 쉽게 의심할 수 있는 사람을 선택했다.\n\n그것이 나였다.\n\n다시 그 호텔에 들어가는 사람이 있다면, 부디 방 번호를 믿지 않았으면 한다.\n\n마지막 방에 모든 것이 남아 있다."
+  sourceOrLocation: "탐정 지참 자료 · 박정호의 유품"
+  relatedPersonIds:
+  - park_jungho
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 1
+  timelineSourceRecordId:

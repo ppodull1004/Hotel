@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_T_E14_Noise
+  m_EditorClassIdentifier:
+  recordId: T_E14_Noise
+  title: "403 내선에서 프런트로"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:29, 발신 403, 수신 프런트. 통화 내용은 미기록이다."
+  sourceOrLocation: "402호 책상 봉투 · 전화 교환기 출력 사본"
+  relatedPersonIds: []
+  hasEventTime: 1
+  eventTimeMinutes: 1409
+  eventTimeLabel: "23:29"
+  basisType: 0
+  customBasisLabel: ""
+  showInEvidenceTab: 0
+  showInTimelineTab: 1
+  unlockedByDefault: 0
+  timelineSourceRecordId: E14

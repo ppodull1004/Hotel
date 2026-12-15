@@ -12,19 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_InitialFirstReport
   m_EditorClassIdentifier: 
-  recordId: init_first_report
-  title: "304\uD638 \uD53C\uD574\uC790 \uBC1C\uACAC \uBC0F \uCD5C\uCD08 \uC2E0\uACE0"
-  body: "2016\uB144 11\uC6D4 7\uC77C, \uC57C\uAC04 \uC9C1\uC6D0 \uBC15\uC815\uD638\uAC00
-    304\uD638\uC5D0\uC11C \uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uC744 \uBC1C\uACAC\uD558\uACE0
-    \uACBD\uCC30\uC5D0 \uCD5C\uCD08 \uC2E0\uACE0\uD558\uC600\uB2E4."
-  sourceOrLocation: "\uBC1C\uACAC \uC7A5\uC18C: 304\uD638 / \uCD5C\uCD08 \uC2E0\uACE0
-    \uC694\uC57D"
-  relatedPersonIds:
-  - park_jungho
-  hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  recordId: T_E01_Report
+  title: "최초 신고 접수"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:48, 박정호의 경찰 신고가 접수됐다."
+  sourceOrLocation: "1층 프런트 장부 · 탐정 지참 신고 사본"
+  relatedPersonIds: []
+  hasEventTime: 1
+  eventTimeMinutes: 1428
+  eventTimeLabel: "23:48"
   basisType: 0
-  showInEvidenceTab: 1
+  customBasisLabel: ""
+  showInEvidenceTab: 0
   showInTimelineTab: 1
-  unlockedByDefault: 1
+  unlockedByDefault: 0
+  timelineSourceRecordId: E01

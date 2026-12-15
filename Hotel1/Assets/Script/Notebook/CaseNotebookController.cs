@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Hotel1.Elevator;
+using Hotel1.Flow;
 using Hotel1.Player;
 
 namespace Hotel1.Notebook
@@ -28,6 +29,8 @@ namespace Hotel1.Notebook
         [SerializeField] private FirstPersonController playerController;
         [SerializeField] private ElevatorManager elevatorManager;
         [SerializeField] private DocumentViewerController documentViewer;
+        [SerializeField] private CaseFinaleController finale;
+        [SerializeField] private Button finalReportButton;
         [SerializeField] private TMP_FontAsset fontAsset;
 
         [Header("UI Elements")]
@@ -66,11 +69,13 @@ namespace Hotel1.Notebook
         };
 
         private bool _isOpen;
+        private int _closedFrame = -1;
         private NotebookPart _currentPart = NotebookPart.Evidence;
         private CursorLockMode _previousCursorLockMode = CursorLockMode.Locked;
         private bool _previousCursorVisible;
 
         public bool IsOpen => _isOpen;
+        public bool ClosedThisFrame => _closedFrame == Time.frameCount;
         public NotebookPart CurrentPart => _currentPart;
         public IReadOnlyCollection<string> UnlockedRecordIds => _unlockedRecordIds;
         public IReadOnlyCollection<string> UnlockedGoalIds => _unlockedGoalIds;
@@ -119,6 +124,10 @@ namespace Hotel1.Notebook
 
         private void Awake()
         {
+            if (finalReportButton != null)
+            {
+                finalReportButton.onClick.AddListener(() => finale.OpenReport());
+            }
             if (playerController == null)
             {
                 playerController = FindFirstObjectByType<FirstPersonController>();
@@ -176,7 +185,8 @@ namespace Hotel1.Notebook
                     continue;
                 }
                 _recordsById[rec.recordId] = rec;
-                if (rec.unlockedByDefault)
+                if (rec.unlockedByDefault && !rec.requiresSafeOpening &&
+                    string.IsNullOrEmpty(rec.timelineSourceRecordId))
                 {
                     _unlockedRecordIds.Add(rec.recordId);
                 }
@@ -189,11 +199,17 @@ namespace Hotel1.Notebook
                     continue;
                 }
                 _goalsById[goal.goalId] = goal;
+                if (goal.availableByDefault)
+                {
+                    _unlockedGoalIds.Add(goal.goalId);
+                }
             }
         }
 
         private void Update()
         {
+            if (GameFlowController.IsGameplayBlocked) return;
+            if (finale != null && finale.BlocksInput) return;
             Keyboard kb = Keyboard.current;
             if (kb == null)
             {
@@ -202,7 +218,7 @@ namespace Hotel1.Notebook
 
             if (!_isOpen)
             {
-                if (kb.nKey.wasPressedThisFrame)
+                if (kb.nKey.wasPressedThisFrame && !kb.escapeKey.wasPressedThisFrame)
                 {
                     if ((elevatorManager != null && elevatorManager.IsTransitioning) ||
                         (documentViewer != null && documentViewer.IsOpen))
@@ -219,6 +235,11 @@ namespace Hotel1.Notebook
                 CloseNotebook();
                 return;
             }
+            if (kb.rKey.wasPressedThisFrame && finale != null && finale.CanFileReport)
+            {
+                finale.OpenReport();
+                return;
+            }
 
             if (kb.leftArrowKey.wasPressedThisFrame)
             {
@@ -232,7 +253,8 @@ namespace Hotel1.Notebook
 
         public bool OpenNotebook()
         {
-            if (_isOpen)
+            if (GameFlowController.IsGameplayBlocked) return false;
+            if (_isOpen || (finale != null && finale.BlocksInput))
             {
                 return false;
             }
@@ -270,6 +292,7 @@ namespace Hotel1.Notebook
             }
 
             _isOpen = false;
+            _closedFrame = Time.frameCount;
             if (panelRoot != null)
             {
                 panelRoot.SetActive(false);
@@ -314,11 +337,22 @@ namespace Hotel1.Notebook
 
         public bool TryUnlockRecord(string recordId)
         {
-            if (string.IsNullOrEmpty(recordId) || !_recordsById.ContainsKey(recordId))
+            CaseRecordData record = GetRecordById(recordId);
+            if (record == null || record.requiresSafeOpening || !string.IsNullOrEmpty(record.timelineSourceRecordId))
             {
                 return false;
             }
+            return Acquire(recordId);
+        }
 
+        internal bool TryAcquireSafeRecord(CaseSafe safe, CaseRecordData record)
+        {
+            return safe != null && record != null && record.requiresSafeOpening &&
+                GetRecordById(record.recordId) == record && safe.ContainsRevealedRecord(record) && Acquire(record.recordId);
+        }
+
+        private bool Acquire(string recordId)
+        {
             if (!_unlockedRecordIds.Add(recordId))
             {
                 return false;
@@ -561,16 +595,18 @@ namespace Hotel1.Notebook
 
             foreach (CaseRecordData rec in database.records)
             {
-                if (rec == null || !_unlockedRecordIds.Contains(rec.recordId))
+                if (rec == null)
                 {
                     continue;
                 }
 
-                if (part == NotebookPart.Evidence && rec.showInEvidenceTab)
+                bool acquired = IsRecordUnlocked(rec.recordId);
+                if (part == NotebookPart.Evidence && acquired && rec.showInEvidenceTab)
                 {
                     result.Add(rec);
                 }
-                else if (part == NotebookPart.Timeline && rec.showInTimelineTab)
+                else if (part == NotebookPart.Timeline && rec.showInTimelineTab &&
+                         (acquired || IsRecordUnlocked(rec.timelineSourceRecordId)))
                 {
                     result.Add(rec);
                 }
@@ -686,7 +722,7 @@ namespace Hotel1.Notebook
                     CaseRecordData rec = records[i];
                     string label = _currentPart == NotebookPart.Timeline
                         ? $"[{GetEffectiveTimeDisplay(rec)}] {rec.title}"
-                        : rec.title;
+                        : GetEvidenceListLabel(rec);
                     int idx = i;
                     CreateListItem(label, i == sel, () =>
                     {
@@ -738,42 +774,53 @@ namespace Hotel1.Notebook
 
         private void RefreshGoalsAndCompareUI()
         {
-            if (goalsSummaryText != null)
+            if (finalReportButton != null)
+                finalReportButton.gameObject.SetActive(finale != null && finale.CanFileReport);
+            if (goalsSummaryText != null && database != null)
             {
-                if (_unlockedGoalIds.Count == 0)
+                int required = 0;
+                int acquired = 0;
+                foreach (CaseRecordData record in database.records)
                 {
-                    goalsSummaryText.text = "현재 목표: 1층 로비·빨래방 현장 조사";
+                    if (record == null || record.evidenceKind != EvidenceKind.Required) continue;
+                    required++;
+                    if (IsRecordUnlocked(record.recordId)) acquired++;
                 }
-                else
-                {
-                    var titles = new List<string>();
-                    if (database != null && database.goals != null)
-                    {
-                        foreach (CaseGoalData goal in database.goals)
-                        {
-                            if (goal != null && _unlockedGoalIds.Contains(goal.goalId))
-                            {
-                                string prefix = IsGoalCompleted(goal.goalId) ? "[완료] " : string.Empty;
-                                titles.Add($"{prefix}{goal.title}");
-                            }
-                        }
-                    }
-                    goalsSummaryText.text = $"현재 목표: {string.Join("  /  ", titles)}";
-                }
+
+                CaseGoalData next = database.goals.Find(goal => goal != null && goal.availableByDefault &&
+                    !IsGoalCompleted(goal.goalId));
+                CaseGoalData lead = database.goals.Find(goal => goal != null && !goal.availableByDefault &&
+                    IsGoalUnlocked(goal.goalId));
+                string leadStatus = lead == null ? string.Empty :
+                    $"\n{(IsGoalCompleted(lead.goalId) ? "[완료] " : "[추적] ")}{lead.title}";
+                string guidance = next?.title ?? (finale != null && finale.CanFileReport
+                    ? "최종 보고서 작성 · R 또는 1층 프런트"
+                    : "현장 조사 완료");
+                goalsSummaryText.text = $"필수 증거 {acquired}/{required}  ·  {guidance}{leadStatus}";
             }
 
             if (compareButton != null)
             {
                 List<CaseComparisonRule> available = GetAvailableComparisons();
-                bool show = available.Count > 0;
-                compareButton.gameObject.SetActive(show);
-                if (show && compareButtonText != null)
+                compareButton.gameObject.SetActive(available.Count > 0);
+                if (available.Count > 0 && compareButtonText != null)
                 {
                     compareButtonText.text = available.Count > 1
                         ? $"증거 대조 ({available.Count}건): {available[0].label}"
                         : $"증거 대조: {available[0].label}";
                 }
             }
+        }
+
+        private static string GetEvidenceListLabel(CaseRecordData record)
+        {
+            return record.evidenceKind switch
+            {
+                EvidenceKind.Optional => $"[선택] {record.title}",
+                EvidenceKind.Auxiliary when !record.recordId.StartsWith("D", System.StringComparison.Ordinal)
+                    => $"[보조] {record.title}",
+                _ => record.title
+            };
         }
 
         private void ShowRecordDetail(CaseRecordData rec)
@@ -787,7 +834,24 @@ namespace Hotel1.Notebook
                     ? $"시각: {timeDisplay}  |  근거: {rec.GetBasisLabel()}  |  출처: {sourceDisplay}"
                     : $"근거: {rec.GetBasisLabel()}  |  출처: {sourceDisplay}";
             }
-            if (detailBodyText != null) detailBodyText.text = rec.body;
+            if (detailBodyText != null)
+            {
+                detailBodyText.text = rec.body;
+                CaseComparisonRule comparison = database.comparisons.Find(rule => rule?.resultRecordId == rec.recordId);
+                if (comparison != null)
+                {
+                    var body = new StringBuilder(rec.body);
+                    foreach (string id in comparison.requiredRecordIds)
+                    {
+                        if (IsRecordUnlocked(id)) body.Append($"\n• 근거 {id} · {GetRecordById(id).title}");
+                    }
+                    foreach (string id in comparison.optionalRecordIds)
+                    {
+                        if (IsRecordUnlocked(id)) body.Append($"\n• 선택 근거 {id} · {GetRecordById(id).title}");
+                    }
+                    detailBodyText.text = body.ToString();
+                }
+            }
         }
 
         private void ShowPersonDetail(PersonProfileData person)
@@ -837,7 +901,9 @@ namespace Hotel1.Notebook
             if (listContent == null) return;
             for (int i = listContent.childCount - 1; i >= 0; i--)
             {
-                Destroy(listContent.GetChild(i).gameObject);
+                GameObject item = listContent.GetChild(i).gameObject;
+                item.SetActive(false);
+                Destroy(item);
             }
         }
 
@@ -872,6 +938,9 @@ namespace Hotel1.Notebook
             if (fontAsset != null) tmp.font = fontAsset;
             tmp.text = text;
             tmp.fontSize = 18f;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMin = 14f;
+            tmp.fontSizeMax = 18f;
             tmp.color = Color.white;
             tmp.alignment = TextAlignmentOptions.MidlineLeft;
             tmp.textWrappingMode = TextWrappingModes.Normal;

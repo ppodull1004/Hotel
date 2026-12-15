@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_D12_ParkStatement
+  m_EditorClassIdentifier:
+  recordId: D12
+  title: "박정호가 전화 진술을 바꾼 이유"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "204호 메모의 거짓 전화 진술은 교환기와 녹취에 남은 23:42 통화 및 상세 진술로 설명된다. 박정호는 가족에 대한 협박 때문에 발신자를 속였다고 밝혔다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0
+  timelineSourceRecordId:

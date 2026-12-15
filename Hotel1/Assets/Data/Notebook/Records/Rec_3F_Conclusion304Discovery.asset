@@ -12,21 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_3F_Conclusion304Discovery
   m_EditorClassIdentifier: 
-  recordId: conclusion_3f_304_discovery_only
-  title: "[\uB300\uC870 \uACB0\uB860] 304\uD638\uB294 \uBC1C\uACAC \uC7A5\uC18C\uC774\uBA70,
-    \uC0AC\uAC74 \uBC1C\uC0DD \uC7A5\uC18C\uB294 \uCD94\uAC00 \uD655\uC778 \uD544\uC694"
-  body: "304\uD638\uB294 \uBC1C\uACAC \uC7A5\uC18C\uC774\uBA70, \uC0AC\uAC74 \uBC1C\uC0DD
-    \uC7A5\uC18C\uB294 \uCD94\uAC00 \uD655\uC778\uC774 \uD544\uC694\uD558\uB2E4.\n(\uCD94\uD6C4
-    402\uD638 \uB0B4\uC120 \uAE30\uB85D \uBC0F 403\uD638 \uC99D\uC5B8\uACFC \uC5F0\uACB0\uD574
-    \uC2E4\uC81C \uBC1C\uC0DD \uC7A5\uC18C\uB97C \uAC80\uD1A0)"
-  sourceOrLocation: "\uC218\uCCA9 \uC99D\uAC70 \uB300\uC870 \xB7 304\uD638 \uD604\uC7A5
-    \uAE30\uB85D\uC9C0 \xD7 \uBD80\uAC80\xB7\uAC10\uC2DD \uC694\uC57D"
+  recordId: D08
+  title: "발견 장소와 범행 장소 대조"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "발신 내선, 정우석이 들은 충격음, 녹취와 박정호가 찍은 사진을 대조하면 404호가 범행 장소라는 결론이 뒷받침된다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
   relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
-  basisType: 0
-  customBasisLabel: 
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

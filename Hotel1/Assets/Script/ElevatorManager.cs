@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Hotel1.Flow;
 using Hotel1.Notebook;
 using Hotel1.Player;
 
@@ -15,6 +16,7 @@ namespace Hotel1.Elevator
         [SerializeField] private FirstPersonController player;
         [SerializeField] private CaseNotebookController notebook;
         [SerializeField] private DocumentViewerController documentViewer;
+        [SerializeField] private CaseFinaleController finale;
         [SerializeField] private List<ElevatorCab> cabs = new List<ElevatorCab>();
         [SerializeField] private int startingFloor = 1;
         [SerializeField] private float arrivalOpenDelay = 0.2f;
@@ -92,7 +94,9 @@ namespace Hotel1.Elevator
                 return;
             }
 
-            if ((notebook != null && notebook.IsOpen) ||
+            if (GameFlowController.IsGameplayBlocked ||
+                (finale != null && finale.BlocksInput) ||
+                (notebook != null && notebook.IsOpen) ||
                 (documentViewer != null && documentViewer.IsOpen))
             {
                 return;
@@ -129,6 +133,7 @@ namespace Hotel1.Elevator
 
         public bool RequestFloor(int targetFloor)
         {
+            if (finale != null && finale.BlocksInput) return false;
             if (!_isTransitioning)
             {
                 RefreshActiveCabFromPlayerPosition();
@@ -206,7 +211,7 @@ namespace Hotel1.Elevator
 
         private void OnGUI()
         {
-            if (_activeCab == null)
+            if (_activeCab == null || GameFlowController.IsGameplayBlocked || (finale != null && finale.IsOpen))
             {
                 return;
             }

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_303_LaundrySchedule
+  m_EditorClassIdentifier:
+  recordId: E11
+  title: "심야 청소·세탁 배정표"
+  evidenceKind: 2
+  requiresSafeOpening: 0
+  body: "304호 · 사건 당일 심야 객실 청소 및 세탁 서비스 배정 없음."
+  sourceOrLocation: "303호 책상 · 객실 서비스 배정표"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 0
+  customBasisLabel: ""
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0
+  timelineSourceRecordId:

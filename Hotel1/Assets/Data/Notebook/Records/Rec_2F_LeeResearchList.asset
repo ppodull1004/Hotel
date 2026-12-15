@@ -13,21 +13,19 @@ MonoBehaviour:
   m_Name: Rec_2F_LeeResearchList
   m_EditorClassIdentifier: 
   recordId: clue_2f_lee_research_list
-  title: "\uC774\uC7AC\uD604 \uCDE8\uC7AC\uC790\uB8CC \uBAA9\uB85D"
-  body: "\uC774\uC7AC\uD604\uC758 \uCDE8\uC7AC\uC790\uB8CC \uBAA9\uB85D\uC5D0\uC11C
-    \uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uC758 \uCDE8\uC7AC\uC790\uB8CC\uC5D0 \uC811\uADFC\uD574
-    \uC190\uB304 \uC815\uD669\uC774 \uD655\uC778\uB41C\uB2E4.\n(\uC138\uBD80 \uC790\uB8CC\uBA85
-    \uBC0F \uAD6C\uCCB4\uC801 \uB0B4\uC6A9\uC740 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC
-    \uC790\uB8CC \uBBF8\uD655\uC778\uC73C\uB85C \uBCF4\uB958)"
-  sourceOrLocation: "2\uCE35 202\uD638(\uC774\uC7AC\uD604) \uC11C\uB78D\uC7A5 \xB7
-    \uCDE8\uC7AC\uC790\uB8CC \uBAA9\uB85D"
+  title: "취재자료 목록"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "윤서진이 사용한 저장장치와 취재 자료가 이재현의 수중에 있었음을 보여 주는 목록이다."
+  sourceOrLocation: "202호 · 취재자료 목록"
   relatedPersonIds:
   - lee_jaehyun
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

@@ -13,20 +13,18 @@ MonoBehaviour:
   m_Name: Rec_301_FuelReceipt
   m_EditorClassIdentifier: 
   recordId: clue_301_fuel_receipt
-  title: "\uCC28\uB7C9 \uC8FC\uC720 \uC601\uC218\uC99D"
-  body: "\uBC95\uC778 \uCC28\uB7C9 \uAD00\uB828 \uC8FC\uC720 \uC601\uC218\uC99D\uC774
-    \uBCF4\uAD00\uB418\uC5B4 \uC788\uB2E4.\n\uACB0\uC81C \uC2DC\uAC01\xB7\uC8FC\uC720\uC18C\uBA85\xB7\uAE08\uC561
-    \uB4F1 \uC138\uBD80 \uC6D0\uBB38\uC740 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC \uC790\uB8CC\uC5D0\uC11C
-    \uD655\uC778\uB418\uC9C0 \uC54A\uC544 \uC2DC\uAC01 \uBBF8\uC0C1\uC73C\uB85C \uAE30\uB85D\uD55C\uB2E4."
-  sourceOrLocation: "3\uCE35 301\uD638(\uCD5C\uBBFC\uC11D \uC6B4\uC601\uC2E4) \uC11C\uB78D\uC7A5
-    \xB7 \uC8FC\uC720 \uC601\uC218\uC99D"
-  relatedPersonIds:
-  - choi_minseok
+  title: "주유소 영수증"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:27 · 주유소 결제 기록. 이 영수증에서 운전자를 알 수 없으며, 신원은 탐정이 확보한 CCTV 자료로 확인한다."
+  sourceOrLocation: "301호 서랍장 · 주유소 영수증"
+  relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

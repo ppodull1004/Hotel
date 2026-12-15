@@ -12,22 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_1F_MasterKeyLog
   m_EditorClassIdentifier: 
-  recordId: clue_1f_master_key_log
-  title: "\uC5F4\uC1E0 \uBCF4\uAD00\uD568 \uBC0F \uB9C8\uC2A4\uD130\uD0A4 \uC9C0\uAE09
-    \uAE30\uB85D"
-  body: "\uAC1D\uC2E4\uBCC4 \uC5F4\uC1E0\uB294 \uD504\uB7F0\uD2B8 \uB4A4\uCABD \uBCF4\uAD00\uD568\uC5D0
-    \uAD6C\uBD84 \uBCF4\uAD00\uB418\uBA70, \uC9C1\uC6D0\uC6A9 \uB9C8\uC2A4\uD130\uD0A4\uB294
-    \uBCC4\uB3C4 \uAD00\uB9AC\uB41C\uB2E4.\n\uB9C8\uC2A4\uD130\uD0A4 \uC9C0\uAE09
-    \uAE30\uB85D\uC774 \uB0A8\uC544 \uC788\uC5B4 \uC57C\uAC04 \uC2DC\uAC04\uB300
-    \uCD9C\uC785 \uAC00\uB2A5 \uC5EC\uBD80\uB97C \uCD94\uC801\uD560 \uC218 \uC788\uB2E4."
-  sourceOrLocation: "1\uCE35 \uD504\uB7F0\uD2B8 \uB4A4\uCABD \xB7 \uC5F4\uC1E0 \uBCF4\uAD00\uD568"
+  recordId: E02
+  title: "마스터키 지급 기록"
+  evidenceKind: 1
+  requiresSafeOpening: 0
+  body: "야간 당직자 박정호에게 마스터키를 지급했다.\n관리 권한 보유자는 별도 운영 지침을 참조할 것."
+  sourceOrLocation: "1층 프런트 뒤 · 열쇠 보관함"
   relatedPersonIds:
   - park_jungho
   hasEventTime: 0
   eventTimeMinutes: 0
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

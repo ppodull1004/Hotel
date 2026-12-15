@@ -12,27 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_3F_ConclusionVehicleDriver
   m_EditorClassIdentifier: 
-  recordId: conclusion_3f_vehicle_driver
-  title: "[\uB300\uC870 \uACB0\uB860] \uCC28\uB7C9 \uCD9C\uCC28 \uBC0F \uC2E4\uC81C
-    \uC6B4\uC804\uC790 \uCD5C\uBBFC\uC11D \uD655\uC778"
-  body: "1\uCE35 \uC8FC\uCC28\uC7A5 \uCD9C\uCC28 \uAE30\uB85D\uACFC 301\uD638 \uCC28\uB7C9
-    \uC6B4\uD589 \uAE30\uB85D\uC744 \uB300\uC870\uD55C \uACB0\uACFC, \uC0AC\uAC74
-    \uB2F9\uC77C \uD55C\uB3C4\uC724 \uC18C\uC720 \uCC28\uB7C9\uC758 \uC2E4\uC81C
-    \uC6B4\uC804\uC790\uB294 \uCD5C\uBBFC\uC11D\uC73C\uB85C \uD655\uC778\uB418\uC5C8\uB2E4.\n\uB530\uB77C\uC11C
-    \uCC28\uB7C9\uC774 \uD638\uD154\uC744 \uB5A0\uB0AC\uB2E4\uB294 \uAE30\uB85D\uC73C\uB85C
-    \uD55C\uB3C4\uC724\uC758 \uD589\uC801\uC744 \uD655\uC778\uD560 \uC218 \uC5C6\uB2E4.
-    (\uCD94\uD6C4 401\uD638 \uD55C\uB3C4\uC724 \uC9C4\uC220 \uD655\uBCF4 \uC2DC \uC54C\uB9AC\uBC14\uC774
-    \uAC80\uD1A0 \uC5F0\uACB0)"
-  sourceOrLocation: "\uC218\uCCA9 \uC99D\uAC70 \uB300\uC870 \xB7 1\uCE35 \uCD9C\uCC28
-    \uAE30\uB85D \xD7 301\uD638 \uCC28\uB7C9 \uC6B4\uD589 \uAE30\uB85D"
-  relatedPersonIds:
-  - choi_minseok
-  - han_doyoon
+  recordId: D10
+  title: "한도윤 차량을 이용한 알리바이"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "차량 운전자는 최민석이었다. 운행 지시서와 녹취를 함께 보면 한도윤이 차량 출차를 자신의 알리바이로 이용했음을 뒷받침한다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
-  basisType: 0
-  customBasisLabel: 
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

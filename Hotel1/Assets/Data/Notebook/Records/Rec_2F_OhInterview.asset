@@ -13,20 +13,19 @@ MonoBehaviour:
   m_Name: Rec_2F_OhInterview
   m_EditorClassIdentifier: 
   recordId: clue_2f_oh_interview
-  title: "\uC624\uC218\uACBD \uBA74\uB2F4 \uAE30\uB85D"
-  body: "203\uD638 \uD22C\uC219\uAC1D \uC624\uC218\uACBD\uC740 \uD574\uC6D0\uD638\uD154\uACFC
-    \uAD00\uB828\uB41C \uD611\uBC15\uC758 \uD53C\uD574\uC790\uC600\uC73C\uBA70, \uD0D0\uC0AC\uBCF4\uB3C4
-    \uAE30\uC790\uC600\uB358 \uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uC5D0\uAC8C \uAD00\uB828
-    \uC815\uBCF4\uB97C \uC81C\uACF5\uD558\uB824 \uD588\uB2E4\uACE0 \uC9C4\uC220\uD588\uB2E4."
-  sourceOrLocation: "2\uCE35 203\uD638(\uC624\uC218\uACBD) \uD611\uD0C1 \xB7 \uC624\uC218\uACBD
-    \uBA74\uB2F4 \uAE30\uB85D"
+  title: "오수경의 제보 자료"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "오수경은 호텔의 협박 피해자로, 윤서진에게 관련 사실을 제보했다. 정확한 인터뷰 시각과 장소는 연속 녹취 기록에서 확인할 수 있다."
+  sourceOrLocation: "203호 · 탐정 지참 제보 자료"
   relatedPersonIds:
   - oh_sookyung
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
-  basisType: 1
-  customBasisLabel: 
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 0
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

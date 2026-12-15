@@ -13,20 +13,18 @@ MonoBehaviour:
   m_Name: Rec_304_ExtensionPhone
   m_EditorClassIdentifier: 
   recordId: clue_304_extension_phone
-  title: "304\uD638 \uB0B4\uC120 \uC804\uD654\uAE30 \uAD00\uCC30"
-  body: "[\uD604\uC7AC \uAC1D\uC2E4 \uAD00\uCC30] 304\uD638 \uD611\uD0C1 \uC704 \uB0B4\uC120
-    \uC804\uD654\uAE30\uB97C \uD655\uC778\uD588\uB2E4.\n\uC804\uD654\uAE30 \uC678\uAD00\uB9CC\uC73C\uB85C\uB294
-    \uBC1C\uC2E0 \uAC1D\uC2E4\uC774\uB098 \uD1B5\uD654 \uC2DC\uAC01\uC744 \uD655\uC815\uD560
-    \uC218 \uC5C6\uC73C\uBA70, \uC2E4\uC81C \uD1B5\uD654 \uB0B4\uC5ED\uC740 402\uD638
-    \uB4F1 \uCD94\uAC00 \uAE30\uB85D\uC5D0\uC11C \uD655\uC778\uD574\uC57C \uD55C\uB2E4."
-  sourceOrLocation: "3\uCE35 304\uD638(\uC724\uC11C\uC9C4 \uBC1C\uACAC \uD604\uC7A5)
-    \uD611\uD0C1 \xB7 \uD604\uC7AC \uAC1D\uC2E4 \uAD00\uCC30"
+  title: "304호 내선 전화기"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "전화기 외관에는 통화 시각·발신지·화자의 정보가 남아 있지 않다. 실제 내선 번호와 통화 내역은 운영 안내와 교환기 백업을 확인해야 한다."
+  sourceOrLocation: "304호 협탁 · 현장 관찰"
   relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uD604\uC7AC \uAD00\uCC30"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: "\uD604\uC7AC \uAC1D\uC2E4 \uAD00\uCC30"
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

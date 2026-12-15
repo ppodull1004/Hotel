@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_D01_MasterKey
+  m_EditorClassIdentifier:
+  recordId: D01
+  title: "마스터키 권한 대조"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "박정호 외에 호텔 소유주와 운영실장도 관리자 권한으로 객실에 들어갈 수 있었다. 마스터키 지급은 출입할 수 있었다는 정황이며 실제로 들어갔는지는 확인할 수 없다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0
+  timelineSourceRecordId:

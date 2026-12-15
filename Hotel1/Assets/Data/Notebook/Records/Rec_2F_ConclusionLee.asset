@@ -12,33 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_2F_ConclusionLee
   m_EditorClassIdentifier: 
-  recordId: conclusion_2f_lee_alibi_check
-  title: "[\uB300\uC870 \uACB0\uB860] \uC774\uC7AC\uD604\uC758 \uC228\uAE34 \uC5F0\uB77D\xB7\uCDE8\uC7AC\uC790\uB8CC
-    \uD589\uC801 \uBC0F \uB179\uCDE8 \uC2DC\uAC01 \uD655\uC778 \uD544\uC694"
-  body: "202\uD638\uC640 203\uD638 \uC790\uB8CC\uB97C \uB300\uC870\uD55C \uACB0\uACFC,
-    \uC774\uC7AC\uD604\uC740 \uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uACFC\uC758 \uC0AC\uC804
-    \uC5F0\uB77D(\uD611\uBC15\uC131 \uBA54\uC2DC\uC9C0) \uBC0F \uCDE8\uC7AC\uC790\uB8CC\uC5D0
-    \uC190\uB304 \uC815\uD669\uC744 \uC228\uAE34 \uAC83\uC73C\uB85C \uC815\uB9AC\uB41C\uB2E4.\n\uB610\uD55C
-    203\uD638 \uC778\uD130\uBDF0 \uB179\uCDE8\uB85D\uC5D0\uC11C \uC624\uC218\uACBD\uACFC
-    \uB300\uD654\uD55C \uC815\uD669\uC740 \uD655\uC778\uB418\uB098, \uB179\uCDE8
-    \uC2DC\uAC04 \uBC94\uC704\uAC00 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC\uC5D0\uC11C \uD655\uC815\uB418\uC9C0
-    \uC54A\uC544(\uC2DC\uAC01 \uBBF8\uC0C1) \uC0AC\uAC74 \uC2DC\uAC01 \uD3EC\uD568
-    \uC5EC\uBD80\uC640 \uC624\uC218\uACBD\uACFC\uC758 \uB300\uD654 \uADFC\uAC70\uB294
-    \uCD94\uAC00 \uC2DC\uAC01 \uD655\uC778\uC774 \uD544\uC694\uD558\uB2E4.\n\n[\uB300\uC870
-    \uCD9C\uCC98]\n\u2022 202\uD638 \uCC45\uC0C1 \xB7 \uBA54\uC2DC\uC9C0 \uAE30\uB85D\n\u2022
-    202\uD638 \uC11C\uB78D\uC7A5 \xB7 \uCDE8\uC7AC\uC790\uB8CC \uBAA9\uB85D\n\u2022
-    203\uD638 \uD611\uD0C1 \xB7 \uC624\uC218\uACBD \uBA74\uB2F4 \uAE30\uB85D\n\u2022
-    203\uD638 \uCC45\uC0C1 \xB7 \uC778\uD130\uBDF0 \uB179\uCDE8\uB85D"
-  sourceOrLocation: "\uC218\uCCA9 \uC99D\uAC70 \uB300\uC870 \xB7 202\uD638(\uBA54\uC2DC\uC9C0\xB7\uCDE8\uC7AC\uC790\uB8CC)
-    \xD7 203\uD638(\uBA74\uB2F4\xB7\uB179\uCDE8\uB85D)"
-  relatedPersonIds:
-  - lee_jaehyun
-  - oh_sookyung
+  recordId: D03
+  title: "이재현의 진술과 202호 인터뷰"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "이재현은 취재 자료와 오수경과의 만남을 숨겼다. 연속 인터뷰 녹취로 23:28경을 포함한 23:18~23:32에 202호에 있었음을 확인할 수 있다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
-  basisType: 0
-  customBasisLabel: 
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

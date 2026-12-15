@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_D11_EvidenceChain
+  m_EditorClassIdentifier:
+  recordId: D11
+  title: "H-17과 404호 증거 대조"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "오수경의 제보와 H-17 서류는 불법 사업의 폭로가 임박했음을 보여 준다. 차량 지시, 통화 시각과 발신 위치, 목격, 녹취, 사진, 박정호의 진술을 종합하면 한도윤과 범행을 연결하고 폭로를 막으려 한 동기를 뒷받침한다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0
+  timelineSourceRecordId:

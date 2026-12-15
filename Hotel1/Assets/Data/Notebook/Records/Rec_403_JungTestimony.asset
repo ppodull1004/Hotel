@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_403_JungTestimony
+  m_EditorClassIdentifier:
+  recordId: E15
+  title: "정우석의 소음·카트 목격 진술"
+  evidenceKind: 1
+  requiresSafeOpening: 0
+  body: "“밤 11시 반이 되기 조금 전에 큰 소리가 들렸습니다. 가구가 넘어지는 것 같기도 했고, 무거운 물건이 바닥에 떨어지는 것 같기도 했습니다. 그래서 프런트에 전화를 걸었습니다. 얼마 지나지 않아 복도에서 바퀴가 굴러가는 소리가 들렸습니다. 문을 열어보니 누군가 흰 천으로 덮인 카트를 끌고 엘리베이터로 향하고 있었습니다.”\n\n탐정 메모 · 23:28경 404호 방향에서 충격음. 소음 신고는 23:29. 목격자는 카트를 끌던 사람의 얼굴이나 내용물을 확인하지 못했다."
+  sourceOrLocation: "403호 협탁 · 탐정 지참 진술 및 소음 신고"
+  relatedPersonIds:
+  - jung_wooseok
+  hasEventTime: 1
+  eventTimeMinutes: 1408
+  eventTimeLabel: "23:28경"
+  basisType: 1
+  customBasisLabel: ""
+  showInEvidenceTab: 1
+  showInTimelineTab: 1
+  unlockedByDefault: 0
+  timelineSourceRecordId:

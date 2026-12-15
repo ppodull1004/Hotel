@@ -13,22 +13,18 @@ MonoBehaviour:
   m_Name: Rec_304_AutopsySummary
   m_EditorClassIdentifier: 
   recordId: clue_304_autopsy_summary
-  title: "\uBD80\uAC80\xB7\uAC10\uC2DD \uC694\uC57D"
-  body: "304\uD638 \uCE68\uB300 \uC8FC\uBCC0 \uAC10\uC2DD \uBC0F \uBD80\uAC80 \uC18C\uACAC\uC0C1,
-    \uD53C\uD574\uC790\uAC00 304\uD638\uC5D0\uC11C \uBC1C\uACAC\uB418\uC5C8\uC73C\uB098
-    \uC2E4\uC81C \uCE58\uBA85\uC0C1\uC774 \uBC1C\uC0DD\uD55C \uC7A5\uC18C\uC640 \uBC1C\uACAC
-    \uC7A5\uC18C\uAC00 \uC77C\uCE58\uD558\uC9C0 \uC54A\uC744 \uAC00\uB2A5\uC131\uC774
-    \uC81C\uAE30\uB418\uC5C8\uB2E4.\n(\uC815\uD655\uD55C \uC0AC\uB9DD \uC2DC\uAC01
-    \uBC0F \uC2DC\uAC04 \uBC94\uC704\uB294 \uCD5C\uC885 \uC2A4\uD1A0\uB9AC \uC790\uB8CC
-    \uBBF8\uD655\uC778\uC73C\uB85C \uC2DC\uAC01 \uBBF8\uC0C1)"
-  sourceOrLocation: "3\uCE35 304\uD638(\uC724\uC11C\uC9C4 \uBC1C\uACAC \uD604\uC7A5)
-    \uC11C\uB78D\uC7A5 \xB7 \uBD80\uAC80\xB7\uAC10\uC2DD \uC694\uC57D"
+  title: "부검 자료 요약"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "부검이 제시하는 사망 가능 시간은 23:20~23:50이다. 사인은 둔기에 의한 머리 손상이며 흉기는 발견되지 않았다. 분 단위 사망 시각은 확정할 수 없다."
+  sourceOrLocation: "304호 · 탐정 지참 부검 자료"
   relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

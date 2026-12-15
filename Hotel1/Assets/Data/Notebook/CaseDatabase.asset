@@ -14,36 +14,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   records:
   - {fileID: 11400000, guid: 4f22ad2798d31a444939f865780fd77d, type: 2}
-  - {fileID: 11400000, guid: a9088ee89ef295c49a3fe3abea8ca4fe, type: 2}
-  - {fileID: 11400000, guid: 462fe82325aa6124e8d18258ffc9eedc, type: 2}
   - {fileID: 11400000, guid: bd52a987be1e3cc4cb5c3f59c61294f7, type: 2}
-  - {fileID: 11400000, guid: e7290a5fa1202714ca1cea4fdf637f1f, type: 2}
   - {fileID: 11400000, guid: 15e9b91593abe9a45a53c1ba95600eea, type: 2}
-  - {fileID: 11400000, guid: 9e1951b4782869943a0d206ea70fd8d0, type: 2}
   - {fileID: 11400000, guid: e08739be8663aea408d99afe0c090212, type: 2}
-  - {fileID: 11400000, guid: 8b21ac6dbf0f9444ea67aa2b0488aeed, type: 2}
   - {fileID: 11400000, guid: 5b86d338fd2d0a245b4261b0415a9215, type: 2}
-  - {fileID: 11400000, guid: 704c1c160b637b24cb355af90fe3ea98, type: 2}
-  - {fileID: 11400000, guid: 3ed85fc55187eba4b96ddf16fe6d573b, type: 2}
   - {fileID: 11400000, guid: e87bf6210efab764daaf28b386d21546, type: 2}
+  - {fileID: 11400000, guid: 641b85c6cb9369048802e5625f0337a5, type: 2}
+  - {fileID: 11400000, guid: 86139a715d970ec47a857cf82779d284, type: 2}
+  - {fileID: 11400000, guid: 3ed85fc55187eba4b96ddf16fe6d573b, type: 2}
+  - {fileID: 11400000, guid: 462fe82325aa6124e8d18258ffc9eedc, type: 2}
+  - {fileID: 11400000, guid: 78b52911e55ad9b44b3439ff9341c66c, type: 2}
+  - {fileID: 11400000, guid: 8711643253355742bc8b00a8896711c7, type: 2}
+  - {fileID: 11400000, guid: ec947530520c1f64f8f9b9a580ba3ed0, type: 2}
+  - {fileID: 11400000, guid: 2f910e287fcc5f2c99665b7614ccae80, type: 2}
+  - {fileID: 11400000, guid: b8c4950352e354e2b1f0c92dc46bf78f, type: 2}
+  - {fileID: 11400000, guid: 639f4dbf50165129b884a0313254a834, type: 2}
+  - {fileID: 11400000, guid: 23a3e10969345bdc8f8fcb55f0570ffe, type: 2}
+  - {fileID: 11400000, guid: dee3e6b32ccb59ee986c0953fb2db26a, type: 2}
+  - {fileID: 11400000, guid: 64a7eeb7df705e6395e0b3d40a12d7d2, type: 2}
+  - {fileID: 11400000, guid: 312a5f36231952c891a542f871422bda, type: 2}
+  - {fileID: 11400000, guid: bf6fd85223ac58d8bdd9104a0ed457b8, type: 2}
+  - {fileID: 11400000, guid: 704c1c160b637b24cb355af90fe3ea98, type: 2}
+  - {fileID: 11400000, guid: 6786f2e35e0ba4e43a9dac870d4443f7, type: 2}
+  - {fileID: 11400000, guid: 28c4cadb43f050b2b94a50e29705f68f, type: 2}
+  - {fileID: 11400000, guid: 3016a85db5f45bf59f478b47361bcced, type: 2}
+  - {fileID: 11400000, guid: 47fa1c68d5656a64f8d6ddd29273eef3, type: 2}
+  - {fileID: 11400000, guid: d5caf3076f175c649aa568cc407b0398, type: 2}
+  - {fileID: 11400000, guid: c064e82244a00ba4e946eaec7399a58d, type: 2}
+  - {fileID: 11400000, guid: efc7d0d8a8745f638f4a83e1b30bd800, type: 2}
+  - {fileID: 11400000, guid: 97b887ecb1813514f9fca58e5a5a4b97, type: 2}
+  - {fileID: 11400000, guid: ffd7556bdd0a5ec7a9e6e86fa37673ae, type: 2}
+  - {fileID: 11400000, guid: 9a6ce06bc00c53498a6ad0d4bdc9122d, type: 2}
+  - {fileID: 11400000, guid: e7290a5fa1202714ca1cea4fdf637f1f, type: 2}
+  - {fileID: 11400000, guid: 9e1951b4782869943a0d206ea70fd8d0, type: 2}
+  - {fileID: 11400000, guid: 8b21ac6dbf0f9444ea67aa2b0488aeed, type: 2}
   - {fileID: 11400000, guid: b02378dcb19124d40b9ea2a9900e78c5, type: 2}
   - {fileID: 11400000, guid: 7a06319608d90b94baba399ef45b31ee, type: 2}
-  - {fileID: 11400000, guid: 641b85c6cb9369048802e5625f0337a5, type: 2}
   - {fileID: 11400000, guid: c0563b53901183246b04f0c30535db27, type: 2}
-  - {fileID: 11400000, guid: 86139a715d970ec47a857cf82779d284, type: 2}
-  - {fileID: 11400000, guid: 6786f2e35e0ba4e43a9dac870d4443f7, type: 2}
-  - {fileID: 11400000, guid: 47fa1c68d5656a64f8d6ddd29273eef3, type: 2}
   - {fileID: 11400000, guid: 2b9a7b54d7f380d428cc242c7eeab3ce, type: 2}
   - {fileID: 11400000, guid: 05a19955ce8b8ef458d457fa6ae1cade, type: 2}
-  - {fileID: 11400000, guid: 78b52911e55ad9b44b3439ff9341c66c, type: 2}
   - {fileID: 11400000, guid: 0ff4edd877ab9654d9d9a1a2cc86ea99, type: 2}
   - {fileID: 11400000, guid: ed134e0f2b911c74c99a69d34db05738, type: 2}
-  - {fileID: 11400000, guid: ec947530520c1f64f8f9b9a580ba3ed0, type: 2}
-  - {fileID: 11400000, guid: 8c0fefb4144f50f4a9302b5bd7fbbd15, type: 2}
   - {fileID: 11400000, guid: 48310717402968b4e8cef9c9f6217019, type: 2}
   - {fileID: 11400000, guid: 76c01d4535501994ebe1e97bbeb78b75, type: 2}
-  - {fileID: 11400000, guid: 97b887ecb1813514f9fca58e5a5a4b97, type: 2}
-  - {fileID: 11400000, guid: c064e82244a00ba4e946eaec7399a58d, type: 2}
+  - {fileID: 11400000, guid: 8c0fefb4144f50f4a9302b5bd7fbbd15, type: 2}
+  - {fileID: 11400000, guid: a9088ee89ef295c49a3fe3abea8ca4fe, type: 2}
+  - {fileID: 11400000, guid: 51105b88b87a5a2d8b296dd9aec9a62d, type: 2}
+  - {fileID: 11400000, guid: a925315bb0df5746b3db9422697b574e, type: 2}
+  - {fileID: 11400000, guid: 0f93f228f1195756a00c0e6488e26f5b, type: 2}
+  - {fileID: 11400000, guid: d41599fb5ba458599145ee2b06003860, type: 2}
+  - {fileID: 11400000, guid: 5481e4eef32c5019acf146430bf64a34, type: 2}
+  - {fileID: 11400000, guid: f2ba7b6b39b4527f818c79ae22c18034, type: 2}
+  - {fileID: 11400000, guid: 55cc16e52b2f501ca4b370daeabf1ce8, type: 2}
+  - {fileID: 11400000, guid: 5858cad1dfcc583abbf2d7bf7a020f2c, type: 2}
+  - {fileID: 11400000, guid: 77803eca008357aaa3beab2dee0fee5a, type: 2}
   people:
   - {fileID: 11400000, guid: 5ffef2b6d634ce640a7728d9cdd16938, type: 2}
   - {fileID: 11400000, guid: d7c4c5dae76c6cb4db34c24e961e3ff5, type: 2}
@@ -53,84 +77,202 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f774aafea9039774fa78303de6bc83c1, type: 2}
   - {fileID: 11400000, guid: 1353c25c8bee1344eb5b8a3416c091c5, type: 2}
   goals:
-  - goalId: goal_check_304
-    title: "304\uD638 \uD604\uC7A5 \uD655\uC778"
+  - goalId: goal_lobby
+    title: "1층 · 장부, 열쇠함, 빨래방 기록 확인"
+    availableByDefault: 1
     completionRecordIds:
-    - clue_304_scene_report
-    - clue_304_bed_observation
-  - goalId: goal_verify_driver
-    title: "\uCC28\uB7C9 \uC6B4\uC804\uC790 \uD655\uC778"
+    - E01
+    - E02
+    - E03
+    - E04
+  - goalId: goal_floor2
+    title: "2층 · 202~204호의 진술 대조"
+    availableByDefault: 1
     completionRecordIds:
-    - clue_301_vehicle_log
+    - E05
+    - E06
+    - E07
+  - goalId: goal_floor3
+    title: "3층 · 301, 302, 304호의 기록 확인"
+    availableByDefault: 1
+    completionRecordIds:
+    - E09
+    - E10
+    - E12
+  - goalId: goal_floor4
+    title: "4층 · 401~403호의 남은 기록 조사"
+    availableByDefault: 1
+    completionRecordIds:
+    - E13
+    - E14
+    - E15
+  - goalId: goal_safe
+    title: "404호 · 금고 조사"
+    availableByDefault: 1
+    completionRecordIds:
+    - E16
+    - E17
+    - E18
+    - E19
   - goalId: goal_check_last_call
-    title: "\uB9C8\uC9C0\uB9C9 \uC804\uD654\uC758 \uB0B4\uC120 \uAE30\uB85D \uD655\uC778"
-    completionRecordIds: []
+    title: "마지막 전화의 내선 기록 확인"
+    availableByDefault: 0
+    completionRecordIds:
+    - E07
+    - E10
+    - E12
+    - E14
   comparisons:
-  - comparisonId: cmp_laundry_cart
-    label: "\uC138\uD0C1\uBB3C \uC778\uACC4\uD45C \xD7 \uAE40\uBBF8\uC219 \uBA74\uB2F4"
-    recordIdA: clue_1f_laundry_sheet
-    recordIdB: clue_1f_kim_interview
-    requiredRecordIds: []
-    resultRecordId: conclusion_1f_laundry_cart
+  - comparisonId: D01
+    label: "마스터키 권한 대조"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E02
+    - E08
+    optionalRecordIds: []
+    resultRecordId: D01
+    unlockGoalId:
+  - comparisonId: D02
+    label: "카트 서명과 실제 사용자"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E03
+    - E04
+    optionalRecordIds: []
+    resultRecordId: D02
+    unlockGoalId:
+  - comparisonId: D03
+    label: "이재현의 진술과 202호 인터뷰"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E05
+    - E06
+    optionalRecordIds: []
+    resultRecordId: D03
+    unlockGoalId:
+  - comparisonId: compare_vehicle_documents
+    label: "차량 소유와 실제 운전"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E09
+    - E13
+    optionalRecordIds: []
+    resultRecordId: A401_VehicleComparison
+    unlockGoalId:
+  - comparisonId: D04
+    label: "최민석의 운영실 알리바이"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E09
+    - E13
+    - E17
+    optionalRecordIds: []
+    resultRecordId: D04
     unlockGoalId: 
-  - comparisonId: cmp_2f_lee_behavior
-    label: "\uC774\uC7AC\uD604 \uD589\uC801 \xD7 \uC624\uC218\uACBD \uBA74\uB2F4\xB7\uB179\uCDE8"
+  - comparisonId: D05
+    label: "박정호의 프런트 정산"
     recordIdA: 
     recordIdB: 
     requiredRecordIds:
-    - clue_2f_lee_messages
-    - clue_2f_lee_research_list
-    - clue_2f_oh_interview
-    - clue_2f_interview_transcript
-    resultRecordId: conclusion_2f_lee_alibi_check
+    - E04
+    - E07
+    - E17
+    optionalRecordIds: []
+    resultRecordId: D05
     unlockGoalId: 
-  - comparisonId: cmp_2f_park_last_call
-    label: "1\uCE35 \uCD5C\uCD08 \uC2E0\uACE0 \uC0AC\uBCF8 \xD7 204\uD638 \uBC15\uC815\uD638
-      \uBA54\uBAA8"
+  - comparisonId: D06
+    label: "마지막 전화의 발신지"
     recordIdA: 
     recordIdB: 
     requiredRecordIds:
-    - clue_1f_first_report_copy
-    - clue_2f_park_memo
-    resultRecordId: conclusion_2f_park_last_call
-    unlockGoalId: goal_check_last_call
-  - comparisonId: cmp_3f_vehicle_owner
-    label: "1\uCE35 \uCD9C\uCC28 \uAE30\uB85D \xD7 301\uD638 \uCC28\uB7C9 \uC6B4\uD589
-      \uAE30\uB85D"
+    - E07
+    - E10
+    - E12
+    - E14
+    optionalRecordIds: []
+    resultRecordId: D06
+    unlockGoalId:
+  - comparisonId: D07
+    label: "충격음과 범행 추정 시각"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E12
+    - E14
+    - E15
+    - E17
+    optionalRecordIds: []
+    resultRecordId: D07
+    unlockGoalId:
+  - comparisonId: D08
+    label: "발견 장소와 범행 장소 대조"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E10
+    - E14
+    - E15
+    - E17
+    - E18
+    optionalRecordIds: []
+    resultRecordId: D08
+    unlockGoalId:
+  - comparisonId: D09
+    label: "카트 이동과 304호 발견 경위"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E03
+    - E12
+    - E15
+    - E17
+    - E18
+    optionalRecordIds:
+    - E11
+    resultRecordId: D09
+    unlockGoalId:
+  - comparisonId: D10
+    label: "한도윤 차량을 이용한 알리바이"
+    recordIdA:
+    recordIdB:
+    requiredRecordIds:
+    - E09
+    - E13
+    - E17
+    optionalRecordIds: []
+    resultRecordId: D10
+    unlockGoalId:
+  - comparisonId: D11
+    label: "H-17과 404호 증거 대조"
     recordIdA: 
     recordIdB: 
     requiredRecordIds:
-    - clue_1f_parking_exit
-    - clue_301_vehicle_log
-    resultRecordId: conclusion_3f_vehicle_driver
+    - E06
+    - E09
+    - E13
+    - E14
+    - E15
+    - E17
+    - E18
+    - E19
+    optionalRecordIds: []
+    resultRecordId: D11
     unlockGoalId: 
-  - comparisonId: cmp_3f_304_location
-    label: "304\uD638 \uD604\uC7A5 \uAE30\uB85D \xD7 \uBD80\uAC80\xB7\uAC10\uC2DD
-      \uC694\uC57D"
+  - comparisonId: D12
+    label: "박정호가 전화 진술을 바꾼 이유"
     recordIdA: 
     recordIdB: 
     requiredRecordIds:
-    - clue_304_scene_report
-    - clue_304_autopsy_summary
-    resultRecordId: conclusion_3f_304_discovery_only
+    - E07
+    - E14
+    - E17
+    - E19
+    optionalRecordIds: []
+    resultRecordId: D12
     unlockGoalId: 
-  enrichments:
-  - triggerRecordId: clue_1f_first_report_copy
-    targetRecordId: init_first_report
-    setEventTime: 1
-    newEventTimeMinutes: 1428
-    newEventTimeLabel: 23:48
-    appendSourceText: "1\uCE35 \uD504\uB7F0\uD2B8 \uC2E0\uACE0 \uC811\uC218 \uC0AC\uBCF8"
-  - triggerRecordId: clue_2f_park_memo
-    targetRecordId: clue_1f_first_report_copy
-    setEventTime: 0
-    newEventTimeMinutes: 0
-    newEventTimeLabel: 
-    appendSourceText: "204\uD638 \uBC15\uC815\uD638 \uAC1C\uC778 \uBA54\uBAA8 (\uB9C8\uC9C0\uB9C9
-      \uC804\uD654 \uC7AC\uD655\uC778 \uD544\uC694)"
-  - triggerRecordId: clue_304_scene_report
-    targetRecordId: init_first_report
-    setEventTime: 1
-    newEventTimeMinutes: 1428
-    newEventTimeLabel: 23:48
-    appendSourceText: "3\uCE35 304\uD638 \uD604\uC7A5 \uAE30\uB85D\uC9C0"
+  enrichments: []

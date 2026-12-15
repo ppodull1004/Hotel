@@ -13,20 +13,19 @@ MonoBehaviour:
   m_Name: Rec_1F_FirstReportCopy
   m_EditorClassIdentifier: 
   recordId: clue_1f_first_report_copy
-  title: "\uCD5C\uCD08 \uC2E0\uACE0 \uC811\uC218 \uC0AC\uBCF8"
-  body: "23:48, 304\uD638\uC5D0\uC11C \uD53C\uD574\uC790 \uC724\uC11C\uC9C4\uC774
-    \uBC1C\uACAC\uB418\uC5B4 \uCD5C\uCD08 \uC2E0\uACE0\uAC00 \uC811\uC218\uB418\uC5C8\uB2E4.\n\uCD5C\uCD08
-    \uC2E0\uACE0\uC790\uB294 \uC57C\uAC04 \uADFC\uBB34 \uC9C1\uC6D0 \uBC15\uC815\uD638\uB85C
-    \uAE30\uB85D\uB418\uC5B4 \uC788\uB2E4."
-  sourceOrLocation: "1\uCE35 \uD504\uB7F0\uD2B8 \uB370\uC2A4\uD06C \uC548\uCABD \xB7
-    \uC2E0\uACE0 \uC811\uC218 \uC0AC\uBCF8"
+  title: "경찰 신고 사본"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:48 · 박정호가 304호에서 윤서진의 시신을 발견했다고 경찰에 신고했다. 이 시각은 신고가 접수된 때다."
+  sourceOrLocation: "1층 프런트 · 신고 사본"
   relatedPersonIds:
   - park_jungho
-  hasEventTime: 1
-  eventTimeMinutes: 1428
-  eventTimeLabel: 23:48
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
   basisType: 0
-  customBasisLabel: 
+  customBasisLabel: ""
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

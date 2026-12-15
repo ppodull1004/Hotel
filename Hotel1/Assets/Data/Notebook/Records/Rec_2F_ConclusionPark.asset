@@ -12,27 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
   m_Name: Rec_2F_ConclusionPark
   m_EditorClassIdentifier: 
-  recordId: conclusion_2f_park_last_call
-  title: "[\uB300\uC870 \uACB0\uB860] \uBC15\uC815\uD638 \uCD5C\uCD08 \uC2E0\uACE0
-    \uC720\uC9C0 \uBC0F \uB9C8\uC9C0\uB9C9 \uC804\uD654 \uD655\uC778 \uD544\uC694"
-  body: "\uBC15\uC815\uD638\uAC00 23:48 304\uD638 \uD53C\uD574\uC790 \uBC1C\uACAC\uC758
-    \uCD5C\uCD08 \uC2E0\uACE0\uC790\uC600\uB2E4\uB294 \uC0AC\uC2E4\uC740 \uC720\uC9C0\uB41C\uB2E4.\n\uB2E4\uB9CC
-    \uB9C8\uC9C0\uB9C9 \uC804\uD654\uC5D0 \uAD00\uD55C \uC124\uBA85\uC774 \uC0AC\uC2E4\uACFC
-    \uB2E4\uB974\uBA70 \uC6B4\uC601\uC2E4\uC7A5\uC774 \uAD00\uB828 \uAE30\uB85D\uC744
-    \uAD00\uB9AC\uD588\uB2E4\uB294 \uBC15\uC815\uD638\uC758 \uC8FC\uC7A5\uC740 \uCD94\uAC00
-    \uD655\uC778\uC774 \uD544\uC694\uD558\uB2E4.\n(\uBC15\uC815\uD638 \uADFC\uBB34\uD45C\uB098
-    \uBE68\uB798\uBC29 \uC778\uACC4\uD45C\uB9CC\uC73C\uB85C \uB2F9\uC2DC \uCE74\uD2B8\uB97C
-    \uC62E\uAE34 \uC0AC\uB78C\uC744 \uD655\uC815\uD558\uC9C0 \uC54A\uB294\uB2E4.)"
-  sourceOrLocation: "\uC218\uCCA9 \uC99D\uAC70 \uB300\uC870 \xB7 1\uCE35 \uCD5C\uCD08
-    \uC2E0\uACE0 \uC0AC\uBCF8 \xD7 204\uD638 \uBC15\uC815\uD638 \uAC1C\uC778 \uBA54\uBAA8"
-  relatedPersonIds:
-  - park_jungho
-  - choi_minseok
+  recordId: D06
+  title: "마지막 전화의 발신지"
+  evidenceKind: 0
+  requiresSafeOpening: 0
+  body: "23:42 프런트 통화의 발신 내선은 404호다. 박정호의 메모와 교환기 기록으로 304호 피해자의 전화라는 진술에 의문을 제기할 수 있다. 교환기 기록만으로 누가 어떤 말을 했는지는 알 수 없다."
+  sourceOrLocation: "탐정 수첩 · 확보 증거 대조"
+  relatedPersonIds: []
   hasEventTime: 0
-  eventTimeMinutes: 99999
-  eventTimeLabel: "\uC2DC\uAC01 \uBBF8\uC0C1"
-  basisType: 0
-  customBasisLabel: 
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 2
+  customBasisLabel: "증거 대조"
   showInEvidenceTab: 1
   showInTimelineTab: 0
   unlockedByDefault: 0
+  timelineSourceRecordId:

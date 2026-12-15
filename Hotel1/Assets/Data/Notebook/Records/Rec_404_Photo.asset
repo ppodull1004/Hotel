@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890f4e3ef142ebf48b3d9afdb8d5efe5, type: 3}
+  m_Name: Rec_404_Photo
+  m_EditorClassIdentifier:
+  recordId: E18
+  title: "404호 현장 사진"
+  evidenceKind: 1
+  requiresSafeOpening: 1
+  body: "촬영 장소: 404호. 바닥의 혈흔으로 보이는 흔적과 파손된 장식품. 304호에서 확인되지 않은 범행 흔적."
+  sourceOrLocation: "404호 금고 · 사건 직후 박정호 촬영"
+  relatedPersonIds:
+  - park_jungho
+  hasEventTime: 0
+  eventTimeMinutes: 0
+  eventTimeLabel: "시각 미상"
+  basisType: 0
+  customBasisLabel: ""
+  showInEvidenceTab: 1
+  showInTimelineTab: 0
+  unlockedByDefault: 0
+  timelineSourceRecordId:
